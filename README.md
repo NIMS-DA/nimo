@@ -279,7 +279,7 @@ of NIMO 3 or later, run `python -c "import nimo; print(nimo.__version__)"`.
 - Python (examples tested with 3.12)
 - matplotlib
 - numpy
-- physbo >= 3.1.0
+- physbo >= 3.3.0
 - scikit-learn
 - scipy
 - pyDOE3
