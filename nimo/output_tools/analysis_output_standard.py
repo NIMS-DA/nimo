@@ -1,8 +1,9 @@
 import csv
 import time
-import sys
-
 import os
+
+from ..ai_tools._selection_io import check_paths, positive_count
+from .analysis_output_update import Update
 
 
 class Standard():
@@ -28,52 +29,27 @@ class Standard():
         self.input_file = input_file
         self.output_file = output_file
         self.num_objectives = num_objectives
-        self.output_folder = output_folder
+        self.output_folder = os.fspath(output_folder)
 
 
 
     def perform(self):
-        """perfroming analysis of output from robots
-
-        This function do not depend on robot.
-    
-        Returns:
-            res (str): True for success, False otherwise.
-
-        """
-
+        """Wait for the completion marker and register the results in proposal order."""
         print("Start analysis output!")
-
-        res = self.recieve_exit_message(self.output_folder)
-
-        if res == False:
-            print("ErrorCode: error in recieve_exit_message function")
-            sys.exit()
-        
-        res, p_List = self.load_data(self.input_file)
-
-        if res == False:
-            print("ErrorCode: error in load_data function")
-            sys.exit()
-
-        res, o_List = self.extract_objectives(self.num_objectives, self.output_folder, p_List)
-
-        if res == False:
-            print("ErrorCode: error in extract_objectives function")
-            sys.exit()
-
-        res = self.update_candidate_file(self.num_objectives, self.output_file, o_List)
-
-        if res == False:
-            print("ErrorCode: error in update_candidate_file function")
-            sys.exit()
-
-
+        count = positive_count(self.num_objectives, "num_objectives")
+        check_paths([self.input_file, os.path.join(self.output_folder, "results.csv"),
+                     os.path.join(self.output_folder, "outputend.txt")], [self.output_file])
+        ok, proposals = self.load_data(self.input_file)
+        if not ok or len(proposals) < 2:
+            raise ValueError("STAN requires a proposal CSV with at least one proposal.")
+        if not self.recieve_exit_message(self.output_folder):
+            raise OSError("Could not receive the STAN completion signal.")
+        ok, results = self.extract_objectives(count, self.output_folder, proposals)
+        if not ok:
+            raise ValueError("STAN results.csv needs one row per proposal with all property columns.")
+        self.update_candidate_file(count, self.output_file, results)
         print("Finish analysis output!")
-
         return "True"
-
-
 
     def load_data(self, input_file):
         """Loading proposals
@@ -92,7 +68,7 @@ class Standard():
         p_List = []
 
         try:
-            with open(input_file) as inf:
+            with open(input_file, newline="", encoding="utf-8-sig") as inf:
                 reader = csv.reader(inf)
                 p_List = [row for row in reader]
                 
@@ -136,73 +112,18 @@ class Standard():
 
 
 
-    def extract_objectives(self, num_objectives, output_folder, p_List):    
-        """Extracting objective values from output files by robot
-
-        This function DEPENDS on robot.
-
-        Args:
-            num_objectives (int): the number of objectives
-            output_folder (str): the folder where the results by machine are stored
-            p_List (list[float]): the list of proposals
-
-        Returns:
-            res (bool): True for success, False otherwise.
-            o_List (list[float]): the list of objectives
-
-        """
-
-        try:
-            filepath = output_folder + "/results.csv"
-            with open(filepath) as inf:
-                reader = csv.reader(inf)
-                objectives_List = [row for row in reader]
-
-            o_List = []
-
-            for i in range(len(p_List)-1):
-                o_List.append([p_List[i+1][0],objectives_List[i][0:num_objectives]])
-
-            res = True
-
-        except:
-            res = False
-
-        return res, o_List
-
+    def extract_objectives(self, num_objectives, output_folder, p_List):
+        """Read the first num_objectives columns of each headerless result row."""
+        with open(os.path.join(output_folder, "results.csv"), newline="", encoding="utf-8-sig") as stream:
+            rows = list(csv.reader(stream, strict=True))
+        if len(rows) != len(p_List) - 1 or any(len(row) < num_objectives for row in rows):
+            return False, []
+        results = [[proposal[0], row[:num_objectives]] for proposal, row in zip(p_List[1:], rows)]
+        return True, results
 
     def update_candidate_file(self, num_objectives, output_file, o_List):
-        """Updating candidates
-
-        This function do not depend on robot.
-
-        Args:
-            num_objectives (int): the number of objectives
-            output_file (str): the file for candidates
-            o_List (list[float]): the list of objectives
-
-        Returns:
-            res (bool): True for success, False otherwise.
-
-        """
-
-        try:
-            with open(output_file) as inf:
-                reader = csv.reader(inf)
-                c_List = [row for row in reader]
-
-            for i in range(len(o_List)):
-                combi_list = c_List[int(o_List[i][0])+1][0:-num_objectives] + o_List[i][1]
-                c_List[int(o_List[i][0])+1] = combi_list
-
-            with open(output_file, 'w', newline="") as f:
-                writer = csv.writer(f)
-                writer.writerows(c_List)
-
-            res = True
-
-        except:
-            res = False
-
-        return res
-
+        """Validate the entire batch and preserve measured values for blank cells."""
+        actions = [["actions"]] + [[action] for action, _ in o_List]
+        values = [measurements for _, measurements in o_List]
+        Update(actions, output_file, num_objectives, values).perform()
+        return True

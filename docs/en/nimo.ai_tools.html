@@ -6,11 +6,12 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>nimo.ai_tools package &mdash; NIMO 3.0.0 documentation</title>
+  <title>nimo.ai_tools &mdash; NIMO 3.0.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/nimo.css?v=139c2d1c" />
 
-  
+
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=acc74ff5"></script>
@@ -19,20 +20,21 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="nimo.input_tools package" href="nimo.input_tools.html" />
-    <link rel="prev" title="nimo package" href="nimo.html" /> 
+    <link rel="next" title="nimo.input_tools" href="nimo.input_tools.html" />
+    <link rel="prev" title="Public API" href="nimo.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
-        <div class="wy-side-nav-search"  style="background: #2980B9" >
+        <div class="wy-side-nav-search" >
 
-          
-          
+
+
+
           <a href="index.html">
-            
+
               <img src="_static/NIMO.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
@@ -42,81 +44,66 @@
     <input type="hidden" name="area" value="default" />
   </form>
 </div>
+
+
+
+  <div class="nimo-edition">
+    <span>v3.0.0</span>
+    <a hreflang="ja" lang="ja" href="../ja/nimo.ai_tools.html">日本語</a>
+  </div>
+
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="install.html">Install and Uninstall</a></li>
-<li class="toctree-l1"><a class="reference internal" href="basic_usage.html">Basic Usage</a></li>
-<li class="toctree-l1"><a class="reference internal" href="main_sample.html">Example of Main Script</a></li>
+<li class="toctree-l1"><a class="reference internal" href="basic_usage.html">Basic usage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Planning experiments</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="measurements.html">Recording measurements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objectives.html">Choosing which properties to optimize</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ai_tools_manual_en.html">Selection methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="main_sample.html">Runnable examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integration.html">Instruments, history and visualization</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ivoryos.html">IvoryOS Interface</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ai_tools_manual_en.html">AI Tool Modules</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="api.html">API Reference</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="nimo.html">nimo package</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">nimo.ai_tools package</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#module-nimo.ai_tools.ai_tool_blox">nimo.ai_tools.ai_tool_blox module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#nimo.ai_tools.ai_tool_blox.BLOX"><code class="docutils literal notranslate"><span class="pre">BLOX</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="api.html">API reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="nimo.html">Public API</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">nimo.ai_tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#module-nimo.ai_tools.ai_tool_bald">nimo.ai_tools.ai_tool_bald</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-nimo.ai_tools.ai_tool_blox">nimo.ai_tools.ai_tool_blox</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-nimo.ai_tools.ai_tool_bomp">nimo.ai_tools.ai_tool_bomp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-nimo.ai_tools.ai_tool_combi">nimo.ai_tools.ai_tool_combi</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-nimo.ai_tools.ai_tool_doe">nimo.ai_tools.ai_tool_doe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-nimo.ai_tools.ai_tool_es">nimo.ai_tools.ai_tool_es</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-nimo.ai_tools.ai_tool_llmep">nimo.ai_tools.ai_tool_llmep</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-nimo.ai_tools.ai_tool_lse">nimo.ai_tools.ai_tool_lse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-nimo.ai_tools.ai_tool_nts">nimo.ai_tools.ai_tool_nts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-nimo.ai_tools.ai_tool_pdc">nimo.ai_tools.ai_tool_pdc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-nimo.ai_tools.ai_tool_physbo">nimo.ai_tools.ai_tool_physbo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-nimo.ai_tools.ai_tool_ptr">nimo.ai_tools.ai_tool_ptr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-nimo.ai_tools.ai_tool_re">nimo.ai_tools.ai_tool_re</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-nimo.ai_tools.ai_tool_rsvm">nimo.ai_tools.ai_tool_rsvm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-nimo.ai_tools.ai_tool_slesa">nimo.ai_tools.ai_tool_slesa</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-nimo.ai_tools.ai_tool_slesa_WAM">nimo.ai_tools.ai_tool_slesa_WAM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-nimo.ai_tools.bayesian_classification">nimo.ai_tools.bayesian_classification</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#module-nimo.ai_tools.ai_tool_bomp">nimo.ai_tools.ai_tool_bomp module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#nimo.ai_tools.ai_tool_bomp.BOMP"><code class="docutils literal notranslate"><span class="pre">BOMP</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="nimo.input_tools.html">nimo.input_tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nimo.output_tools.html">nimo.output_tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nimo.visualization.html">nimo.visualization</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#module-nimo.ai_tools.ai_tool_doe">nimo.ai_tools.ai_tool_combi module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#nimo.ai_tools.ai_tool_doe.DOE"><code class="docutils literal notranslate"><span class="pre">DOE</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#module-nimo.ai_tools.ai_tool_combi">nimo.ai_tools.ai_tool_doe module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#nimo.ai_tools.ai_tool_combi.COMBI"><code class="docutils literal notranslate"><span class="pre">COMBI</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#module-nimo.ai_tools.ai_tool_es">nimo.ai_tools.ai_tool_es module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#nimo.ai_tools.ai_tool_es.ES"><code class="docutils literal notranslate"><span class="pre">ES</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#module-nimo.ai_tools.ai_tool_pdc">nimo.ai_tools.ai_tool_pdc module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#nimo.ai_tools.ai_tool_pdc.PDC"><code class="docutils literal notranslate"><span class="pre">PDC</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#module-nimo.ai_tools.ai_tool_physbo">nimo.ai_tools.ai_tool_physbo module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#nimo.ai_tools.ai_tool_physbo.PHYSBO"><code class="docutils literal notranslate"><span class="pre">PHYSBO</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#module-nimo.ai_tools.ai_tool_ptr">nimo.ai_tools.ai_tool_ptr module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#nimo.ai_tools.ai_tool_ptr.PTR"><code class="docutils literal notranslate"><span class="pre">PTR</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#module-nimo.ai_tools.ai_tool_re">nimo.ai_tools.ai_tool_re module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#nimo.ai_tools.ai_tool_re.RE"><code class="docutils literal notranslate"><span class="pre">RE</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#module-nimo.ai_tools.ai_tool_rsvm">nimo.ai_tools.ai_tool_rsvm module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#nimo.ai_tools.ai_tool_rsvm.RSVM"><code class="docutils literal notranslate"><span class="pre">RSVM</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#module-nimo.ai_tools.ai_tool_slesa_WAM">nimo.ai_tools.ai_tool_slesa_WAM module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#nimo.ai_tools.ai_tool_slesa_WAM.SLESA_WAM"><code class="docutils literal notranslate"><span class="pre">SLESA_WAM</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#module-nimo.ai_tools.ai_tool_slesa">nimo.ai_tools.ai_tool_slesa module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#nimo.ai_tools.ai_tool_slesa.SLESA"><code class="docutils literal notranslate"><span class="pre">SLESA</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.input_tools.html">nimo.input_tools package</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.output_tools.html">nimo.output_tools package</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.visualization.html">nimo.visualization package</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
 </ul>
 
         </div>
       </div>
     </nav>
 
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
           <a href="index.html">NIMO</a>
       </nav>
@@ -126,8 +113,8 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="api.html">API Reference</a></li>
-      <li class="breadcrumb-item active">nimo.ai_tools package</li>
+          <li class="breadcrumb-item"><a href="api.html">API reference</a></li>
+      <li class="breadcrumb-item active">nimo.ai_tools</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -135,24 +122,57 @@
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
-  <section id="nimo-ai-tools-package">
-<h1>nimo.ai_tools package<a class="headerlink" href="#nimo-ai-tools-package" title="Link to this heading"></a></h1>
+
+  <section id="nimo-ai-tools">
+<h1>nimo.ai_tools<a class="headerlink" href="#nimo-ai-tools" title="Link to this heading"></a></h1>
+<section id="module-nimo.ai_tools.ai_tool_bald">
+<span id="nimo-ai-tools-ai-tool-bald"></span><h2>nimo.ai_tools.ai_tool_bald<a class="headerlink" href="#module-nimo.ai_tools.ai_tool_bald" title="Link to this heading"></a></h2>
+<p>BALD selection for categorical observations in NIMO candidate CSVs.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_bald.bald_scores">
+<span class="sig-prename descclassname"><span class="pre">nimo.ai_tools.ai_tool_bald.</span></span><span class="sig-name descname"><span class="pre">bald_scores</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">probabilities</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_bald.bald_scores" title="Link to this definition"></a></dt>
+<dd><p>Mutual information from posterior predictive probabilities [S, N, K].</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_bald.BALD">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.ai_tools.ai_tool_bald.</span></span><span class="sig-name descname"><span class="pre">BALD</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_proposals</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">samples</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4096</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lengthscale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.25</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prior_sd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_centers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">21</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scaling</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_bald.BALD" title="Link to this definition"></a></dt>
+<dd><p>Select a top-k BALD batch, without within-batch posterior updates.</p>
+<p>Exactly one rightmost objective column is used as a string class label.
+Blank cells are unobserved. Other columns must be finite numeric features.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_bald.BALD.load_data">
+<span class="sig-name descname"><span class="pre">load_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_bald.BALD.load_data" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_bald.BALD.select">
+<span class="sig-name descname"><span class="pre">select</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_bald.BALD.select" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
 <section id="module-nimo.ai_tools.ai_tool_blox">
-<span id="nimo-ai-tools-ai-tool-blox-module"></span><h2>nimo.ai_tools.ai_tool_blox module<a class="headerlink" href="#module-nimo.ai_tools.ai_tool_blox" title="Link to this heading"></a></h2>
+<span id="nimo-ai-tools-ai-tool-blox"></span><h2>nimo.ai_tools.ai_tool_blox<a class="headerlink" href="#module-nimo.ai_tools.ai_tool_blox" title="Link to this heading"></a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_blox.BLOX">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.ai_tools.ai_tool_blox.</span></span><span class="sig-name descname"><span class="pre">BLOX</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_proposals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_res</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_blox.BLOX" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Class of BLOX</p>
-<p>This class can select the next candidates by random exploration.</p>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.ai_tools.ai_tool_blox.</span></span><span class="sig-name descname"><span class="pre">BLOX</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_proposals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_res</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'fixed'</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">repropose_partial</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partial_observations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_blox.BLOX" title="Link to this definition"></a></dt>
+<dd><p>Class of BLOX</p>
+<p>This class selects candidates that expand the observed property space.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_blox.BLOX.load_data">
+<span class="sig-name descname"><span class="pre">load_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_blox.BLOX.load_data" title="Link to this definition"></a></dt>
+<dd><p>Split by the observation status of all selected properties.</p>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_blox.BLOX.calc_ai">
 <span class="sig-name descname"><span class="pre">calc_ai</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t_train</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_all</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">train_actions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test_actions</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_blox.BLOX.calc_ai" title="Link to this definition"></a></dt>
 <dd><p>Calculating the proposals by AI algorithm</p>
 <p>This function is for BLOX.
 This function do not depend on robot.
-If the new AI alborithm is developed, this function is only changed.</p>
+If the new AI algorithm is developed, this function is only changed.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -167,24 +187,6 @@ If the new AI alborithm is developed, this function is only changed.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>actions (list[int])</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_blox.BLOX.load_data">
-<span class="sig-name descname"><span class="pre">load_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_blox.BLOX.load_data" title="Link to this definition"></a></dt>
-<dd><p>Loading candidates</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>the list where observed objectives are stored
-X_all (list[float]): the list where all descriptors are stored
-train_actions (list[float]): the list where observed actions are stored
-test_actions (list[float]): the list where test actions are stored</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>t_train (list[float])</p>
 </dd>
 </dl>
 </dd></dl>
@@ -196,7 +198,7 @@ test_actions (list[float]): the list where test actions are stored</p>
 <p>This function do not depend on robot.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True (str) for success.</p>
+<dd class="field-odd"><p>Proposal rows for output_file=None, otherwise ‘True’.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -205,20 +207,25 @@ test_actions (list[float]): the list where test actions are stored</p>
 
 </section>
 <section id="module-nimo.ai_tools.ai_tool_bomp">
-<span id="nimo-ai-tools-ai-tool-bomp-module"></span><h2>nimo.ai_tools.ai_tool_bomp module<a class="headerlink" href="#module-nimo.ai_tools.ai_tool_bomp" title="Link to this heading"></a></h2>
+<span id="nimo-ai-tools-ai-tool-bomp"></span><h2>nimo.ai_tools.ai_tool_bomp<a class="headerlink" href="#module-nimo.ai_tools.ai_tool_bomp" title="Link to this heading"></a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_bomp.BOMP">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.ai_tools.ai_tool_bomp.</span></span><span class="sig-name descname"><span class="pre">BOMP</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_proposals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">physbo_score</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minimization</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">process_X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_res</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">training_res</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_bomp.BOMP" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Class of BOMP</p>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.ai_tools.ai_tool_bomp.</span></span><span class="sig-name descname"><span class="pre">BOMP</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_proposals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">physbo_score</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minimization</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">process_X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_res</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">training_res</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">repropose_partial</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_bomp.BOMP" title="Link to this definition"></a></dt>
+<dd><p>Class of BOMP</p>
 <p>This class can select the next candidates by Bayesian optimization based on PHYSBO package.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_bomp.BOMP.load_data">
+<span class="sig-name descname"><span class="pre">load_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_bomp.BOMP.load_data" title="Link to this definition"></a></dt>
+<dd><p>Split by the observation status of all selected properties.</p>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_bomp.BOMP.calc_ai">
 <span class="sig-name descname"><span class="pre">calc_ai</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t_train</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_all</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">train_actions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test_actions</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_bomp.BOMP.calc_ai" title="Link to this definition"></a></dt>
 <dd><p>Calculating the proposals by AI algorithm</p>
 <p>This function is for PHYSBO.
 This function do not depend on robot.
-If the new AI alborithm is developed, this function is only changed.</p>
+If the new AI algorithm is developed, this function is only changed.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -233,24 +240,6 @@ If the new AI alborithm is developed, this function is only changed.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>actions (list[int])</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_bomp.BOMP.load_data">
-<span class="sig-name descname"><span class="pre">load_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_bomp.BOMP.load_data" title="Link to this definition"></a></dt>
-<dd><p>Loading candidates</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>the list where observed objectives are stored
-X_all (list[float]): the list where all descriptors are stored
-train_actions (list[float]): the list where observed actions are stored
-test_actions (list[float]): the list where test actions are stored</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>t_train (list[float])</p>
 </dd>
 </dl>
 </dd></dl>
@@ -262,73 +251,7 @@ test_actions (list[float]): the list where test actions are stored</p>
 <p>This function do not depend on robot.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True (str) for success.</p>
-</dd>
-</dl>
-</dd></dl>
-
-</dd></dl>
-
-</section>
-<section id="module-nimo.ai_tools.ai_tool_doe">
-<span id="nimo-ai-tools-ai-tool-combi-module"></span><h2>nimo.ai_tools.ai_tool_combi module<a class="headerlink" href="#module-nimo.ai_tools.ai_tool_doe" title="Link to this heading"></a></h2>
-<dl class="py class">
-<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_doe.DOE">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.ai_tools.ai_tool_doe.</span></span><span class="sig-name descname"><span class="pre">DOE</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_proposals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_iter</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_doe.DOE" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Class of DOE</p>
-<p>This class can select the next candidates by exhaustive search.</p>
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_doe.DOE.calc_ai">
-<span class="sig-name descname"><span class="pre">calc_ai</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t_train</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_all</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">train_actions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test_actions</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_doe.DOE.calc_ai" title="Link to this definition"></a></dt>
-<dd><p>Calculating the proposals by AI algorithm</p>
-<p>This function is for RE.
-This function do not depend on robot.
-If the new AI alborithm is developed, this function is only changed.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>t_train</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list where observed objectives are stored</p></li>
-<li><p><strong>X_all</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list where all descriptors are stored</p></li>
-<li><p><strong>train_actions</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list where observed actions are stored</p></li>
-<li><p><strong>test_actions</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list where test actions are stored</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>the list where the selected actions are stored</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>actions (list[int])</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_doe.DOE.load_data">
-<span class="sig-name descname"><span class="pre">load_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_doe.DOE.load_data" title="Link to this definition"></a></dt>
-<dd><p>Loading candidates</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>the list where observed objectives are stored
-X_all (list[float]): the list where all descriptors are stored
-train_actions (list[float]): the list where observed actions are stored
-test_actions (list[float]): the list where test actions are stored</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>t_train (list[float])</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_doe.DOE.select">
-<span class="sig-name descname"><span class="pre">select</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_doe.DOE.select" title="Link to this definition"></a></dt>
-<dd><p>Selecting the proposals by MI algorithm</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True (str) for success.</p>
+<dd class="field-odd"><p>Proposal rows for output_file=None, otherwise ‘True’.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -337,38 +260,11 @@ test_actions (list[float]): the list where test actions are stored</p>
 
 </section>
 <section id="module-nimo.ai_tools.ai_tool_combi">
-<span id="nimo-ai-tools-ai-tool-doe-module"></span><h2>nimo.ai_tools.ai_tool_doe module<a class="headerlink" href="#module-nimo.ai_tools.ai_tool_combi" title="Link to this heading"></a></h2>
+<span id="nimo-ai-tools-ai-tool-combi"></span><h2>nimo.ai_tools.ai_tool_combi<a class="headerlink" href="#module-nimo.ai_tools.ai_tool_combi" title="Link to this heading"></a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_combi.COMBI">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.ai_tools.ai_tool_combi.</span></span><span class="sig-name descname"><span class="pre">COMBI</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_proposals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">physbo_score</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minimization</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">combi_ranges</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spread_elements</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_combi.COMBI" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Class of BOCOMBI</p>
-<p>This class can select the next candidates by Bayesian optimization based on PHYSBO package.</p>
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_combi.COMBI.calc_ai">
-<span class="sig-name descname"><span class="pre">calc_ai</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t_train</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_all</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">train_actions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test_actions</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_combi.COMBI.calc_ai" title="Link to this definition"></a></dt>
-<dd><p>Calculating the proposals by AI algorithm</p>
-<p>This function is for PHYSBO with inclination.
-This function do not depend on robot.
-If the new AI alborithm is developed, this function is only changed.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>t_train</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list where observed objectives are stored</p></li>
-<li><p><strong>X_all</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list where all descriptors are stored</p></li>
-<li><p><strong>train_actions</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list where observed actions are stored</p></li>
-<li><p><strong>test_actions</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list where test actions are stored</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>the list where the selected actions are stored</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>actions (list[int])</p>
-</dd>
-</dl>
-</dd></dl>
-
+<dd><p>Generate a composition spread by varying selected element pairs.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_combi.COMBI.load_data">
 <span class="sig-name descname"><span class="pre">load_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_combi.COMBI.load_data" title="Link to this definition"></a></dt>
@@ -388,35 +284,12 @@ test_actions (list[float]): the list where test actions are stored</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_combi.COMBI.select">
-<span class="sig-name descname"><span class="pre">select</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_combi.COMBI.select" title="Link to this definition"></a></dt>
-<dd><p>Main function to select the proposals by AI algorithm</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True (str) for success.</p>
-</dd>
-</dl>
-</dd></dl>
-
-</dd></dl>
-
-</section>
-<section id="module-nimo.ai_tools.ai_tool_es">
-<span id="nimo-ai-tools-ai-tool-es-module"></span><h2>nimo.ai_tools.ai_tool_es module<a class="headerlink" href="#module-nimo.ai_tools.ai_tool_es" title="Link to this heading"></a></h2>
-<dl class="py class">
-<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_es.ES">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.ai_tools.ai_tool_es.</span></span><span class="sig-name descname"><span class="pre">ES</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_proposals</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_es.ES" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Class of ES</p>
-<p>This class can select the next candidates by exhaustive search.</p>
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_es.ES.calc_ai">
-<span class="sig-name descname"><span class="pre">calc_ai</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t_train</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_all</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">train_actions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test_actions</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_es.ES.calc_ai" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_combi.COMBI.calc_ai">
+<span class="sig-name descname"><span class="pre">calc_ai</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t_train</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_all</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">train_actions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test_actions</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_combi.COMBI.calc_ai" title="Link to this definition"></a></dt>
 <dd><p>Calculating the proposals by AI algorithm</p>
-<p>This function is for RE.
+<p>This function is for PHYSBO with inclination.
 This function do not depend on robot.
-If the new AI alborithm is developed, this function is only changed.</p>
+If the new AI algorithm is developed, this function is only changed.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -436,8 +309,239 @@ If the new AI alborithm is developed, this function is only changed.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_combi.COMBI.select">
+<span class="sig-name descname"><span class="pre">select</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_combi.COMBI.select" title="Link to this definition"></a></dt>
+<dd><p>Main function to select the proposals by AI algorithm</p>
+<p>This function do not depend on robot.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Proposal rows for output_file=None, otherwise ‘True’.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-nimo.ai_tools.ai_tool_doe">
+<span id="nimo-ai-tools-ai-tool-doe"></span><h2>nimo.ai_tools.ai_tool_doe<a class="headerlink" href="#module-nimo.ai_tools.ai_tool_doe" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_doe.DOE">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.ai_tools.ai_tool_doe.</span></span><span class="sig-name descname"><span class="pre">DOE</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_proposals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_iter</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">repropose_partial</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_doe.DOE" title="Link to this definition"></a></dt>
+<dd><p>Select a batch in descriptor space using the chosen experimental design criterion.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_doe.DOE.load_data">
+<span class="sig-name descname"><span class="pre">load_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_doe.DOE.load_data" title="Link to this definition"></a></dt>
+<dd><p>Split by the observation status of all selected properties.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_doe.DOE.calc_ai">
+<span class="sig-name descname"><span class="pre">calc_ai</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t_train</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_all</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">train_actions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test_actions</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_doe.DOE.calc_ai" title="Link to this definition"></a></dt>
+<dd><p>Calculating the proposals by AI algorithm</p>
+<p>This function is for RE.
+This function do not depend on robot.
+If the new AI algorithm is developed, this function is only changed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>t_train</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list where observed objectives are stored</p></li>
+<li><p><strong>X_all</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list where all descriptors are stored</p></li>
+<li><p><strong>train_actions</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list where observed actions are stored</p></li>
+<li><p><strong>test_actions</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list where test actions are stored</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the list where the selected actions are stored</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>actions (list[int])</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_doe.DOE.select">
+<span class="sig-name descname"><span class="pre">select</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_doe.DOE.select" title="Link to this definition"></a></dt>
+<dd><p>Selecting the proposals by MI algorithm</p>
+<p>This function do not depend on robot.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Proposal rows for output_file=None, otherwise ‘True’.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-nimo.ai_tools.ai_tool_es">
+<span id="nimo-ai-tools-ai-tool-es"></span><h2>nimo.ai_tools.ai_tool_es<a class="headerlink" href="#module-nimo.ai_tools.ai_tool_es" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_es.ES">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.ai_tools.ai_tool_es.</span></span><span class="sig-name descname"><span class="pre">ES</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_proposals</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">repropose_partial</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_es.ES" title="Link to this definition"></a></dt>
+<dd><p>Class of ES</p>
+<p>This class can select the next candidates by exhaustive search.</p>
+<dl class="py method">
 <dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_es.ES.load_data">
 <span class="sig-name descname"><span class="pre">load_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_es.ES.load_data" title="Link to this definition"></a></dt>
+<dd><p>Split by the observation status of all selected properties.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_es.ES.calc_ai">
+<span class="sig-name descname"><span class="pre">calc_ai</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t_train</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_all</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">train_actions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test_actions</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_es.ES.calc_ai" title="Link to this definition"></a></dt>
+<dd><p>Calculating the proposals by AI algorithm</p>
+<p>This function is for RE.
+This function do not depend on robot.
+If the new AI algorithm is developed, this function is only changed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>t_train</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list where observed objectives are stored</p></li>
+<li><p><strong>X_all</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list where all descriptors are stored</p></li>
+<li><p><strong>train_actions</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list where observed actions are stored</p></li>
+<li><p><strong>test_actions</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list where test actions are stored</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the list where the selected actions are stored</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>actions (list[int])</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_es.ES.select">
+<span class="sig-name descname"><span class="pre">select</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_es.ES.select" title="Link to this definition"></a></dt>
+<dd><p>Selecting the proposals by MI algorithm</p>
+<p>This function do not depend on robot.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Proposal rows for output_file=None, otherwise ‘True’.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-nimo.ai_tools.ai_tool_llmep">
+<span id="nimo-ai-tools-ai-tool-llmep"></span><h2>nimo.ai_tools.ai_tool_llmep<a class="headerlink" href="#module-nimo.ai_tools.ai_tool_llmep" title="Link to this heading"></a></h2>
+<p>NIMO LLMEP local revision based on old/ai_tool_llmep.py.
+Web-search support retained; final vote aggregation is deterministic Python.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_llmep.LLMEP">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.ai_tools.ai_tool_llmep.</span></span><span class="sig-name descname"><span class="pre">LLMEP</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tie_seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_llmep.LLMEP" title="Link to this definition"></a></dt>
+<dd><p>Generate and validate candidate batches in one model response and aggregate votes.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_llmep.LLMEP.calc_ai">
+<span class="sig-name descname"><span class="pre">calc_ai</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t_train</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_all</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">train_actions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test_actions</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_llmep.LLMEP.calc_ai" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-nimo.ai_tools.ai_tool_lse">
+<span id="nimo-ai-tools-ai-tool-lse"></span><h2>nimo.ai_tools.ai_tool_lse<a class="headerlink" href="#module-nimo.ai_tools.ai_tool_lse" title="Link to this heading"></a></h2>
+<p>Level set estimation using PHYSBO’s latent Gaussian-process predictions.</p>
+<p>Equations (9)–(12) of Ishibashi et al. (2025), arXiv:2503.20272.
+Reference implementation: https://github.com/hideaki-ishibashi/stopping_LSE
+This implementation uses epsilon as the FULL margin width (the reference
+code’s <code class="docutils literal notranslate"><span class="pre">margin</span></code> is epsilon / 2). An omitted epsilon uses Appendix B.1 with L=5 and confidence=0.99.
+Batches use predicted-mean fantasies with fixed fitted GP parameters.
+GP learning selects the best marginal likelihood from five fixed lengthscale starts.
+This module selects and classifies only; margin confidence is not a stop decision.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_lse.lse_statistics">
+<span class="sig-prename descclassname"><span class="pre">nimo.ai_tools.ai_tool_lse.</span></span><span class="sig-name descname"><span class="pre">lse_statistics</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mean</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variance</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_lse.lse_statistics" title="Link to this definition"></a></dt>
+<dd><p>Return marginal probabilities, labels and Eq. (9) acquisition values.</p>
+<p>Latent-function variance is required, not noisy observation variance.
+Labels are <code class="docutils literal notranslate"><span class="pre">above</span></code>, <code class="docutils literal notranslate"><span class="pre">below</span></code> and <code class="docutils literal notranslate"><span class="pre">margin</span></code>. The latter means the
+value is believed to be in (threshold-epsilon/2, threshold+epsilon/2],
+not that a new phase/category has been discovered.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_lse.automatic_lse_epsilon">
+<span class="sig-prename descclassname"><span class="pre">nimo.ai_tools.ai_tool_lse.</span></span><span class="sig-name descname"><span class="pre">automatic_lse_epsilon</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal_variance</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">noise_variance</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_candidates</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_lse.automatic_lse_epsilon" title="Link to this definition"></a></dt>
+<dd><p>Full margin width from Appendix B.1, Eq. (57), for a stationary kernel.</p>
+<p>Variances must use the same output units. L=5 and confidence=0.99 are
+margin-setting defaults, not a stopping rule or a guarantee of GP calibration.
+Candidate count covers the full fixed pool, including observed candidates.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_lse.LSE">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.ai_tools.ai_tool_lse.</span></span><span class="sig-name descname"><span class="pre">LSE</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_proposals</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lse_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lse_epsilon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_res</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_lse.LSE" title="Link to this definition"></a></dt>
+<dd><p>Single-objective, fixed-threshold LSE over a finite candidate CSV.</p>
+<p>A row contains numeric features followed by one numeric objective; an
+empty objective is unmeasured. At least two measured rows are needed.
+Omitted epsilon uses the paper’s automatic width (L=5, confidence=0.99).
+GP hyperparameters, including observation noise, are learned from five
+deterministic lengthscale starts and selected by marginal likelihood.
+Each call fits on real observations only. Batches temporarily condition on
+predicted means with fixed hyperparameters; fantasies never enter the CSV
+or the reported real-data predictions. No observed row is proposed again.
+No previous model or state file is read. Selection and
+classification do not decide when an exploration loop should terminate.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_lse.LSE.load_data">
+<span class="sig-name descname"><span class="pre">load_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_lse.LSE.load_data" title="Link to this definition"></a></dt>
+<dd><p>Read the NIMO numeric CSV while preserving row-based action IDs.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_lse.LSE.evaluate">
+<span class="sig-name descname"><span class="pre">evaluate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_lse.LSE.evaluate" title="Link to this definition"></a></dt>
+<dd><p>Compute classification and acquisition values from the current CSV only.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_lse.LSE.select">
+<span class="sig-name descname"><span class="pre">select</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_lse.LSE.select" title="Link to this definition"></a></dt>
+<dd><p>Write a no-repeat batch using fixed-parameter predicted-mean fantasies.</p>
+<p>The original GP is restored before return. result/diagnostic moments
+describe real observations only; batch_trace holds conditional scores.
+Automatic epsilon is held fixed within this batch and recomputed from
+current real data at the next call. All score ties use CSV row order.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-nimo.ai_tools.ai_tool_nts">
+<span id="nimo-ai-tools-ai-tool-nts"></span><h2>nimo.ai_tools.ai_tool_nts<a class="headerlink" href="#module-nimo.ai_tools.ai_tool_nts" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_nts.dpp_mcmc">
+<span class="sig-prename descclassname"><span class="pre">nimo.ai_tools.ai_tool_nts.</span></span><span class="sig-name descname"><span class="pre">dpp_mcmc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kernel_matrix</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unnorm_prob</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_batch</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mcmc_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">200</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_nts.dpp_mcmc" title="Link to this definition"></a></dt>
+<dd><p>Returns a batch of next actions using DPP.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>kernel_matrix</strong> – Kernel matrix that represents repulsions.</p></li>
+<li><p><strong>unnorm_prob</strong> – Unnormalized probability.</p></li>
+<li><p><strong>initial_batch</strong> – Initial batch of actions.</p></li>
+<li><p><strong>sigma</strong> (<em>float</em><em>, </em><em>optional</em>) – Sigma for DPP. Defaults to 0.01.</p></li>
+<li><p><strong>batch_size</strong> (<em>int</em><em>, </em><em>optional</em>) – Batch size. Defaults to 10.</p></li>
+<li><p><strong>mcmc_length</strong> (<em>int</em><em>, </em><em>optional</em>) – Length of MCMC for DPP. Defaults to 200.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Batch of next actions.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_nts.NTS">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.ai_tools.ai_tool_nts.</span></span><span class="sig-name descname"><span class="pre">NTS</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_proposals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minimization</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_dpp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">re_seed</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_res</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_nts.NTS" title="Link to this definition"></a></dt>
+<dd><p>Sample candidates using threshold exceedances of Thompson draws.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_nts.NTS.load_data">
+<span class="sig-name descname"><span class="pre">load_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_nts.NTS.load_data" title="Link to this definition"></a></dt>
 <dd><p>Loading candidates</p>
 <p>This function do not depend on robot.</p>
 <dl class="field-list simple">
@@ -454,35 +558,12 @@ test_actions (list[float]): the list where test actions are stored</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_es.ES.select">
-<span class="sig-name descname"><span class="pre">select</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_es.ES.select" title="Link to this definition"></a></dt>
-<dd><p>Selecting the proposals by MI algorithm</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True (str) for success.</p>
-</dd>
-</dl>
-</dd></dl>
-
-</dd></dl>
-
-</section>
-<section id="module-nimo.ai_tools.ai_tool_pdc">
-<span id="nimo-ai-tools-ai-tool-pdc-module"></span><h2>nimo.ai_tools.ai_tool_pdc module<a class="headerlink" href="#module-nimo.ai_tools.ai_tool_pdc" title="Link to this heading"></a></h2>
-<dl class="py class">
-<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_pdc.PDC">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.ai_tools.ai_tool_pdc.</span></span><span class="sig-name descname"><span class="pre">PDC</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_proposals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pdc_estimation</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pdc_sampling</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_res</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_pdc.PDC" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Class of PDC</p>
-<p>This class can select the next candidates by phase diagram construction.</p>
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_pdc.PDC.calc_ai">
-<span class="sig-name descname"><span class="pre">calc_ai</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t_train</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_all</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">train_actions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test_actions</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_pdc.PDC.calc_ai" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_nts.NTS.calc_ai">
+<span class="sig-name descname"><span class="pre">calc_ai</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t_train</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_all</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">train_actions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test_actions</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_nts.NTS.calc_ai" title="Link to this definition"></a></dt>
 <dd><p>Calculating the proposals by AI algorithm</p>
-<p>This function is for PDC.
+<p>This function is for RE.
 This function do not depend on robot.
-If the new AI alborithm is developed, this function is only changed.</p>
+If the new AI algorithm is developed, this function is only changed.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -501,6 +582,28 @@ If the new AI alborithm is developed, this function is only changed.</p>
 </dl>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_nts.NTS.select">
+<span class="sig-name descname"><span class="pre">select</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_nts.NTS.select" title="Link to this definition"></a></dt>
+<dd><p>Selecting the proposals by MI algorithm</p>
+<p>This function do not depend on robot.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Proposal rows for output_file=None, otherwise ‘True’.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-nimo.ai_tools.ai_tool_pdc">
+<span id="nimo-ai-tools-ai-tool-pdc"></span><h2>nimo.ai_tools.ai_tool_pdc<a class="headerlink" href="#module-nimo.ai_tools.ai_tool_pdc" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_pdc.PDC">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.ai_tools.ai_tool_pdc.</span></span><span class="sig-name descname"><span class="pre">PDC</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_proposals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pdc_estimation</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pdc_sampling</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_res</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_pdc.PDC" title="Link to this definition"></a></dt>
+<dd><p>Class of PDC</p>
+<p>This class can select the next candidates by phase diagram construction.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_pdc.PDC.load_data">
 <span class="sig-name descname"><span class="pre">load_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_pdc.PDC.load_data" title="Link to this definition"></a></dt>
@@ -520,35 +623,12 @@ test_actions (list[float]): the list where test actions are stored</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_pdc.PDC.select">
-<span class="sig-name descname"><span class="pre">select</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_pdc.PDC.select" title="Link to this definition"></a></dt>
-<dd><p>Selecting the proposals by MI algorithm</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True (str) for success.</p>
-</dd>
-</dl>
-</dd></dl>
-
-</dd></dl>
-
-</section>
-<section id="module-nimo.ai_tools.ai_tool_physbo">
-<span id="nimo-ai-tools-ai-tool-physbo-module"></span><h2>nimo.ai_tools.ai_tool_physbo module<a class="headerlink" href="#module-nimo.ai_tools.ai_tool_physbo" title="Link to this heading"></a></h2>
-<dl class="py class">
-<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_physbo.PHYSBO">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.ai_tools.ai_tool_physbo.</span></span><span class="sig-name descname"><span class="pre">PHYSBO</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_proposals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">physbo_score</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minimization</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_res</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">training_res</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_physbo.PHYSBO" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Class of PHYSBO</p>
-<p>This class can select the next candidates by Bayesian optimization based on PHYSBO package.</p>
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_physbo.PHYSBO.calc_ai">
-<span class="sig-name descname"><span class="pre">calc_ai</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t_train</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_all</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">train_actions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test_actions</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_physbo.PHYSBO.calc_ai" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_pdc.PDC.calc_ai">
+<span class="sig-name descname"><span class="pre">calc_ai</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t_train</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_all</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">train_actions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test_actions</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_pdc.PDC.calc_ai" title="Link to this definition"></a></dt>
 <dd><p>Calculating the proposals by AI algorithm</p>
-<p>This function is for PHYSBO.
+<p>This function is for PDC.
 This function do not depend on robot.
-If the new AI alborithm is developed, this function is only changed.</p>
+If the new AI algorithm is developed, this function is only changed.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -568,19 +648,54 @@ If the new AI alborithm is developed, this function is only changed.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_physbo.PHYSBO.load_data">
-<span class="sig-name descname"><span class="pre">load_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_physbo.PHYSBO.load_data" title="Link to this definition"></a></dt>
-<dd><p>Loading candidates</p>
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_pdc.PDC.select">
+<span class="sig-name descname"><span class="pre">select</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_pdc.PDC.select" title="Link to this definition"></a></dt>
+<dd><p>Selecting the proposals by MI algorithm</p>
 <p>This function do not depend on robot.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>the list where observed objectives are stored
-X_all (list[float]): the list where all descriptors are stored
-train_actions (list[float]): the list where observed actions are stored
-test_actions (list[float]): the list where test actions are stored</p>
+<dd class="field-odd"><p>Proposal rows for output_file=None, otherwise ‘True’.</p>
 </dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>t_train (list[float])</p>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-nimo.ai_tools.ai_tool_physbo">
+<span id="nimo-ai-tools-ai-tool-physbo"></span><h2>nimo.ai_tools.ai_tool_physbo<a class="headerlink" href="#module-nimo.ai_tools.ai_tool_physbo" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_physbo.PHYSBO">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.ai_tools.ai_tool_physbo.</span></span><span class="sig-name descname"><span class="pre">PHYSBO</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_proposals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">physbo_score</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minimization</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_res</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">training_res</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">repropose_partial</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_physbo.PHYSBO" title="Link to this definition"></a></dt>
+<dd><p>Class of PHYSBO</p>
+<p>This class can select the next candidates by Bayesian optimization based on PHYSBO package.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_physbo.PHYSBO.load_data">
+<span class="sig-name descname"><span class="pre">load_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_physbo.PHYSBO.load_data" title="Link to this definition"></a></dt>
+<dd><p>Split by the observation status of all selected properties.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_physbo.PHYSBO.calc_ai">
+<span class="sig-name descname"><span class="pre">calc_ai</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t_train</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_all</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">train_actions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test_actions</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_physbo.PHYSBO.calc_ai" title="Link to this definition"></a></dt>
+<dd><p>Calculating the proposals by AI algorithm</p>
+<p>This function is for PHYSBO.
+This function do not depend on robot.
+If the new AI algorithm is developed, this function is only changed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>t_train</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list where observed objectives are stored</p></li>
+<li><p><strong>X_all</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list where all descriptors are stored</p></li>
+<li><p><strong>train_actions</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list where observed actions are stored</p></li>
+<li><p><strong>test_actions</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list where test actions are stored</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the list where the selected actions are stored</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>actions (list[int])</p>
 </dd>
 </dl>
 </dd></dl>
@@ -592,7 +707,7 @@ test_actions (list[float]): the list where test actions are stored</p>
 <p>This function do not depend on robot.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True (str) for success.</p>
+<dd class="field-odd"><p>Proposal rows for output_file=None, otherwise ‘True’.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -601,20 +716,25 @@ test_actions (list[float]): the list where test actions are stored</p>
 
 </section>
 <section id="module-nimo.ai_tools.ai_tool_ptr">
-<span id="nimo-ai-tools-ai-tool-ptr-module"></span><h2>nimo.ai_tools.ai_tool_ptr module<a class="headerlink" href="#module-nimo.ai_tools.ai_tool_ptr" title="Link to this heading"></a></h2>
+<span id="nimo-ai-tools-ai-tool-ptr"></span><h2>nimo.ai_tools.ai_tool_ptr<a class="headerlink" href="#module-nimo.ai_tools.ai_tool_ptr" title="Link to this heading"></a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_ptr.PTR">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.ai_tools.ai_tool_ptr.</span></span><span class="sig-name descname"><span class="pre">PTR</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_proposals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ptr_ranges</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_res</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_ptr.PTR" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Class of PTR</p>
-<p>This class can select the next candidates by random exploration.</p>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.ai_tools.ai_tool_ptr.</span></span><span class="sig-name descname"><span class="pre">PTR</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_proposals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ptr_ranges</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_res</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">repropose_partial</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partial_observations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_ptr.PTR" title="Link to this definition"></a></dt>
+<dd><p>Class of PTR</p>
+<p>This class can select the next candidates by joint target-range probability.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_ptr.PTR.load_data">
+<span class="sig-name descname"><span class="pre">load_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_ptr.PTR.load_data" title="Link to this definition"></a></dt>
+<dd><p>Split by the observation status of all selected properties.</p>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_ptr.PTR.calc_ai">
 <span class="sig-name descname"><span class="pre">calc_ai</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t_train</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_all</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">train_actions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test_actions</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_ptr.PTR.calc_ai" title="Link to this definition"></a></dt>
 <dd><p>Calculating the proposals by AI algorithm</p>
-<p>This function is for BLOX.
+<p>This function is for PTR.
 This function do not depend on robot.
-If the new AI alborithm is developed, this function is only changed.</p>
+If the new AI algorithm is developed, this function is only changed.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -629,24 +749,6 @@ If the new AI alborithm is developed, this function is only changed.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>actions (list[int])</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_ptr.PTR.load_data">
-<span class="sig-name descname"><span class="pre">load_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_ptr.PTR.load_data" title="Link to this definition"></a></dt>
-<dd><p>Loading candidates</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>the list where observed objectives are stored
-X_all (list[float]): the list where all descriptors are stored
-train_actions (list[float]): the list where observed actions are stored
-test_actions (list[float]): the list where test actions are stored</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>t_train (list[float])</p>
 </dd>
 </dl>
 </dd></dl>
@@ -658,7 +760,7 @@ test_actions (list[float]): the list where test actions are stored</p>
 <p>This function do not depend on robot.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True (str) for success.</p>
+<dd class="field-odd"><p>Proposal rows for output_file=None, otherwise ‘True’.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -667,20 +769,25 @@ test_actions (list[float]): the list where test actions are stored</p>
 
 </section>
 <section id="module-nimo.ai_tools.ai_tool_re">
-<span id="nimo-ai-tools-ai-tool-re-module"></span><h2>nimo.ai_tools.ai_tool_re module<a class="headerlink" href="#module-nimo.ai_tools.ai_tool_re" title="Link to this heading"></a></h2>
+<span id="nimo-ai-tools-ai-tool-re"></span><h2>nimo.ai_tools.ai_tool_re<a class="headerlink" href="#module-nimo.ai_tools.ai_tool_re" title="Link to this heading"></a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_re.RE">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.ai_tools.ai_tool_re.</span></span><span class="sig-name descname"><span class="pre">RE</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_proposals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">process_X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">re_seed</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_re.RE" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Class of RE</p>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.ai_tools.ai_tool_re.</span></span><span class="sig-name descname"><span class="pre">RE</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_proposals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">process_X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">re_seed</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">repropose_partial</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_re.RE" title="Link to this definition"></a></dt>
+<dd><p>Class of RE</p>
 <p>This class can select the next candidates by random exploration.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_re.RE.load_data">
+<span class="sig-name descname"><span class="pre">load_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_re.RE.load_data" title="Link to this definition"></a></dt>
+<dd><p>Split by the observation status of all selected properties.</p>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_re.RE.calc_ai">
 <span class="sig-name descname"><span class="pre">calc_ai</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t_train</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_all</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">train_actions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test_actions</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_re.RE.calc_ai" title="Link to this definition"></a></dt>
 <dd><p>Calculating the proposals by AI algorithm</p>
 <p>This function is for RE.
 This function do not depend on robot.
-If the new AI alborithm is developed, this function is only changed.</p>
+If the new AI algorithm is developed, this function is only changed.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -695,24 +802,6 @@ If the new AI alborithm is developed, this function is only changed.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>actions (list[int])</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_re.RE.load_data">
-<span class="sig-name descname"><span class="pre">load_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_re.RE.load_data" title="Link to this definition"></a></dt>
-<dd><p>Loading candidates</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>the list where observed objectives are stored
-X_all (list[float]): the list where all descriptors are stored
-train_actions (list[float]): the list where observed actions are stored
-test_actions (list[float]): the list where test actions are stored</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>t_train (list[float])</p>
 </dd>
 </dl>
 </dd></dl>
@@ -724,7 +813,7 @@ test_actions (list[float]): the list where test actions are stored</p>
 <p>This function do not depend on robot.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True (str) for success.</p>
+<dd class="field-odd"><p>Proposal rows for output_file=None, otherwise ‘True’.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -733,38 +822,12 @@ test_actions (list[float]): the list where test actions are stored</p>
 
 </section>
 <section id="module-nimo.ai_tools.ai_tool_rsvm">
-<span id="nimo-ai-tools-ai-tool-rsvm-module"></span><h2>nimo.ai_tools.ai_tool_rsvm module<a class="headerlink" href="#module-nimo.ai_tools.ai_tool_rsvm" title="Link to this heading"></a></h2>
+<span id="nimo-ai-tools-ai-tool-rsvm"></span><h2>nimo.ai_tools.ai_tool_rsvm<a class="headerlink" href="#module-nimo.ai_tools.ai_tool_rsvm" title="Link to this heading"></a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_rsvm.RSVM">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.ai_tools.ai_tool_rsvm.</span></span><span class="sig-name descname"><span class="pre">RSVM</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_proposals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">other_datasets</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minimization</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_res</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_rsvm.RSVM" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Class of RSVM</p>
+<dd><p>Class of RSVM</p>
 <p>This class can select the next candidates by rank SVM.</p>
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_rsvm.RSVM.calc_ai">
-<span class="sig-name descname"><span class="pre">calc_ai</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t_train</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_all</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">train_actions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test_actions</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_rsvm.RSVM.calc_ai" title="Link to this definition"></a></dt>
-<dd><p>Calculating the proposals by AI algorithm</p>
-<p>This function is for RSVM.
-This function do not depend on robot.
-If the new AI alborithm is developed, this function is only changed.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>t_train</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list where observed objectives are stored</p></li>
-<li><p><strong>X_all</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list where all descriptors are stored</p></li>
-<li><p><strong>train_actions</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list where observed actions are stored</p></li>
-<li><p><strong>test_actions</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list where test actions are stored</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>the list where the selected actions are stored</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>actions (list[int])</p>
-</dd>
-</dl>
-</dd></dl>
-
 <dl class="py method">
 <dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_rsvm.RSVM.load_data">
 <span class="sig-name descname"><span class="pre">load_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_rsvm.RSVM.load_data" title="Link to this definition"></a></dt>
@@ -784,75 +847,12 @@ test_actions (list[float]): the list where test actions are stored</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_rsvm.RSVM.select">
-<span class="sig-name descname"><span class="pre">select</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_rsvm.RSVM.select" title="Link to this definition"></a></dt>
-<dd><p>Selecting the proposals by MI algorithm</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True (str) for success.</p>
-</dd>
-</dl>
-</dd></dl>
-
-</dd></dl>
-
-</section>
-<section id="module-nimo.ai_tools.ai_tool_slesa_WAM">
-<span id="nimo-ai-tools-ai-tool-slesa-wam-module"></span><h2>nimo.ai_tools.ai_tool_slesa_WAM module<a class="headerlink" href="#module-nimo.ai_tools.ai_tool_slesa_WAM" title="Link to this heading"></a></h2>
-<dl class="py class">
-<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_slesa_WAM.SLESA_WAM">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.ai_tools.ai_tool_slesa_WAM.</span></span><span class="sig-name descname"><span class="pre">SLESA_WAM</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_discretize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_plot_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_slesa_WAM.SLESA_WAM" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Class of SLESA WAM</p>
-<p>This class can select the next candidates by random exploration.</p>
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_slesa_WAM.SLESA_WAM.calculation">
-<span class="sig-name descname"><span class="pre">calculation</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_slesa_WAM.SLESA_WAM.calculation" title="Link to this definition"></a></dt>
-<dd><p>Calculation of WAM</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True (str) for success.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_slesa_WAM.SLESA_WAM.load_data">
-<span class="sig-name descname"><span class="pre">load_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_slesa_WAM.SLESA_WAM.load_data" title="Link to this definition"></a></dt>
-<dd><p>Loading candidates</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>the list where observed objectives are stored
-X_all (list[float]): the list where all descriptors are stored
-train_actions (list[float]): the list where observed actions are stored
-test_actions (list[float]): the list where test actions are stored</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>t_train (list[float])</p>
-</dd>
-</dl>
-</dd></dl>
-
-</dd></dl>
-
-</section>
-<section id="module-nimo.ai_tools.ai_tool_slesa">
-<span id="nimo-ai-tools-ai-tool-slesa-module"></span><h2>nimo.ai_tools.ai_tool_slesa module<a class="headerlink" href="#module-nimo.ai_tools.ai_tool_slesa" title="Link to this heading"></a></h2>
-<dl class="py class">
-<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_slesa.SLESA">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.ai_tools.ai_tool_slesa.</span></span><span class="sig-name descname"><span class="pre">SLESA</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_proposals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slesa_beta_max</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slesa_beta_num</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">re_seed</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_res</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_slesa.SLESA" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Class of SLESA</p>
-<p>This class can select the next candidates by random exploration.</p>
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_slesa.SLESA.calc_ai">
-<span class="sig-name descname"><span class="pre">calc_ai</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t_train</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_all</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">train_actions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test_actions</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_slesa.SLESA.calc_ai" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_rsvm.RSVM.calc_ai">
+<span class="sig-name descname"><span class="pre">calc_ai</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t_train</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_all</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">train_actions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test_actions</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_rsvm.RSVM.calc_ai" title="Link to this definition"></a></dt>
 <dd><p>Calculating the proposals by AI algorithm</p>
-<p>This function is for BLOX.
+<p>This function is for RSVM.
 This function do not depend on robot.
-If the new AI alborithm is developed, this function is only changed.</p>
+If the new AI algorithm is developed, this function is only changed.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -872,6 +872,27 @@ If the new AI alborithm is developed, this function is only changed.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_rsvm.RSVM.select">
+<span class="sig-name descname"><span class="pre">select</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_rsvm.RSVM.select" title="Link to this definition"></a></dt>
+<dd><p>Selecting the proposals by MI algorithm</p>
+<p>This function do not depend on robot.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Proposal rows for output_file=None, otherwise ‘True’.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-nimo.ai_tools.ai_tool_slesa">
+<span id="nimo-ai-tools-ai-tool-slesa"></span><h2>nimo.ai_tools.ai_tool_slesa<a class="headerlink" href="#module-nimo.ai_tools.ai_tool_slesa" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_slesa.SLESA">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.ai_tools.ai_tool_slesa.</span></span><span class="sig-name descname"><span class="pre">SLESA</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_proposals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slesa_beta_max</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slesa_beta_num</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">re_seed</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_res</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_slesa.SLESA" title="Link to this definition"></a></dt>
+<dd><p>Select successive batches along an inverse-temperature schedule using SLESA logs.</p>
+<dl class="py method">
 <dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_slesa.SLESA.load_data">
 <span class="sig-name descname"><span class="pre">load_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_slesa.SLESA.load_data" title="Link to this definition"></a></dt>
 <dd><p>Loading candidates</p>
@@ -890,15 +911,107 @@ test_actions (list[float]): the list where test actions are stored</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_slesa.SLESA.calc_ai">
+<span class="sig-name descname"><span class="pre">calc_ai</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t_train</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_all</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">train_actions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test_actions</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_slesa.SLESA.calc_ai" title="Link to this definition"></a></dt>
+<dd><p>Calculating the proposals by AI algorithm</p>
+<p>This function is for BLOX.
+This function do not depend on robot.
+If the new AI algorithm is developed, this function is only changed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>t_train</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list where observed objectives are stored</p></li>
+<li><p><strong>X_all</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list where all descriptors are stored</p></li>
+<li><p><strong>train_actions</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list where observed actions are stored</p></li>
+<li><p><strong>test_actions</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list where test actions are stored</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the list where the selected actions are stored</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>actions (list[int])</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_slesa.SLESA.select">
 <span class="sig-name descname"><span class="pre">select</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_slesa.SLESA.select" title="Link to this definition"></a></dt>
 <dd><p>Selecting the proposals by MI algorithm</p>
 <p>This function do not depend on robot.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Proposal rows for output_file=None, otherwise ‘True’.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-nimo.ai_tools.ai_tool_slesa_WAM">
+<span id="nimo-ai-tools-ai-tool-slesa-wam"></span><h2>nimo.ai_tools.ai_tool_slesa_WAM<a class="headerlink" href="#module-nimo.ai_tools.ai_tool_slesa_WAM" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_slesa_WAM.SLESA_WAM">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.ai_tools.ai_tool_slesa_WAM.</span></span><span class="sig-name descname"><span class="pre">SLESA_WAM</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_discretize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_plot_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_slesa_WAM.SLESA_WAM" title="Link to this definition"></a></dt>
+<dd><p>Analyze SLESA histories using the recorded energy and candidate index files.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_slesa_WAM.SLESA_WAM.load_data">
+<span class="sig-name descname"><span class="pre">load_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_slesa_WAM.SLESA_WAM.load_data" title="Link to this definition"></a></dt>
+<dd><p>Loading candidates</p>
+<p>This function do not depend on robot.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the list where observed objectives are stored
+X_all (list[float]): the list where all descriptors are stored
+train_actions (list[float]): the list where observed actions are stored
+test_actions (list[float]): the list where test actions are stored</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>t_train (list[float])</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nimo.ai_tools.ai_tool_slesa_WAM.SLESA_WAM.calculation">
+<span class="sig-name descname"><span class="pre">calculation</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.ai_tool_slesa_WAM.SLESA_WAM.calculation" title="Link to this definition"></a></dt>
+<dd><p>Calculation of WAM</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>True (str) for success.</p>
 </dd>
 </dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-nimo.ai_tools.bayesian_classification">
+<span id="nimo-ai-tools-bayesian-classification"></span><h2>nimo.ai_tools.bayesian_classification<a class="headerlink" href="#module-nimo.ai_tools.bayesian_classification" title="Link to this heading"></a></h2>
+<p>Bayesian classification models, independent of acquisition functions.</p>
+<p>RBF multiclass logistic regression with a Gaussian prior and a Laplace
+posterior. Features use deterministic candidate-based centers in arbitrary dimensions.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="nimo.ai_tools.bayesian_classification.positive">
+<span class="sig-prename descclassname"><span class="pre">nimo.ai_tools.bayesian_classification.</span></span><span class="sig-name descname"><span class="pre">positive</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.bayesian_classification.positive" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="nimo.ai_tools.bayesian_classification.RBFClassifier">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.ai_tools.bayesian_classification.</span></span><span class="sig-name descname"><span class="pre">RBFClassifier</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lengthscale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.25</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prior_sd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_centers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">21</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scaling</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.bayesian_classification.RBFClassifier" title="Link to this definition"></a></dt>
+<dd><dl class="py method">
+<dt class="sig sig-object py" id="nimo.ai_tools.bayesian_classification.RBFClassifier.features">
+<span class="sig-name descname"><span class="pre">features</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.bayesian_classification.RBFClassifier.features" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nimo.ai_tools.bayesian_classification.RBFClassifier.posterior_predictions">
+<span class="sig-name descname"><span class="pre">posterior_predictions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">samples</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4096</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.ai_tools.bayesian_classification.RBFClassifier.posterior_predictions" title="Link to this definition"></a></dt>
+<dd><p>Return [posterior draw, candidate, class] probabilities.</p>
+<p>y uses -1 for unobserved candidates and contiguous 0..K-1 class IDs
+for observed labels. No unobserved labels are accepted by this API.</p>
 </dd></dl>
 
 </dd></dl>
@@ -910,20 +1023,20 @@ test_actions (list[float]): the list where test actions are stored</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="nimo.html" class="btn btn-neutral float-left" title="nimo package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="nimo.input_tools.html" class="btn btn-neutral float-right" title="nimo.input_tools package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="nimo.html" class="btn btn-neutral float-left" title="Public API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="nimo.input_tools.html" class="btn btn-neutral float-right" title="nimo.input_tools" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024-, NIMO developers.</p>
+    <p>&#169; Copyright 2024–2026, NIMO developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
     provided by <a href="https://readthedocs.org">Read the Docs</a>.
-   
+
 
 </footer>
         </div>
@@ -932,20 +1045,9 @@ test_actions (list[float]): the list where test actions are stored</p>
   </div>
   <script>
       jQuery(function () {
-          SphinxRtdTheme.Navigation.enable(false);
+          SphinxRtdTheme.Navigation.enable(true);
       });
   </script>
-    <!-- Theme Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-XXXXXXX-1"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'UA-XXXXXXX-1', {
-          'anonymize_ip': false,
-      });
-    </script> 
 
 </body>
 </html>

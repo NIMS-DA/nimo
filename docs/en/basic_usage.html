@@ -6,34 +6,35 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Basic Usage &mdash; NIMO 3.0.0 documentation</title>
+  <title>Basic usage &mdash; NIMO 3.0.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/nimo.css?v=139c2d1c" />
 
-  
+
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=acc74ff5"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
-      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Example of Main Script" href="main_sample.html" />
-    <link rel="prev" title="Install and Uninstall" href="install.html" /> 
+    <link rel="next" title="Recording measurements" href="measurements.html" />
+    <link rel="prev" title="Install and Uninstall" href="install.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
-        <div class="wy-side-nav-search"  style="background: #2980B9" >
+        <div class="wy-side-nav-search" >
 
-          
-          
+
+
+
           <a href="index.html">
-            
+
               <img src="_static/NIMO.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
@@ -43,70 +44,54 @@
     <input type="hidden" name="area" value="default" />
   </form>
 </div>
+
+
+
+  <div class="nimo-edition">
+    <span>v3.0.0</span>
+    <a hreflang="ja" lang="ja" href="../ja/basic_usage.html">日本語</a>
+  </div>
+
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="install.html">Install and Uninstall</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Basic Usage</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#tutorial">Tutorial</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#import">Import</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#definition-of-parameters">Definition of parameters</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#preparation-of-candidates-file">Preparation of candidates file</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#proposals-file-by-exploration-algorithm">Proposals file by exploration algorithm</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#execution-of-exploration-algorithm">Execution of exploration algorithm</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#arguments">Arguments</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Basic usage</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#prepare-a-candidate-table">Prepare a candidate table</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#using-a-csv-file">Using a CSV file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#using-a-python-list">Using a Python list</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#apply-constraints-when-preparing-the-candidate-table">Apply constraints when preparing the candidate table</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#creation-of-input-files-for-robotic-experiments-and-execution-of-robotic-experiments">Creation of input files for robotic experiments and execution of robotic experiments</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id1">Arguments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#select-and-record-a-first-batch">Select and record a first batch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#choose-lists-or-csv-files">Choose lists or CSV files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#run-the-same-experiment-with-csv-files">Run the same experiment with CSV files</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#analysis-of-results-by-robotic-experiments-and-update-of-candidates-files">Analysis of results by robotic experiments and update of candidates files</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id2">Arguments</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#storing-and-updating-results-history">Storing and updating results history</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id3">Arguments</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#visualization-of-results">Visualization of results</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#visualization-of-history">Visualization of history</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id4">Arguments</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#distributions-of-objective-functions">Distributions of objective functions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id5">Arguments</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#predicted-phase-diagram">Predicted phase diagram</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id6">Arguments</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#usage-of-original-module">Usage of original module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#preparation-of-ai-tool-original-py">Preparation of <code class="docutils literal notranslate"><span class="pre">ai_tool_original.py</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#preparation-of-preparation-input-original-py">Preparation of <code class="docutils literal notranslate"><span class="pre">preparation_input_original.py</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#preparation-of-analysis-output-original-py">Preparation of <code class="docutils literal notranslate"><span class="pre">analysis_output_original.py</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#write-the-objective-function-values-to-the-candidates-file">Write the objective function values to the candidates file</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id7">Arguments</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#storing-proposed-experimental-conditions-as-a-python-list">Storing Proposed Experimental Conditions as a Python List</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id8">Arguments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#phase-diagram-tutorial">Phase diagram tutorial</a></li>
 </ul>
 </li>
 </ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="main_sample.html">Example of Main Script</a></li>
+<p class="caption" role="heading"><span class="caption-text">Planning experiments</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="measurements.html">Recording measurements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objectives.html">Choosing which properties to optimize</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ai_tools_manual_en.html">Selection methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="main_sample.html">Runnable examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integration.html">Instruments, history and visualization</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ivoryos.html">IvoryOS Interface</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ai_tools_manual_en.html">AI Tool Modules</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api.html">API Reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API reference</a></li>
 </ul>
 
         </div>
       </div>
     </nav>
 
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
           <a href="index.html">NIMO</a>
       </nav>
@@ -116,7 +101,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Basic Usage</li>
+      <li class="breadcrumb-item active">Basic usage</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -124,495 +109,276 @@
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
+
   <section id="basic-usage">
-<h1>Basic Usage<a class="headerlink" href="#basic-usage" title="Link to this heading"></a></h1>
-<section id="tutorial">
-<h2>Tutorial<a class="headerlink" href="#tutorial" title="Link to this heading"></a></h2>
-<p>You can try NIMO examples using Google Colaboratory notebooks.
-If you want to learn how to use NIMO by running the actual code, please use the link below.</p>
-<a class="reference external image-reference" href="https://colab.research.google.com/github/NIMS-DA/nimo/blob/main/docs/en/tutorial/tutorial_en.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" />
-</a>
-</section>
-<section id="import">
-<h2>Import<a class="headerlink" href="#import" title="Link to this heading"></a></h2>
-<p>First, we will import NIMO.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
-</pre></div>
-</div>
-</section>
-<section id="definition-of-parameters">
-<h2>Definition of parameters<a class="headerlink" href="#definition-of-parameters" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">n_objectives</span></code>: Specify the number of objective functions.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">n_proposals</span></code>: Specify the number of experimental conditions proposed by the exploration algorithm in one cycle. This corresponds to the number of parallel experiments in a robotic experiments.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">n_cycles</span></code>: Specify the number of cycles.</p></li>
-</ul>
-<p>For example, if the number of objective functions is two, the number of parallel experiments is two, and the optimization is performed in three cycles,
-the following settings are used.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">n_objectives</span> <span class="o">=</span> <span class="mi">2</span>
-<span class="n">n_proposals</span> <span class="o">=</span> <span class="mi">2</span>
-<span class="n">n_cycles</span> <span class="o">=</span> <span class="mi">3</span>
-</pre></div>
-</div>
-</section>
-<section id="preparation-of-candidates-file">
-<h2>Preparation of candidates file<a class="headerlink" href="#preparation-of-candidates-file" title="Link to this heading"></a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">candidates_file</span></code> is a file listing the conditions of the experiment.</p>
-<p>The candidates file is prepared in advance as follows.
-The example is that there is a <span class="math notranslate nohighlight">\(d\)</span> dimensional descriptor and <span class="math notranslate nohighlight">\(l\)</span> objective functions are considered.
-Enter all the candidate descriptors in the first <span class="math notranslate nohighlight">\(d\)</span> column.
-This is the search space for the materials, and there should be no empty space in this part.
-In the subsequent <span class="math notranslate nohighlight">\(l\)</span> column, enter the value of the objective functions.
-If there is no experimental data in the initial stage, the all part of objective functions will be left blank.</p>
+<h1>Basic usage<a class="headerlink" href="#basic-usage" title="Link to this heading"></a></h1>
+<section id="prepare-a-candidate-table">
+<h2>Prepare a candidate table<a class="headerlink" href="#prepare-a-candidate-table" title="Link to this heading"></a></h2>
+<p>List one possible experiment per row. CSV files and Python lists use the same
+table layout. You can easily create a candidate table by describing your experimental
+conditions and constraints in a natural language prompt to a large language model
+(LLM) such as Claude or ChatGPT.</p>
+<p>In this example, each descriptor, <code class="docutils literal notranslate"><span class="pre">x1</span></code> and <code class="docutils literal notranslate"><span class="pre">x2</span></code>, takes three
+values (0, 0.5 and 1). This gives nine candidate conditions. Each experiment
+measures two properties, <code class="docutils literal notranslate"><span class="pre">y1</span></code> and <code class="docutils literal notranslate"><span class="pre">y2</span></code>.</p>
+<section id="using-a-csv-file">
+<h3>Using a CSV file<a class="headerlink" href="#using-a-csv-file" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Enter the column names in the first row of a spreadsheet.</p></li>
+<li><p>Fill the leftmost columns with descriptors such as composition or temperature. Leave no gaps.</p></li>
+<li><p>Reserve the rightmost columns for properties. Enter any preliminary results and <strong>leave unmeasured cells empty</strong>.</p></li>
+<li><p>Save the sheet in CSV format as <code class="docutils literal notranslate"><span class="pre">candidates.csv</span></code>.</p></li>
+</ol>
+<p>This table includes three preliminary experiments. If no experiments have been
+run, keep the headers and leave all cells under <code class="docutils literal notranslate"><span class="pre">y1</span></code> and <code class="docutils literal notranslate"><span class="pre">y2</span></code> empty.</p>
 <table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+</colgroup>
 <thead>
-<tr class="row-odd"><th class="head"><p>descriptor 1</p></th>
-<th class="head"><p>…</p></th>
-<th class="head"><p>descriptor <span class="math notranslate nohighlight">\(d\)</span></p></th>
-<th class="head"><p>objective 1</p></th>
-<th class="head"><p>…</p></th>
-<th class="head"><p>objective <span class="math notranslate nohighlight">\(l\)</span></p></th>
+<tr class="row-odd"><th class="head"><p>x1</p></th>
+<th class="head"><p>x2</p></th>
+<th class="head"><p>y1</p></th>
+<th class="head"><p>y2</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>1</p></td>
-<td><p>…</p></td>
 <td><p>0</p></td>
-<td></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>1</p></td>
-<td><p>…</p></td>
-<td><p>0.5</p></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p>1</p></td>
-<td><p>…</p></td>
-<td><p>1</p></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>0.5</p></td>
-<td><p>…</p></td>
-<td><p>0</p></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p>0.5</p></td>
-<td><p>…</p></td>
-<td><p>0.5</p></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>0.5</p></td>
-<td><p>…</p></td>
-<td><p>1</p></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p>0</p></td>
-<td><p>…</p></td>
-<td><p>0</p></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>0</p></td>
-<td><p>…</p></td>
-<td><p>0.5</p></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p>0</p></td>
-<td><p>…</p></td>
-<td><p>1</p></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<p>For example, if the name of the candidates file is “candidates.csv” and the file is stored in the same folder as the main script,
-set as follows.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">candidates_file</span> <span class="o">=</span> <span class="s2">&quot;./candidates.csv&quot;</span>
-</pre></div>
-</div>
-<p>If you have some experimental data, enter all <span class="math notranslate nohighlight">\(l\)</span> objective functions as follows</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>descriptor 1</p></th>
-<th class="head"><p>…</p></th>
-<th class="head"><p>descriptor <span class="math notranslate nohighlight">\(d\)</span></p></th>
-<th class="head"><p>objective 1</p></th>
-<th class="head"><p>…</p></th>
-<th class="head"><p>objective <span class="math notranslate nohighlight">\(l\)</span></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>1</p></td>
-<td><p>…</p></td>
-<td><p>0</p></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>1</p></td>
-<td><p>…</p></td>
 <td><p>0.5</p></td>
 <td><p>12</p></td>
-<td><p>…</p></td>
 <td><p>20</p></td>
 </tr>
 <tr class="row-even"><td><p>1</p></td>
-<td><p>…</p></td>
 <td><p>1</p></td>
-<td></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>0.5</p></td>
-<td><p>…</p></td>
 <td><p>0</p></td>
-<td></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p>0.5</p></td>
-<td><p>…</p></td>
 <td><p>0.5</p></td>
-<td></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>0.5</p></td>
-<td><p>…</p></td>
 <td><p>1</p></td>
 <td><p>5</p></td>
-<td><p>…</p></td>
 <td><p>8</p></td>
 </tr>
 <tr class="row-even"><td><p>0</p></td>
-<td><p>…</p></td>
 <td><p>0</p></td>
-<td></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>0</p></td>
-<td><p>…</p></td>
 <td><p>0.5</p></td>
-<td></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p>0</p></td>
-<td><p>…</p></td>
 <td><p>1</p></td>
 <td><p>23</p></td>
-<td><p>…</p></td>
 <td><p>2</p></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Note: If a non-numeric value is entered in the cell for the objective function, the cell is treated by NIMO as a blank cell. Therefore, exploration algorithm may suggest experimental conditions for cells with non-numeric values.</strong></p>
-</section>
-<section id="proposals-file-by-exploration-algorithm">
-<h2>Proposals file by exploration algorithm<a class="headerlink" href="#proposals-file-by-exploration-algorithm" title="Link to this heading"></a></h2>
-<p>Specify a file in <code class="docutils literal notranslate"><span class="pre">proposals_file</span></code> that describes the experimental conditions proposed by the exploration algorithm.
-This file is automatically created by the NIMO, and you do not need to create the file in advance.
-You only need to specify the name of the file.</p>
-<p>For example, if you want to store the file named “proposals.csv” in the same folder as the main script,
-set as follows.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">proposals_file</span> <span class="o">=</span> <span class="s2">&quot;./proposals.csv&quot;</span>
+<p>Here is the same file in a text editor. The two trailing commas in <code class="docutils literal notranslate"><span class="pre">1,0,,</span></code>
+represent empty cells for <code class="docutils literal notranslate"><span class="pre">y1</span></code> and <code class="docutils literal notranslate"><span class="pre">y2</span></code>.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>x1,x2,y1,y2
+1,0,,
+1,0.5,12,20
+1,1,,
+0.5,0,,
+0.5,0.5,,
+0.5,1,5,8
+0,0,,
+0,0.5,,
+0,1,23,2
 </pre></div>
 </div>
+<p>You can also download <a class="reference download internal" download="" href="_downloads/df7172f3aac664ae6de11e078d185b0d/candidates.csv"><code class="xref download docutils literal notranslate"><span class="pre">candidates.csv</span></code></a>.
+If you save it in the Python working directory, pass <code class="docutils literal notranslate"><span class="pre">input_file</span> <span class="pre">=</span> <span class="pre">&quot;candidates.csv&quot;</span></code>
+to <code class="docutils literal notranslate"><span class="pre">nimo.selection</span></code>.</p>
 </section>
-<section id="execution-of-exploration-algorithm">
-<h2>Execution of exploration algorithm<a class="headerlink" href="#execution-of-exploration-algorithm" title="Link to this heading"></a></h2>
-<p>Using <code class="docutils literal notranslate"><span class="pre">nimo.selection</span></code> , computes suggestions for experimental conditions by exploration algorithm.
-The results are written to “proposals_file”.
-In this file, the first column contains the IDs of each experimental condition, listed in the same order as in “candidates_file”.
-Since this information is not required for conducting the experiments, please ignore the first column.</p>
-<section id="arguments">
-<h3>Arguments<a class="headerlink" href="#arguments" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">method</span></code>: Specify the exploration algorithm. Available methods are listed below.</p>
-<ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;BLOX&quot;</span></code>: Boundless objective-free exploration (<a class="reference internal" href="ai_tools_manual_en.html#blox-en"><span class="std std-ref">Details</span></a>)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;BOMP&quot;</span></code>: Bayesian optimization with process constraints (<a class="reference internal" href="ai_tools_manual_en.html#bomp-en"><span class="std std-ref">Details</span></a>)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;COMBI&quot;</span></code>: Composition-spread exploration (<a class="reference internal" href="ai_tools_manual_en.html#combi-en"><span class="std std-ref">Details</span></a>)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;DOE&quot;</span></code>: Design of Experiments (<a class="reference internal" href="ai_tools_manual_en.html#doe-en"><span class="std std-ref">Details</span></a>)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;ES&quot;</span></code>: Exhaustive Search (<a class="reference internal" href="ai_tools_manual_en.html#es-en"><span class="std std-ref">Details</span></a>)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;NTS&quot;</span></code>: Nested Thompson Sampling (<a class="reference internal" href="ai_tools_manual_en.html#nts-en"><span class="std std-ref">Details</span></a>)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;PDC&quot;</span></code>: Phase Diagram Construction (<a class="reference internal" href="ai_tools_manual_en.html#pdc-en"><span class="std std-ref">Details</span></a>)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;PHYSBO&quot;</span></code>: Bayesian Optimization by PHYSBO (<a class="reference internal" href="ai_tools_manual_en.html#physbo-en"><span class="std std-ref">Details</span></a>)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;PTR&quot;</span></code>: Probability of Target Range (<a class="reference internal" href="ai_tools_manual_en.html#ptr-en"><span class="std std-ref">Details</span></a>)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;RE&quot;</span></code>: Random Exploration (<a class="reference internal" href="ai_tools_manual_en.html#re-en"><span class="std std-ref">Details</span></a>)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;RSVM&quot;</span></code>: Ranking Support Vector Machine (<a class="reference internal" href="ai_tools_manual_en.html#rsvm-en"><span class="std std-ref">Details</span></a>)</p></li>
-</ul>
-</li>
-<li><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code>: Specify the file stored experimental conditions, that is, “candidates_file”.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code>: Specify the file stored proposal conditions by exploration algorithm, that is “proposals_file”.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code>: Specify “n_objectives”, the number of objective functions. Of course, you can also directly specify a numerical value.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">num_proposals</span></code>: Specify “n_proposals”, the number of conditions proposed by the exploration algorithm in one cycle. Of course, you can also directly specify a numerical value.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">output_res</span></code>: By specifying “True”, we can obtain output_res.csv that contains the predicted values of the objective functions and the acquisition function when using an AI other than “RE”. The default value is “False”.</p></li>
-</ul>
+<section id="using-a-python-list">
+<h3>Using a Python list<a class="headerlink" href="#using-a-python-list" title="Link to this heading"></a></h3>
+<p>Start with a list of column names, followed by one list per candidate.
+Use either <code class="docutils literal notranslate"><span class="pre">None</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> for unmeasured properties. The first candidate
+uses <code class="docutils literal notranslate"><span class="pre">None</span></code> and the third uses <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>. Both correspond to empty CSV cells.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">candidates</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span><span class="s2">&quot;x1&quot;</span><span class="p">,</span> <span class="s2">&quot;x2&quot;</span><span class="p">,</span> <span class="s2">&quot;y1&quot;</span><span class="p">,</span> <span class="s2">&quot;y2&quot;</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">1</span><span class="p">,</span>   <span class="mi">0</span><span class="p">,</span>   <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">1</span><span class="p">,</span>   <span class="mf">0.5</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span>   <span class="mi">20</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">1</span><span class="p">,</span>   <span class="mi">1</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">],</span>
+    <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span>   <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span>
+    <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span>
+    <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span>   <span class="mi">5</span><span class="p">,</span>    <span class="mi">8</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">0</span><span class="p">,</span>   <span class="mi">0</span><span class="p">,</span>   <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">0</span><span class="p">,</span>   <span class="mf">0.5</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">0</span><span class="p">,</span>   <span class="mi">1</span><span class="p">,</span>   <span class="mi">23</span><span class="p">,</span>   <span class="mi">2</span><span class="p">],</span>
+<span class="p">]</span>
+
+</pre></div>
+</div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Depending on the algorithm, additional arguments may be required.
-See the <a class="reference internal" href="ai_tools_manual_en.html"><span class="doc">AI Tool Modules</span></a> linked above for details on each algorithm’s arguments.</p>
+<p>NumPy’s <code class="docutils literal notranslate"><span class="pre">np.nan</span></code> is also accepted. Zero counts as a measurement.
+In a CSV, leave the cell empty instead of typing the word <code class="docutils literal notranslate"><span class="pre">None</span></code>.
+Numeric methods require finite descriptors. See <a class="reference internal" href="ai_tools_manual_en.html"><span class="doc">Selection methods</span></a>
+for categorical labels.</p>
 </div>
-<p>For example, to compute proposals by Bayesian optimization,
-set as follows.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;PHYSBO&quot;</span><span class="p">,</span>
-                 <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                 <span class="n">output_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                 <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span>
-                 <span class="n">num_proposals</span> <span class="o">=</span> <span class="n">n_proposals</span><span class="p">)</span>
+</section>
+<section id="apply-constraints-when-preparing-the-candidate-table">
+<span id="candidate-constraints"></span><h3>Apply constraints when preparing the candidate table<a class="headerlink" href="#apply-constraints-when-preparing-the-candidate-table" title="Link to this heading"></a></h3>
+<p>Suppose <code class="docutils literal notranslate"><span class="pre">x1</span></code> and <code class="docutils literal notranslate"><span class="pre">x2</span></code> are the masses of two additives in grams and their
+combined mass must not exceed 1.5 g. Only the combination with 1 g of each
+additive exceeds this limit. In a CSV, omit that row before starting the search.
+Leaving the property cells blank would still allow the row to be proposed as
+an unmeasured candidate.</p>
+<p>In Python, keep the header and select only rows that satisfy the constraint.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">limited_candidates</span> <span class="o">=</span> <span class="p">[</span><span class="n">candidates</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">candidates</span><span class="p">[</span><span class="mi">1</span><span class="p">:]:</span>
+    <span class="n">x1</span><span class="p">,</span> <span class="n">x2</span> <span class="o">=</span> <span class="n">row</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">x1</span> <span class="o">+</span> <span class="n">x2</span> <span class="o">&lt;=</span> <span class="mf">1.5</span><span class="p">:</span>
+        <span class="n">limited_candidates</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
 </pre></div>
 </div>
-</section>
-</section>
-<section id="creation-of-input-files-for-robotic-experiments-and-execution-of-robotic-experiments">
-<h2>Creation of input files for robotic experiments and execution of robotic experiments<a class="headerlink" href="#creation-of-input-files-for-robotic-experiments-and-execution-of-robotic-experiments" title="Link to this heading"></a></h2>
-<p>Using <code class="docutils literal notranslate"><span class="pre">nimo.preparation_input</span></code>, create input files for the robotic experiments and execute the robotic experiments.</p>
-<p>This part must be revised <strong>depending on the robot to be used</strong>.</p>
-<section id="id1">
-<h3>Arguments<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">machine</span></code>: Specify the robot to be used. “STAN”: Standard format module, “NAREE”: NIMS automated robotic electrochemical experiments can be used.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code>: Specify “proposals_file”, which is a file of proposals from the exploration algorithm.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">input_folder</span></code>: Specify the folder “input_folder” to store the input files for the robotic experiments.</p></li>
-</ul>
-<p>For example, to use a standard format module,
-set as follows.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">nimo</span><span class="o">.</span><span class="n">preparation_input</span><span class="p">(</span><span class="n">machine</span> <span class="o">=</span> <span class="s2">&quot;STAN&quot;</span><span class="p">,</span>
-                         <span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                         <span class="n">input_folder</span> <span class="o">=</span> <span class="n">input_folder</span><span class="p">)</span>
-</pre></div>
+<p>Pass <code class="docutils literal notranslate"><span class="pre">input_file</span> <span class="pre">=</span> <span class="pre">limited_candidates</span></code> to <code class="docutils literal notranslate"><span class="pre">nimo.selection</span></code> to have methods
+such as PHYSBO and RE choose from these eight conditions. When recording
+results by action ID, use the same table as <code class="docutils literal notranslate"><span class="pre">output_file</span> <span class="pre">=</span> <span class="pre">limited_candidates</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>COMBI can generate compositions outside the candidate table. Specify
+composition ranges with <code class="docutils literal notranslate"><span class="pre">combi_ranges</span></code> and check that the generated
+compositions satisfy your experimental constraints.</p>
 </div>
 </section>
 </section>
-<section id="analysis-of-results-by-robotic-experiments-and-update-of-candidates-files">
-<h2>Analysis of results by robotic experiments and update of candidates files<a class="headerlink" href="#analysis-of-results-by-robotic-experiments-and-update-of-candidates-files" title="Link to this heading"></a></h2>
-<p>Using <code class="docutils literal notranslate"><span class="pre">nimo.analysis_output</span></code> , analyze the results by the robotic experiments and update the candidates file.</p>
-<p>This part must be revised <strong>depending on the robot to be used</strong>.</p>
-<section id="id2">
-<h3>Arguments<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">machine</span></code>: Specify the robot to be used. “STAN”: Standard format module, “NAREE”: NIMS automated robotic electrochemical experiments can be used.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code>: Specify “proposals_file”, which is a file of proposals from the exploration algorithm.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code>: Specify the file stored experimental conditions, that is, “candidates_file”.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code>: Specify “n_objectives”, the number of objective functions. Of course, you can also directly specify a numerical value.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">output_folder</span></code>: Specify the folder “output_folder” to store the results by the robotic experiments.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">objectives_info</span></code>: If “NAREE” is specified, we set which properties of the experimental results are used as the objective functios. It must be specified as dictionary.</p></li>
-</ul>
-<p>For example, to use a standard format module,
-set as follows.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">nimo</span><span class="o">.</span><span class="n">analysis_output</span><span class="p">(</span><span class="n">machine</span> <span class="o">=</span> <span class="s2">&quot;STAN&quot;</span><span class="p">,</span>
-                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                       <span class="n">output_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span>
-                       <span class="n">output_folder</span> <span class="o">=</span> <span class="n">output_folder</span><span class="p">)</span>
-</pre></div>
-</div>
-</section>
-</section>
-<section id="storing-and-updating-results-history">
-<h2>Storing and updating results history<a class="headerlink" href="#storing-and-updating-results-history" title="Link to this heading"></a></h2>
-<p>Using <code class="docutils literal notranslate"><span class="pre">nimo.history</span></code> , save a history of optimization results.</p>
-<section id="id3">
-<h3>Arguments<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code>: Specify the file stored experimental conditions, that is, “candidates_file”.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code>: Specify “n_objectives”, the number of objective functions. Of course, you can also directly specify a numerical value.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">itt</span></code>: Enter the current number of cycles. If not specified, a new list will be created to store the history.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">history_file</span></code>: If a <code class="docutils literal notranslate"><span class="pre">history_file</span></code> has already been created, this will update the file. If not specified, a new history list is created.</p></li>
-</ul>
-<p>When storing optimization results for the first time,
-set as follows.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">res_history</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">history</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                             <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">)</span>
-</pre></div>
-</div>
-<p>If you want to update <code class="docutils literal notranslate"><span class="pre">res_history</span></code> in cycle K,
-set as follows.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">res_history</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">history</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                             <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span>
-                             <span class="n">itt</span> <span class="o">=</span> <span class="n">K</span><span class="p">,</span>
-                             <span class="n">history_file</span> <span class="o">=</span> <span class="n">res_history</span><span class="p">)</span>
-</pre></div>
-</div>
-</section>
-</section>
-<section id="visualization-of-results">
-<h2>Visualization of results<a class="headerlink" href="#visualization-of-results" title="Link to this heading"></a></h2>
-<p>Using <code class="docutils literal notranslate"><span class="pre">nimo.visualization</span></code>, figures of the results are obtained.
-First, create a folder named <code class="docutils literal notranslate"><span class="pre">fig</span></code> in the same folder as the main script.
-The output will be stored in this folder.</p>
-<section id="visualization-of-history">
-<h3>Visualization of history<a class="headerlink" href="#visualization-of-history" title="Link to this heading"></a></h3>
-<p>Using <code class="docutils literal notranslate"><span class="pre">nimo.visualization.plot_history</span></code> , figures for history are obtained.</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">nimo.visualization.plot_history.cycle</span></code>: The cycle dependence of all data can be plotted.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">nimo.visualization.plot_history.best</span></code>: The maximum value in each cycle can be plotted.</p></li>
-</ul>
-</section>
-<section id="id4">
-<h3>Arguments<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code>: Specify the file “res_history” that contains the history.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">num_cycles</span></code>: Specify the number of cycles “n_cycles”. Of course, you can also directly specify a numerical value.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">fig_folder</span></code> : Specify the folder to output figures. If not specified, a folder named <code class="docutils literal notranslate"><span class="pre">fig</span></code> should be created within the same folder as the main script, and the figures will be saved there.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">dpi</span></code> : Specifies the resolution of the figures (dots per inch). If not specified, dpi=72 will be used.</p></li>
-</ul>
-<p>Specifically, set as follows.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">nimo</span><span class="o">.</span><span class="n">visualization</span><span class="o">.</span><span class="n">plot_history</span><span class="o">.</span><span class="n">cycle</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">res_history</span><span class="p">,</span>
-                                        <span class="n">num_cycles</span> <span class="o">=</span> <span class="n">n_cycles</span><span class="p">)</span>
+<section id="select-and-record-a-first-batch">
+<h2>Select and record a first batch<a class="headerlink" href="#select-and-record-a-first-batch" title="Link to this heading"></a></h2>
+<p>Using the original nine rows in <code class="docutils literal notranslate"><span class="pre">candidates</span></code>, exhaustive search (<code class="docutils literal notranslate"><span class="pre">ES</span></code>) selects the first two unmeasured
+conditions in table order. <code class="docutils literal notranslate"><span class="pre">num_objectives</span></code> counts all trailing property columns.
+<code class="docutils literal notranslate"><span class="pre">num_proposals</span></code> is the number of experiments to propose in one batch.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">proposals</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;ES&quot;</span><span class="p">,</span>
+                           <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                           <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                           <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                           <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">proposals</span><span class="p">)</span>  <span class="c1"># [[&#39;actions&#39;, &#39;x1&#39;, &#39;x2&#39;], [0, 1.0, 0.0], [2, 1.0, 1.0]]</span>
 
-<span class="n">nimo</span><span class="o">.</span><span class="n">visualization</span><span class="o">.</span><span class="n">plot_history</span><span class="o">.</span><span class="n">best</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">res_history</span><span class="p">,</span>
-                                       <span class="n">num_cycles</span> <span class="o">=</span> <span class="n">n_cycles</span><span class="p">)</span>
+<span class="n">nimo</span><span class="o">.</span><span class="n">output_update</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals</span><span class="p">,</span>
+                   <span class="n">output_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                   <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                   <span class="n">objective_values</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">15</span><span class="p">],</span> <span class="p">[</span><span class="mi">18</span><span class="p">,</span> <span class="mi">9</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">candidates</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>  <span class="c1"># [1, 0, 10, 15]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">candidates</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>  <span class="c1"># [1, 1, 18, 9]</span>
 </pre></div>
 </div>
+<p>The first proposal column, <code class="docutils literal notranslate"><span class="pre">actions</span></code>, holds zero-based candidate IDs excluding
+the header. Here IDs 0 and 2 receive the measurements in <code class="docutils literal notranslate"><span class="pre">candidates[1]</span></code> and
+<code class="docutils literal notranslate"><span class="pre">candidates[3]</span></code>. Keep candidate rows in the same order until registration.</p>
+<p>Download <a class="reference download internal" download="" href="_downloads/98c20fa65948537497b5253e82048544/first_batch.py"><code class="xref download docutils literal notranslate"><span class="pre">first_batch.py</span></code></a> to run the example
+from table preparation through registration.</p>
 </section>
-<section id="distributions-of-objective-functions">
-<h3>Distributions of objective functions<a class="headerlink" href="#distributions-of-objective-functions" title="Link to this heading"></a></h3>
-<p>Using <code class="docutils literal notranslate"><span class="pre">nimo.visualization.plot_distribution.plot</span></code> , the distributions of objective functions are obtained.
-If the objective function is one dimensional, it is output as a histogram.
-If the objective function is two or three dimensional, it is output as a scatter plot.
-For four or more dimensions, no plot is output.</p>
-</section>
-<section id="id5">
-<h3>Arguments<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code>: Specify the file “res_history” that contains the history.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code>: Specify the number of objective functions “n_objectives”. Of course, you can also directly specify a numerical value.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">fig_folder</span></code> : Specify the folder to output figures. If not specified, a folder named <code class="docutils literal notranslate"><span class="pre">fig</span></code> should be created within the same folder as the main script, and the figures will be saved there.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">dpi</span></code> : Specifies the resolution of the figures (dots per inch). If not specified, dpi=72 will be used.</p></li>
-</ul>
-<p>Specifically, set as follows.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">nimo</span><span class="o">.</span><span class="n">visualization</span><span class="o">.</span><span class="n">plot_distribution</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                                            <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">)</span>
+<section id="choose-lists-or-csv-files">
+<h2>Choose lists or CSV files<a class="headerlink" href="#choose-lists-or-csv-files" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">nimo.selection</span></code> leaves its input intact. Choose the input and output formats independently.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code></p></th>
+<th class="head"><p>Where to find proposals</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CSV path or list</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Returned list including a header</p></td>
+</tr>
+<tr class="row-odd"><td><p>CSV path or list</p></td>
+<td><p>Proposal CSV path</p></td>
+<td><p>Specified file (the call returns a <code class="docutils literal notranslate"><span class="pre">selection</span></code> instance)</p></td>
+</tr>
+</tbody>
+</table>
+<section id="run-the-same-experiment-with-csv-files">
+<h3>Run the same experiment with CSV files<a class="headerlink" href="#run-the-same-experiment-with-csv-files" title="Link to this heading"></a></h3>
+<p>Repeat the two experiments from the list example using CSV files.
+Save <a class="reference download internal" download="" href="_downloads/df7172f3aac664ae6de11e078d185b0d/candidates.csv"><code class="xref download docutils literal notranslate"><span class="pre">candidates.csv</span></code></a> and
+<a class="reference download internal" download="" href="_downloads/8f98db155fbe5e2ae2a8e21d09ae644e/csv_loop.py"><code class="xref download docutils literal notranslate"><span class="pre">csv_loop.py</span></code></a> in a new directory and run the
+example there. The last step updates the candidate CSV.</p>
+<p><strong>1. Propose two experiments</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">nimo.selection</span></code> reads <code class="docutils literal notranslate"><span class="pre">candidates.csv</span></code> and writes the proposals to <code class="docutils literal notranslate"><span class="pre">proposals.csv</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;ES&quot;</span><span class="p">,</span>
+               <span class="n">input_file</span> <span class="o">=</span> <span class="s2">&quot;candidates.csv&quot;</span><span class="p">,</span>
+               <span class="n">output_file</span> <span class="o">=</span> <span class="s2">&quot;proposals.csv&quot;</span><span class="p">,</span>
+               <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+               <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">)</span>
+
 </pre></div>
 </div>
-</section>
-<section id="predicted-phase-diagram">
-<h3>Predicted phase diagram<a class="headerlink" href="#predicted-phase-diagram" title="Link to this heading"></a></h3>
-<p>Using <code class="docutils literal notranslate"><span class="pre">nimo.visualization.plot_phase_diagram.plot</span></code> , the predicted phase diagrams are obtained.</p>
-<p>This can be used when “PDC” is used as the exploration algorithm.
-If the descriptor has one dimension or four or more dimensions, no plot is output.</p>
-</section>
-<section id="id6">
-<h3>Arguments<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code>: Specify the file stored experimental conditions, that is, “candidates_file”.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">fig_folder</span></code> : Specify the folder to output figures. If not specified, a folder named <code class="docutils literal notranslate"><span class="pre">fig</span></code> should be created within the same folder as the main script, and the figures will be saved there.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">pdc_estimation</span></code> : Selects the algorithm to be used. “LC” or “LS” can be specified. If not specified, “LC” will be selected.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">dpi</span></code> : Specifies the resolution of the figures (dots per inch). If not specified, dpi=72 will be used.</p></li>
-</ul>
-<p>Specifically, set as follows.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">nimo</span><span class="o">.</span><span class="n">visualization</span><span class="o">.</span><span class="n">plot_phase_diagram</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">)</span>
-</pre></div>
-</div>
-</section>
-</section>
-<section id="usage-of-original-module">
-<h2>Usage of original module<a class="headerlink" href="#usage-of-original-module" title="Link to this heading"></a></h2>
-<section id="preparation-of-ai-tool-original-py">
-<h3>Preparation of <code class="docutils literal notranslate"><span class="pre">ai_tool_original.py</span></code><a class="headerlink" href="#preparation-of-ai-tool-original-py" title="Link to this heading"></a></h3>
-<p>If we want to use original exploration algorithm, create a <code class="docutils literal notranslate"><span class="pre">ai_tool_original.py</span></code> and put it in the same folder containing the main script.
-To create it, the most basic module <code class="docutils literal notranslate"><span class="pre">ai_tool_re.py</span></code> should be rewritten appropriately.
-If <code class="docutils literal notranslate"><span class="pre">ORIGINAL</span></code> is used as the class name, this module can also be used in the GUI version.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">ORIGINAL</span><span class="p">():</span>
-</pre></div>
-</div>
-<p>Specifically, set as follows.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">ai_tool_original</span>
-<span class="n">ai_tool_original</span><span class="o">.</span><span class="n">ORIGINAL</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                          <span class="n">output_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                          <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span>
-                          <span class="n">num_proposals</span> <span class="o">=</span> <span class="n">n_proposals</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">()</span>
-</pre></div>
-</div>
-</section>
-<section id="preparation-of-preparation-input-original-py">
-<h3>Preparation of <code class="docutils literal notranslate"><span class="pre">preparation_input_original.py</span></code><a class="headerlink" href="#preparation-of-preparation-input-original-py" title="Link to this heading"></a></h3>
-<p>If we want to use original robotic system, create a <code class="docutils literal notranslate"><span class="pre">preparation_input_original.py</span></code> and put it in the same folder containing the main script.
-To create it, the most basic module <code class="docutils literal notranslate"><span class="pre">preparation_input_standard.py</span></code> should be rewritten appropriately.
-If <code class="docutils literal notranslate"><span class="pre">ORIGINAL</span></code> is used as the class name, this module can also be used in the GUI version.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">ORIGINAL</span><span class="p">():</span>
-</pre></div>
-</div>
-<p>Specifically, set as follows.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">preparation_input_original</span>
-<span class="n">preparation_input_original</span><span class="o">.</span><span class="n">ORIGINAL</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                                    <span class="n">input_folder</span> <span class="o">=</span> <span class="n">input_folder</span><span class="p">)</span><span class="o">.</span><span class="n">perform</span><span class="p">()</span>
-</pre></div>
-</div>
-</section>
-<section id="preparation-of-analysis-output-original-py">
-<h3>Preparation of <code class="docutils literal notranslate"><span class="pre">analysis_output_original.py</span></code><a class="headerlink" href="#preparation-of-analysis-output-original-py" title="Link to this heading"></a></h3>
-<p>If we want to use original robotic system, create a <code class="docutils literal notranslate"><span class="pre">analysis_output_original.py</span></code> and put it in the same folder containing the main script.
-To create it, the most basic module <code class="docutils literal notranslate"><span class="pre">analysis_output_standard.py</span></code> should be rewritten appropriately.
-If <code class="docutils literal notranslate"><span class="pre">ORIGINAL</span></code> is used as the class name, this module can also be used in the GUI version.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">ORIGINAL</span><span class="p">():</span>
-</pre></div>
-</div>
-<p>Specifically, set as follows.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">analysis_output_original</span>
-<span class="n">analysis_output_original</span><span class="o">.</span><span class="n">ORIGINAL</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                                  <span class="n">output_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                                  <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span>
-                                  <span class="n">output_folder</span> <span class="o">=</span> <span class="n">output_folder</span><span class="p">)</span><span class="o">.</span><span class="n">perform</span><span class="p">()</span>
-</pre></div>
-</div>
-</section>
-</section>
-<section id="write-the-objective-function-values-to-the-candidates-file">
-<h2>Write the objective function values to the candidates file<a class="headerlink" href="#write-the-objective-function-values-to-the-candidates-file" title="Link to this heading"></a></h2>
-<p>In the above <code class="docutils literal notranslate"><span class="pre">nimo.analysis_output</span></code> function, the candidates file is also updated within the function.
-On the other hand, considering cases where the experimental operations are carried out by a different program and only the exploration algorithm is used,
-we provide the function <code class="docutils literal notranslate"><span class="pre">nimo.output_update</span></code>, which writes the objective function values obtained from the experiments into the candidates file.</p>
-<section id="id7">
-<h3>Arguments<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code>: Specify the proposal file “proposals_file” generated by the exploration algorithm.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code>: Specify the candidates file “candidates_file”.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code>: Specify the number of objective functions “n_objectives”. You may also directly provide the value.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">objective_values</span></code>: Specify the objective function values to be written as a list. The order must follow that in “proposals_file”. For example, for a single objective, prepare a list like: objs = [0.5, 1.0, …]. For multiple objectives, prepare a list like: objs = [[1.1, 3.2], [5, 8.2], …].</p></li>
-</ul>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">nimo</span><span class="o">.</span><span class="n">output_update</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                     <span class="n">output_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                     <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span>
-                     <span class="n">objective_values</span> <span class="o">=</span> <span class="n">objs</span><span class="p">)</span>
-</pre></div>
-</div>
-</section>
-</section>
-<section id="storing-proposed-experimental-conditions-as-a-python-list">
-<h2>Storing Proposed Experimental Conditions as a Python List<a class="headerlink" href="#storing-proposed-experimental-conditions-as-a-python-list" title="Link to this heading"></a></h2>
-<p>The <code class="docutils literal notranslate"><span class="pre">nimo.selection</span></code> function mentioned above writes the experimental conditions to the file specified as proposals_file.
-We provide the function <code class="docutils literal notranslate"><span class="pre">nimo.proposed_conditions</span></code> to read these conditions into a Python list.
-This allows you to obtain the experimental conditions as a list when specifying them to a robotic experimental setup via Python.
-You can read the proposals from “proposals.csv” into a list called conditions by specifying it as follows:</p>
-<section id="id8">
-<h3>Arguments<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code>: Specifies the proposal file, “proposals_file”, generated by the exploration algorithm.</p></li>
-</ul>
+<p><strong>2. Run the proposed experiments</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">nimo.proposed_conditions</span></code> returns just the experimental conditions from the
+proposal CSV, leaving out the candidate IDs.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">conditions</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">proposed_conditions</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="s2">&quot;proposals.csv&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">conditions</span><span class="p">)</span>  <span class="c1"># [[1.0, 0.0], [1.0, 1.0]]</span>
+
+</pre></div>
+</div>
+<p>Suppose the experiments yield the following measurements.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Proposal order</p></th>
+<th class="head"><p>Conditions <code class="docutils literal notranslate"><span class="pre">[x1,</span> <span class="pre">x2]</span></code></p></th>
+<th class="head"><p>Measurements <code class="docutils literal notranslate"><span class="pre">[y1,</span> <span class="pre">y2]</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>First</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">0]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">15]</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Second</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">1]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[18,</span> <span class="pre">9]</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>3. Record the measurements</strong></p>
+<p>Pass the measurements to <code class="docutils literal notranslate"><span class="pre">nimo.output_update</span></code> in proposal order.
+Now <code class="docutils literal notranslate"><span class="pre">proposals.csv</span></code> is the input. The candidate IDs in that file identify
+the rows to update in <code class="docutils literal notranslate"><span class="pre">candidates.csv</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">values</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">15</span><span class="p">],</span>
+          <span class="p">[</span><span class="mi">18</span><span class="p">,</span>  <span class="mi">9</span><span class="p">]]</span>
+
+<span class="n">nimo</span><span class="o">.</span><span class="n">output_update</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="s2">&quot;proposals.csv&quot;</span><span class="p">,</span>
+                   <span class="n">output_file</span> <span class="o">=</span> <span class="s2">&quot;candidates.csv&quot;</span><span class="p">,</span>
+                   <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                   <span class="n">objective_values</span> <span class="o">=</span> <span class="n">values</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
+</section>
+<section id="phase-diagram-tutorial">
+<h2>Phase diagram tutorial<a class="headerlink" href="#phase-diagram-tutorial" title="Link to this heading"></a></h2>
+<p>Use a simulated instrument to query a phase at a given temperature and pressure.
+Download the <a class="reference external" href="tutorial/tutorial_en.ipynb">notebook</a> and <a class="reference external" href="tutorial/candidates.csv">candidate CSV</a>
+or <a class="reference external" href="https://colab.research.google.com/github/NIMS-DA/nimo/blob/main/docs/en/tutorial/tutorial_en.ipynb">open the published tutorial in Colab</a>.</p>
 </section>
 </section>
 
@@ -621,19 +387,19 @@ You can read the proposals from “proposals.csv” into a list called condition
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="install.html" class="btn btn-neutral float-left" title="Install and Uninstall" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="main_sample.html" class="btn btn-neutral float-right" title="Example of Main Script" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="measurements.html" class="btn btn-neutral float-right" title="Recording measurements" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024-, NIMO developers.</p>
+    <p>&#169; Copyright 2024–2026, NIMO developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
     provided by <a href="https://readthedocs.org">Read the Docs</a>.
-   
+
 
 </footer>
         </div>
@@ -642,20 +408,9 @@ You can read the proposals from “proposals.csv” into a list called condition
   </div>
   <script>
       jQuery(function () {
-          SphinxRtdTheme.Navigation.enable(false);
+          SphinxRtdTheme.Navigation.enable(true);
       });
   </script>
-    <!-- Theme Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-XXXXXXX-1"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'UA-XXXXXXX-1', {
-          'anonymize_ip': false,
-      });
-    </script> 
 
 </body>
 </html>

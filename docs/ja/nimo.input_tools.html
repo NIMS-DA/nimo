@@ -1,38 +1,41 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="./">
+<html class="writer-html5" lang="ja" data-content_root="./">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>nimo.input_tools package &mdash; NIMO 2.0.0 documentation</title>
+  <title>nimo.input_tools &mdash; NIMO 3.0.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/nimo.css?v=139c2d1c" />
 
-  
+
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=51b770b3"></script>
+      <script src="_static/documentation_options.js?v=35ddf45b"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
     <script src="_static/js/theme.js"></script>
-    <link rel="index" title="Index" href="genindex.html" />
-    <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="nimo.output_tools package" href="nimo.output_tools.html" />
-    <link rel="prev" title="nimo.ai_tools package" href="nimo.ai_tools.html" /> 
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="nimo.output_tools" href="nimo.output_tools.html" />
+    <link rel="prev" title="nimo.ai_tools" href="nimo.ai_tools.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
-        <div class="wy-side-nav-search"  style="background: #2980B9" >
+        <div class="wy-side-nav-search" >
 
-          
-          
+
+
+
           <a href="index.html">
-            
+
               <img src="_static/NIMO.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
@@ -42,53 +45,50 @@
     <input type="hidden" name="area" value="default" />
   </form>
 </div>
+
+
+
+  <div class="nimo-edition">
+    <span>v3.0.0</span>
+    <a hreflang="en" lang="en" href="../en/nimo.input_tools.html">English</a>
+  </div>
+
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">はじめに</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="introduction.html">はじめに</a></li>
 <li class="toctree-l1"><a class="reference internal" href="install.html">インストール</a></li>
 <li class="toctree-l1"><a class="reference internal" href="basic_usage.html">基本的な使い方</a></li>
-<li class="toctree-l1"><a class="reference internal" href="main_sample.html">メインスクリプト例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">実験計画とデータ管理</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="measurements.html">実験結果の登録</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objectives.html">探索に使う物性を選ぶ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ai_tools_manual.html">探索アルゴリズム一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="main_sample.html">実行例とサンプルコード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integration.html">装置連携・履歴・可視化</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ivoryos.html">IvoryOSインターフェース</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ai_tools_manual.html">AI ツールモジュール</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="api.html">API Reference</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="nimo.html">nimo package</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.ai_tools.html">nimo.ai_tools package</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">nimo.input_tools package</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#module-nimo.input_tools.preparation_input_certus_sc">nimo.input_tools.preparation_input_certus_sc module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#nimo.input_tools.preparation_input_certus_sc.CERTUS_SC"><code class="docutils literal notranslate"><span class="pre">CERTUS_SC</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">リファレンス</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="api.html">API リファレンス</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="nimo.html">公開 API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nimo.ai_tools.html">nimo.ai_tools</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">nimo.input_tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#module-nimo.input_tools.preparation_input_standard">nimo.input_tools.preparation_input_standard</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#module-nimo.input_tools.preparation_input_certus">nimo.input_tools.preparation_input_certus module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#nimo.input_tools.preparation_input_certus.CERTUS"><code class="docutils literal notranslate"><span class="pre">CERTUS</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="nimo.output_tools.html">nimo.output_tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nimo.visualization.html">nimo.visualization</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#module-nimo.input_tools.preparation_input_combat">nimo.input_tools.preparation_input_combat module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#nimo.input_tools.preparation_input_combat.COMBAT"><code class="docutils literal notranslate"><span class="pre">COMBAT</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#module-nimo.input_tools.preparation_input_naree">nimo.input_tools.preparation_input_naree module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#nimo.input_tools.preparation_input_naree.NAREE"><code class="docutils literal notranslate"><span class="pre">NAREE</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#module-nimo.input_tools.preparation_input_standard">nimo.input_tools.preparation_input_standard module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#nimo.input_tools.preparation_input_standard.Standard"><code class="docutils literal notranslate"><span class="pre">Standard</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.output_tools.html">nimo.output_tools package</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.visualization.html">nimo.visualization package</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
 </ul>
 
         </div>
       </div>
     </nav>
 
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
           <a href="index.html">NIMO</a>
       </nav>
@@ -98,8 +98,8 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="api.html">API Reference</a></li>
-      <li class="breadcrumb-item active">nimo.input_tools package</li>
+          <li class="breadcrumb-item"><a href="api.html">API リファレンス</a></li>
+      <li class="breadcrumb-item active">nimo.input_tools</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -107,382 +107,45 @@
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
-  <section id="nimo-input-tools-package">
-<h1>nimo.input_tools package<a class="headerlink" href="#nimo-input-tools-package" title="Link to this heading"></a></h1>
-<section id="module-nimo.input_tools.preparation_input_certus_sc">
-<span id="nimo-input-tools-preparation-input-certus-sc-module"></span><h2>nimo.input_tools.preparation_input_certus_sc module<a class="headerlink" href="#module-nimo.input_tools.preparation_input_certus_sc" title="Link to this heading"></a></h2>
-<dl class="py class">
-<dt class="sig sig-object py" id="nimo.input_tools.preparation_input_certus_sc.CERTUS_SC">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.input_tools.preparation_input_certus_sc.</span></span><span class="sig-name descname"><span class="pre">CERTUS_SC</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_folder</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.input_tools.preparation_input_certus_sc.CERTUS_SC" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Class of Standard</p>
-<p>This class can create input file for robot experiments and start the robot experiments.</p>
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.input_tools.preparation_input_certus_sc.CERTUS_SC.load_data">
-<span class="sig-name descname"><span class="pre">load_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.input_tools.preparation_input_certus_sc.CERTUS_SC.load_data" title="Link to this definition"></a></dt>
-<dd><p>Loading proposals</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>input_file</strong> (<em>str</em>) – the file for proposals from AI algorithm</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True for success, False otherwise.
-p_List (list[float]): the list of proposals</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>res (bool)</p>
-</dd>
-</dl>
-</dd></dl>
 
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.input_tools.preparation_input_certus_sc.CERTUS_SC.make_machine_file">
-<span class="sig-name descname"><span class="pre">make_machine_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p_List</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inputFolder</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.input_tools.preparation_input_certus_sc.CERTUS_SC.make_machine_file" title="Link to this definition"></a></dt>
-<dd><p>Making input files for robot</p>
-<p>This function DEPEND on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>p_List</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list of proposals</p></li>
-<li><p><strong>inputFolder</strong> (<em>str</em>) – the folder where the input files for robot are stored</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True for success, False otherwise.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>res (bool)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.input_tools.preparation_input_certus_sc.CERTUS_SC.perform">
-<span class="sig-name descname"><span class="pre">perform</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.input_tools.preparation_input_certus_sc.CERTUS_SC.perform" title="Link to this definition"></a></dt>
-<dd><p>perfroming preparation input and starting robot experiments</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True for success, False otherwise.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>res (str)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.input_tools.preparation_input_certus_sc.CERTUS_SC.send_message_machine">
-<span class="sig-name descname"><span class="pre">send_message_machine</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inputFolder</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.input_tools.preparation_input_certus_sc.CERTUS_SC.send_message_machine" title="Link to this definition"></a></dt>
-<dd><p>Sending a message to start the robot</p>
-<p>This function DEPEND on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>inputFolder</strong> (<em>str</em>) – the folder where the input files for robot are stored</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True for success, False otherwise.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>res (bool)</p>
-</dd>
-</dl>
-</dd></dl>
-
-</dd></dl>
-
-</section>
-<section id="module-nimo.input_tools.preparation_input_certus">
-<span id="nimo-input-tools-preparation-input-certus-module"></span><h2>nimo.input_tools.preparation_input_certus module<a class="headerlink" href="#module-nimo.input_tools.preparation_input_certus" title="Link to this heading"></a></h2>
-<dl class="py class">
-<dt class="sig sig-object py" id="nimo.input_tools.preparation_input_certus.CERTUS">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.input_tools.preparation_input_certus.</span></span><span class="sig-name descname"><span class="pre">CERTUS</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_folder</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.input_tools.preparation_input_certus.CERTUS" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Class of Standard</p>
-<p>This class can create input file for robot experiments and start the robot experiments.</p>
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.input_tools.preparation_input_certus.CERTUS.load_data">
-<span class="sig-name descname"><span class="pre">load_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.input_tools.preparation_input_certus.CERTUS.load_data" title="Link to this definition"></a></dt>
-<dd><p>Loading proposals</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>input_file</strong> (<em>str</em>) – the file for proposals from AI algorithm</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True for success, False otherwise.
-p_List (list[float]): the list of proposals</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>res (bool)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.input_tools.preparation_input_certus.CERTUS.make_machine_file">
-<span class="sig-name descname"><span class="pre">make_machine_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p_List</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inputFolder</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.input_tools.preparation_input_certus.CERTUS.make_machine_file" title="Link to this definition"></a></dt>
-<dd><p>Making input files for robot</p>
-<p>This function DEPEND on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>p_List</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list of proposals</p></li>
-<li><p><strong>inputFolder</strong> (<em>str</em>) – the folder where the input files for robot are stored</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True for success, False otherwise.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>res (bool)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.input_tools.preparation_input_certus.CERTUS.perform">
-<span class="sig-name descname"><span class="pre">perform</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.input_tools.preparation_input_certus.CERTUS.perform" title="Link to this definition"></a></dt>
-<dd><p>perfroming preparation input and starting robot experiments</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True for success, False otherwise.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>res (str)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.input_tools.preparation_input_certus.CERTUS.send_message_machine">
-<span class="sig-name descname"><span class="pre">send_message_machine</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inputFolder</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.input_tools.preparation_input_certus.CERTUS.send_message_machine" title="Link to this definition"></a></dt>
-<dd><p>Sending a message to start the robot</p>
-<p>This function DEPEND on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>inputFolder</strong> (<em>str</em>) – the folder where the input files for robot are stored</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True for success, False otherwise.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>res (bool)</p>
-</dd>
-</dl>
-</dd></dl>
-
-</dd></dl>
-
-</section>
-<section id="module-nimo.input_tools.preparation_input_combat">
-<span id="nimo-input-tools-preparation-input-combat-module"></span><h2>nimo.input_tools.preparation_input_combat module<a class="headerlink" href="#module-nimo.input_tools.preparation_input_combat" title="Link to this heading"></a></h2>
-<dl class="py class">
-<dt class="sig sig-object py" id="nimo.input_tools.preparation_input_combat.COMBAT">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.input_tools.preparation_input_combat.</span></span><span class="sig-name descname"><span class="pre">COMBAT</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_folder</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.input_tools.preparation_input_combat.COMBAT" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Class of COMBAT</p>
-<p>This class can create input file for robot experiments and start the robot experiments.</p>
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.input_tools.preparation_input_combat.COMBAT.load_data">
-<span class="sig-name descname"><span class="pre">load_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.input_tools.preparation_input_combat.COMBAT.load_data" title="Link to this definition"></a></dt>
-<dd><p>Loading proposals</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>input_file</strong> (<em>str</em>) – the file for proposals from AI algorithm</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True for success, False otherwise.
-p_List (list[float]): the list of proposals</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>res (bool)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.input_tools.preparation_input_combat.COMBAT.make_machine_file">
-<span class="sig-name descname"><span class="pre">make_machine_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p_List</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inputFolder</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.input_tools.preparation_input_combat.COMBAT.make_machine_file" title="Link to this definition"></a></dt>
-<dd><p>Making input files for robot</p>
-<p>This function DEPEND on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>p_List</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list of proposals</p></li>
-<li><p><strong>inputFolder</strong> (<em>str</em>) – the folder where the input files for robot are stored</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True for success, False otherwise.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>res (bool)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.input_tools.preparation_input_combat.COMBAT.perform">
-<span class="sig-name descname"><span class="pre">perform</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.input_tools.preparation_input_combat.COMBAT.perform" title="Link to this definition"></a></dt>
-<dd><p>perfroming preparation input and starting robot experiments</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True for success, False otherwise.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>res (str)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.input_tools.preparation_input_combat.COMBAT.send_message_machine">
-<span class="sig-name descname"><span class="pre">send_message_machine</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inputFolder</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.input_tools.preparation_input_combat.COMBAT.send_message_machine" title="Link to this definition"></a></dt>
-<dd><p>Sending a message to start the robot</p>
-<p>This function DEPEND on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>inputFolder</strong> (<em>str</em>) – the folder where the input files for robot are stored</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True for success, False otherwise.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>res (bool)</p>
-</dd>
-</dl>
-</dd></dl>
-
-</dd></dl>
-
-</section>
-<section id="module-nimo.input_tools.preparation_input_naree">
-<span id="nimo-input-tools-preparation-input-naree-module"></span><h2>nimo.input_tools.preparation_input_naree module<a class="headerlink" href="#module-nimo.input_tools.preparation_input_naree" title="Link to this heading"></a></h2>
-<dl class="py class">
-<dt class="sig sig-object py" id="nimo.input_tools.preparation_input_naree.NAREE">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.input_tools.preparation_input_naree.</span></span><span class="sig-name descname"><span class="pre">NAREE</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_folder</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.input_tools.preparation_input_naree.NAREE" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Class of NAREE</p>
-<p>This class can create input file for robot experiments and start the robot experiments.</p>
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.input_tools.preparation_input_naree.NAREE.fileendCheck">
-<span class="sig-name descname"><span class="pre">fileendCheck</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inputFolder</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.input_tools.preparation_input_naree.NAREE.fileendCheck" title="Link to this definition"></a></dt>
-<dd><p>Sending a message to start the robot</p>
-<p>This function DEPEND on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>inputFolder</strong> (<em>str</em>) – the folder where the inputend file is stored</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True for success, False otherwise.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>res (bool)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.input_tools.preparation_input_naree.NAREE.load_data">
-<span class="sig-name descname"><span class="pre">load_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.input_tools.preparation_input_naree.NAREE.load_data" title="Link to this definition"></a></dt>
-<dd><p>Loading proposals</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>input_file</strong> (<em>str</em>) – the file for proposals from MI algorithm</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True for success, False otherwise.
-p_List (list[float]): the list of proposals</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>res (bool)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.input_tools.preparation_input_naree.NAREE.make_machine_file">
-<span class="sig-name descname"><span class="pre">make_machine_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p_List</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inputFolder</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.input_tools.preparation_input_naree.NAREE.make_machine_file" title="Link to this definition"></a></dt>
-<dd><p>Making input files for robot</p>
-<p>This function DEPEND on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>p_List</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list of proposals</p></li>
-<li><p><strong>inputFolder</strong> (<em>str</em>) – the folder where the input files for robot are stored</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True for success, False otherwise.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>res (bool)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.input_tools.preparation_input_naree.NAREE.perform">
-<span class="sig-name descname"><span class="pre">perform</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.input_tools.preparation_input_naree.NAREE.perform" title="Link to this definition"></a></dt>
-<dd><p>perfroming preparation input and starting robot experiments</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True for success, False otherwise.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>res (str)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.input_tools.preparation_input_naree.NAREE.send_message_machine">
-<span class="sig-name descname"><span class="pre">send_message_machine</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.input_tools.preparation_input_naree.NAREE.send_message_machine" title="Link to this definition"></a></dt>
-<dd><p>Sending a message to start the robot</p>
-<p>This function DEPEND on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True for success, False otherwise.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>res (bool)</p>
-</dd>
-</dl>
-</dd></dl>
-
-</dd></dl>
-
-</section>
+  <section id="nimo-input-tools">
+<h1>nimo.input_tools<a class="headerlink" href="#nimo-input-tools" title="Link to this heading"></a></h1>
 <section id="module-nimo.input_tools.preparation_input_standard">
-<span id="nimo-input-tools-preparation-input-standard-module"></span><h2>nimo.input_tools.preparation_input_standard module<a class="headerlink" href="#module-nimo.input_tools.preparation_input_standard" title="Link to this heading"></a></h2>
+<span id="nimo-input-tools-preparation-input-standard"></span><h2>nimo.input_tools.preparation_input_standard<a class="headerlink" href="#module-nimo.input_tools.preparation_input_standard" title="Link to this heading"></a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="nimo.input_tools.preparation_input_standard.Standard">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.input_tools.preparation_input_standard.</span></span><span class="sig-name descname"><span class="pre">Standard</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_folder</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.input_tools.preparation_input_standard.Standard" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Class of Standard</p>
+<dd><p>Class of Standard</p>
 <p>This class can create input file for robot experiments and start the robot experiments.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="nimo.input_tools.preparation_input_standard.Standard.perform">
+<span class="sig-name descname"><span class="pre">perform</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.input_tools.preparation_input_standard.Standard.perform" title="Link to this definition"></a></dt>
+<dd><p>perfroming preparation input and starting robot experiments</p>
+<p>This function do not depend on robot.</p>
+<dl class="field-list simple">
+<dt class="field-odd">戻り値<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True for success, False otherwise.</p>
+</dd>
+<dt class="field-even">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-even"><p>res (str)</p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="nimo.input_tools.preparation_input_standard.Standard.load_data">
 <span class="sig-name descname"><span class="pre">load_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.input_tools.preparation_input_standard.Standard.load_data" title="Link to this definition"></a></dt>
 <dd><p>Loading proposals</p>
 <p>This function do not depend on robot.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>input_file</strong> (<em>str</em>) – the file for proposals from AI algorithm</p>
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>input_file</strong> (<em>str</em>) -- the file for proposals from AI algorithm</p>
 </dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
 <dd class="field-even"><p>True for success, False otherwise.
 p_List (list[float]): the list of proposals</p>
 </dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
 <dd class="field-odd"><p>res (bool)</p>
 </dd>
 </dl>
@@ -494,32 +157,17 @@ p_List (list[float]): the list of proposals</p>
 <dd><p>Making input files for robot</p>
 <p>This function DEPEND on robot.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>p_List</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list of proposals</p></li>
-<li><p><strong>inputFolder</strong> (<em>str</em>) – the folder where the input files for robot are stored</p></li>
+<li><p><strong>p_List</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) -- the list of proposals</p></li>
+<li><p><strong>inputFolder</strong> (<em>str</em>) -- the folder where the input files for robot are stored</p></li>
 </ul>
 </dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
 <dd class="field-even"><p>True for success, False otherwise.</p>
 </dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
 <dd class="field-odd"><p>res (bool)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.input_tools.preparation_input_standard.Standard.perform">
-<span class="sig-name descname"><span class="pre">perform</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.input_tools.preparation_input_standard.Standard.perform" title="Link to this definition"></a></dt>
-<dd><p>perfroming preparation input and starting robot experiments</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True for success, False otherwise.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>res (str)</p>
 </dd>
 </dl>
 </dd></dl>
@@ -530,13 +178,13 @@ p_List (list[float]): the list of proposals</p>
 <dd><p>Sending a message to start the robot</p>
 <p>This function DEPEND on robot.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>inputFolder</strong> (<em>str</em>) – the folder where the input files for robot are stored</p>
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>inputFolder</strong> (<em>str</em>) -- the folder where the input files for robot are stored</p>
 </dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
 <dd class="field-even"><p>True for success, False otherwise.</p>
 </dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
 <dd class="field-odd"><p>res (bool)</p>
 </dd>
 </dl>
@@ -551,20 +199,20 @@ p_List (list[float]): the list of proposals</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="nimo.ai_tools.html" class="btn btn-neutral float-left" title="nimo.ai_tools package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="nimo.output_tools.html" class="btn btn-neutral float-right" title="nimo.output_tools package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="nimo.ai_tools.html" class="btn btn-neutral float-left" title="nimo.ai_tools" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="nimo.output_tools.html" class="btn btn-neutral float-right" title="nimo.output_tools" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024-, NIMO developers.</p>
+    <p>&#169; Copyright 2024–2026, NIMO developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
     provided by <a href="https://readthedocs.org">Read the Docs</a>.
-   
+
 
 </footer>
         </div>
@@ -573,20 +221,9 @@ p_List (list[float]): the list of proposals</p>
   </div>
   <script>
       jQuery(function () {
-          SphinxRtdTheme.Navigation.enable(false);
+          SphinxRtdTheme.Navigation.enable(true);
       });
   </script>
-    <!-- Theme Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-XXXXXXX-1"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'UA-XXXXXXX-1', {
-          'anonymize_ip': false,
-      });
-    </script> 
 
 </body>
 </html>

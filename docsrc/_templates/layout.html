@@ -1,0 +1,11 @@
+{% extends "!layout.html" %}
+{% block sidebartitle %}
+  {{ super() }}
+  {% set ja = language == 'ja' %}
+  {% set target = 'en' if ja else 'ja' %}
+  {% set page = ('ai_tools_manual_en' if ja else 'ai_tools_manual') if pagename in ('ai_tools_manual', 'ai_tools_manual_en') else pagename %}
+  <div class="nimo-edition">
+    <span>v{{ release }}</span>
+    <a hreflang="{{ target }}" lang="{{ target }}" href="../{{ target }}/{{ page }}.html">{{ 'English' if ja else '日本語' }}</a>
+  </div>
+{% endblock %}

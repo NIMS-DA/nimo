@@ -1,37 +1,40 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="./">
+<html class="writer-html5" lang="ja" data-content_root="./">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Welcome to NIMO’s documentation! &mdash; NIMO 2.0.0 documentation</title>
+  <title>NIMO ユーザーガイド &mdash; NIMO 3.0.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/nimo.css?v=139c2d1c" />
 
-  
+
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=51b770b3"></script>
+      <script src="_static/documentation_options.js?v=35ddf45b"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
     <script src="_static/js/theme.js"></script>
-    <link rel="index" title="Index" href="genindex.html" />
-    <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="はじめに" href="introduction.html" /> 
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="はじめに" href="introduction.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
-        <div class="wy-side-nav-search"  style="background: #2980B9" >
+        <div class="wy-side-nav-search" >
 
-          
-          
+
+
+
           <a href="#">
-            
+
               <img src="_static/NIMO.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
@@ -41,24 +44,40 @@
     <input type="hidden" name="area" value="default" />
   </form>
 </div>
+
+
+
+  <div class="nimo-edition">
+    <span>v3.0.0</span>
+    <a hreflang="en" lang="en" href="../en/index.html">English</a>
+  </div>
+
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+              <p class="caption" role="heading"><span class="caption-text">はじめに</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="introduction.html">はじめに</a></li>
 <li class="toctree-l1"><a class="reference internal" href="install.html">インストール</a></li>
 <li class="toctree-l1"><a class="reference internal" href="basic_usage.html">基本的な使い方</a></li>
-<li class="toctree-l1"><a class="reference internal" href="main_sample.html">メインスクリプト例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">実験計画とデータ管理</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="measurements.html">実験結果の登録</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objectives.html">探索に使う物性を選ぶ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ai_tools_manual.html">探索アルゴリズム一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="main_sample.html">実行例とサンプルコード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integration.html">装置連携・履歴・可視化</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ivoryos.html">IvoryOSインターフェース</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ai_tools_manual.html">AI ツールモジュール</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api.html">API Reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">リファレンス</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API リファレンス</a></li>
 </ul>
 
         </div>
       </div>
     </nav>
 
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
           <a href="#">NIMO</a>
       </nav>
@@ -68,7 +87,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Welcome to NIMO’s documentation!</li>
+      <li class="breadcrumb-item active">NIMO ユーザーガイド</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -76,88 +95,53 @@
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
-  <section id="welcome-to-nimo-s-documentation">
-<h1>Welcome to NIMO’s documentation!<a class="headerlink" href="#welcome-to-nimo-s-documentation" title="Link to this heading"></a></h1>
-<p><a class="reference external" href="https://nims-da.github.io/nimo/en/">English page</a></p>
+
+  <section id="nimo">
+<h1>NIMO ユーザーガイド<a class="headerlink" href="#nimo" title="Link to this heading"></a></h1>
+<p>NIMO は材料探索の次の実験条件を提案する Python ライブラリです。
+候補表を用意し、提案された条件で実験や計算を行い、結果を同じ表に戻して探索を続けます。</p>
+<p>このガイドは NIMO 3.0.0 に対応しています。導入方法は <a class="reference internal" href="install.html"><span class="doc">インストール</span></a> をご覧ください。</p>
+<section id="id1">
+<h2>目的から探す<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>まず動かす</strong> なら <a class="reference internal" href="basic_usage.html"><span class="doc">基本的な使い方</span></a> で、ファイルを使わずに最初の提案と結果登録を試せます。</p></li>
+<li><p><strong>既存の実験結果を取り込む</strong> 場合は <a class="reference internal" href="measurements.html"><span class="doc">実験結果の登録</span></a> で、候補 ID と実験条件による照合を使い分けます。</p></li>
+<li><p><strong>候補表の一部の物性だけを使って探索する</strong> 場合は <a class="reference internal" href="objectives.html"><span class="doc">探索に使う物性を選ぶ</span></a> に進みます。</p></li>
+<li><p><strong>探索手法を選ぶ</strong> には <a class="reference internal" href="ai_tools_manual.html"><span class="doc">探索アルゴリズム一覧</span></a> の目的別一覧をご覧ください。</p></li>
+</ul>
 <div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<p class="caption" role="heading"><span class="caption-text">はじめに</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="introduction.html">はじめに</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="introduction.html#nimo">NIMOとは</a></li>
-<li class="toctree-l2"><a class="reference internal" href="introduction.html#id2">NIMOの引用</a></li>
-<li class="toctree-l2"><a class="reference internal" href="introduction.html#id3">主な開発者</a></li>
-<li class="toctree-l2"><a class="reference internal" href="introduction.html#id4">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">インストール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="basic_usage.html">基本的な使い方</a></li>
 </ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="install.html">インストール</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="install.html#id2">インストール</a></li>
-<li class="toctree-l2"><a class="reference internal" href="install.html#id5">アンインストール</a></li>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">実験計画とデータ管理</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="measurements.html">実験結果の登録</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objectives.html">探索に使う物性を選ぶ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ai_tools_manual.html">探索アルゴリズム一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="main_sample.html">実行例とサンプルコード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integration.html">装置連携・履歴・可視化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ivoryos.html">IvoryOSインターフェース</a></li>
 </ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="basic_usage.html">基本的な使い方</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#id2">チュートリアル</a></li>
-<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#id3">インポート</a></li>
-<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#id4">各種パラメータを定義</a></li>
-<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#id5">実験条件ファイルを指定</a></li>
-<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#id6">探索アルゴリズムによる提案ファイルを指定</a></li>
-<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#id7">探索アルゴリズムの実行</a></li>
-<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#id9">ロボット実験用インプットファイルの作成およびロボット実験の実行</a></li>
-<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#id11">ロボット実験結果の解析と実験条件ファイルの更新</a></li>
-<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#id13">結果履歴の格納・更新</a></li>
-<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#id15">結果の可視化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#id22">自作モジュールを利用する場合</a></li>
-<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#id23">目的関数を実験条件ファイルに書き込む</a></li>
-<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#python">提案された実験条件をPythonのリストとして格納する</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="main_sample.html">メインスクリプト例</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="main_sample.html#id2">ベイズ最適化の場合</a></li>
-<li class="toctree-l2"><a class="reference internal" href="main_sample.html#id3">無目的探索の場合</a></li>
-<li class="toctree-l2"><a class="reference internal" href="main_sample.html#id4">相図作成の場合</a></li>
-<li class="toctree-l2"><a class="reference internal" href="main_sample.html#id5">自作モジュールを利用する場合</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="ivoryos.html">IvoryOSインターフェース</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="ivoryos.html#id1">インストール</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ivoryos.html#id2">インターフェースの起動</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ivoryos.html#id3">ワークフローの設計</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ivoryos.html#id4">実験計画の実行</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ivoryos.html#id7">既知の問題点</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="ai_tools_manual.html">AI ツールモジュール</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="ai_tools_manual.html#blox">BLOX：無目的探索</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ai_tools_manual.html#bomp">BOMP：プロセス制約付きベイズ最適化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ai_tools_manual.html#combi">COMBI：組成スプレッド探索</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ai_tools_manual.html#doe">DOE：実験計画法</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ai_tools_manual.html#es">ES：網羅的探索</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ai_tools_manual.html#llmep-llm">LLMEP：LLMによる実験提案</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ai_tools_manual.html#nts">NTS：閾値ベースサンプリング</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ai_tools_manual.html#pdc">PDC：相図作成</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ai_tools_manual.html#physbo">PHYSBO：ベイズ最適化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ai_tools_manual.html#ptr">PTR：目標範囲確率最大化</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ai_tools_manual.html#re">RE：ランダム探索</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ai_tools_manual.html#rsvm-svm">RSVM：ランクSVM</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="api.html">API Reference</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="nimo.html">nimo package</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.ai_tools.html">nimo.ai_tools package</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.input_tools.html">nimo.input_tools package</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.output_tools.html">nimo.output_tools package</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.visualization.html">nimo.visualization package</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="references.html">References</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="references.html#physbo">PHYSBO</a></li>
-<li class="toctree-l2"><a class="reference internal" href="references.html#blox">BLOX</a></li>
-<li class="toctree-l2"><a class="reference internal" href="references.html#pdc">PDC</a></li>
-<li class="toctree-l2"><a class="reference internal" href="references.html#naree">NAREE</a></li>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">リファレンス</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API リファレンス</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="nimo.html">公開 API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nimo.ai_tools.html">nimo.ai_tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nimo.input_tools.html">nimo.input_tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nimo.output_tools.html">nimo.output_tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nimo.visualization.html">nimo.visualization</a></li>
 </ul>
 </li>
 </ul>
 </div>
+</section>
 </section>
 
 
@@ -170,13 +154,13 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024-, NIMO developers.</p>
+    <p>&#169; Copyright 2024–2026, NIMO developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
     provided by <a href="https://readthedocs.org">Read the Docs</a>.
-   
+
 
 </footer>
         </div>
@@ -185,20 +169,9 @@
   </div>
   <script>
       jQuery(function () {
-          SphinxRtdTheme.Navigation.enable(false);
+          SphinxRtdTheme.Navigation.enable(true);
       });
   </script>
-    <!-- Theme Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-XXXXXXX-1"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'UA-XXXXXXX-1', {
-          'anonymize_ip': false,
-      });
-    </script> 
 
 </body>
 </html>

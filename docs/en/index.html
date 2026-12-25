@@ -6,11 +6,12 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Welcome to NIMO’s documentation! &mdash; NIMO 3.0.0 documentation</title>
+  <title>NIMO user guide &mdash; NIMO 3.0.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/nimo.css?v=139c2d1c" />
 
-  
+
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=acc74ff5"></script>
@@ -19,19 +20,20 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Introduction" href="introduction.html" /> 
+    <link rel="next" title="Introduction" href="introduction.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
-        <div class="wy-side-nav-search"  style="background: #2980B9" >
+        <div class="wy-side-nav-search" >
 
-          
-          
+
+
+
           <a href="#">
-            
+
               <img src="_static/NIMO.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
@@ -41,24 +43,40 @@
     <input type="hidden" name="area" value="default" />
   </form>
 </div>
+
+
+
+  <div class="nimo-edition">
+    <span>v3.0.0</span>
+    <a hreflang="ja" lang="ja" href="../ja/index.html">日本語</a>
+  </div>
+
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="install.html">Install and Uninstall</a></li>
-<li class="toctree-l1"><a class="reference internal" href="basic_usage.html">Basic Usage</a></li>
-<li class="toctree-l1"><a class="reference internal" href="main_sample.html">Example of Main Script</a></li>
+<li class="toctree-l1"><a class="reference internal" href="basic_usage.html">Basic usage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Planning experiments</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="measurements.html">Recording measurements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objectives.html">Choosing which properties to optimize</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ai_tools_manual_en.html">Selection methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="main_sample.html">Runnable examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integration.html">Instruments, history and visualization</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ivoryos.html">IvoryOS Interface</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ai_tools_manual_en.html">AI Tool Modules</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api.html">API Reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API reference</a></li>
 </ul>
 
         </div>
       </div>
     </nav>
 
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
           <a href="#">NIMO</a>
       </nav>
@@ -68,7 +86,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Welcome to NIMO’s documentation!</li>
+      <li class="breadcrumb-item active">NIMO user guide</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -76,88 +94,54 @@
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
-  <section id="welcome-to-nimo-s-documentation">
-<h1>Welcome to NIMO’s documentation!<a class="headerlink" href="#welcome-to-nimo-s-documentation" title="Link to this heading"></a></h1>
-<p><a class="reference external" href="https://nims-da.github.io/nimo/ja/">Japanese page</a></p>
+
+  <section id="nimo-user-guide">
+<h1>NIMO user guide<a class="headerlink" href="#nimo-user-guide" title="Link to this heading"></a></h1>
+<p>NIMO is a Python library for planning materials experiments. Start with a table
+of candidates, measure or simulate the proposed conditions, and record the
+results in the same table before choosing the next batch.</p>
+<p>This guide covers NIMO 3.0.0. See <a class="reference internal" href="install.html"><span class="doc">Install and Uninstall</span></a> to get started.</p>
+<section id="where-to-start">
+<h2>Where to start<a class="headerlink" href="#where-to-start" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Run a first experiment</strong> in <a class="reference internal" href="basic_usage.html"><span class="doc">Basic usage</span></a> using Python lists.</p></li>
+<li><p><strong>Import previous measurements</strong> in <a class="reference internal" href="measurements.html"><span class="doc">Recording measurements</span></a> using IDs or experimental conditions.</p></li>
+<li><p><strong>Optimize a subset of properties</strong> and record the measurements in <a class="reference internal" href="objectives.html"><span class="doc">Choosing which properties to optimize</span></a>.</p></li>
+<li><p><strong>Choose a strategy</strong> by research goal in <a class="reference internal" href="ai_tools_manual_en.html"><span class="doc">Selection methods</span></a>.</p></li>
+</ul>
 <div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="introduction.html#what-is-nimo">What is NIMO?</a></li>
-<li class="toctree-l2"><a class="reference internal" href="introduction.html#citation">Citation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="introduction.html#main-developers">Main developers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="introduction.html#license">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Install and Uninstall</a></li>
+<li class="toctree-l1"><a class="reference internal" href="basic_usage.html">Basic usage</a></li>
 </ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="install.html">Install and Uninstall</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="install.html#install">Install</a></li>
-<li class="toctree-l2"><a class="reference internal" href="install.html#uninstall">Uninstall</a></li>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Planning experiments</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="measurements.html">Recording measurements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objectives.html">Choosing which properties to optimize</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ai_tools_manual_en.html">Selection methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="main_sample.html">Runnable examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integration.html">Instruments, history and visualization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ivoryos.html">IvoryOS Interface</a></li>
 </ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="basic_usage.html">Basic Usage</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#tutorial">Tutorial</a></li>
-<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#import">Import</a></li>
-<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#definition-of-parameters">Definition of parameters</a></li>
-<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#preparation-of-candidates-file">Preparation of candidates file</a></li>
-<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#proposals-file-by-exploration-algorithm">Proposals file by exploration algorithm</a></li>
-<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#execution-of-exploration-algorithm">Execution of exploration algorithm</a></li>
-<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#creation-of-input-files-for-robotic-experiments-and-execution-of-robotic-experiments">Creation of input files for robotic experiments and execution of robotic experiments</a></li>
-<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#analysis-of-results-by-robotic-experiments-and-update-of-candidates-files">Analysis of results by robotic experiments and update of candidates files</a></li>
-<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#storing-and-updating-results-history">Storing and updating results history</a></li>
-<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#visualization-of-results">Visualization of results</a></li>
-<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#usage-of-original-module">Usage of original module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#write-the-objective-function-values-to-the-candidates-file">Write the objective function values to the candidates file</a></li>
-<li class="toctree-l2"><a class="reference internal" href="basic_usage.html#storing-proposed-experimental-conditions-as-a-python-list">Storing Proposed Experimental Conditions as a Python List</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="main_sample.html">Example of Main Script</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="main_sample.html#bayesian-optimization">Bayesian optimization</a></li>
-<li class="toctree-l2"><a class="reference internal" href="main_sample.html#boundless-objective-free-exploration">Boundless objective-free exploration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="main_sample.html#phase-diagram-construction">Phase diagram construction</a></li>
-<li class="toctree-l2"><a class="reference internal" href="main_sample.html#usage-of-original-modules">Usage of original modules</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="ivoryos.html">IvoryOS Interface</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="ivoryos.html#installation">Installation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ivoryos.html#launching-the-interface">Launching the Interface</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ivoryos.html#designing-a-workflow">Designing a Workflow</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ivoryos.html#running-the-experiment-plan">Running the Experiment Plan</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ivoryos.html#known-issues">Known Issues</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="ai_tools_manual_en.html">AI Tool Modules</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="ai_tools_manual_en.html#blox-boundless-objective-free-exploration">BLOX: Boundless Objective-Free Exploration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ai_tools_manual_en.html#bomp-bayesian-optimization-with-material-process">BOMP: Bayesian Optimization with Material Process</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ai_tools_manual_en.html#combi-composition-spread-exploration">COMBI: Composition-Spread Exploration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ai_tools_manual_en.html#doe-design-of-experiments">DOE: Design of Experiments</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ai_tools_manual_en.html#es-exhaustive-search">ES: Exhaustive Search</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ai_tools_manual_en.html#llmep-llm-based-experimental-planner">LLMEP: LLM-based Experimental Planner</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ai_tools_manual_en.html#nts-nested-thompson-sampling">NTS: Nested Thompson Sampling</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ai_tools_manual_en.html#pdc-phase-diagram-construction">PDC: Phase Diagram Construction</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ai_tools_manual_en.html#physbo-bayesian-optimization">PHYSBO: Bayesian Optimization</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ai_tools_manual_en.html#ptr-probability-of-target-range">PTR: Probability of Target Range</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ai_tools_manual_en.html#re-random-exploration">RE: Random Exploration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ai_tools_manual_en.html#rsvm-ranking-support-vector-machine">RSVM: Ranking Support Vector Machine</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="api.html">API Reference</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="nimo.html">nimo package</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.ai_tools.html">nimo.ai_tools package</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.input_tools.html">nimo.input_tools package</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.output_tools.html">nimo.output_tools package</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.visualization.html">nimo.visualization package</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="references.html">References</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="references.html#physbo">PHYSBO</a></li>
-<li class="toctree-l2"><a class="reference internal" href="references.html#blox">BLOX</a></li>
-<li class="toctree-l2"><a class="reference internal" href="references.html#pdc">PDC</a></li>
-<li class="toctree-l2"><a class="reference internal" href="references.html#naree">NAREE</a></li>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="nimo.html">Public API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nimo.ai_tools.html">nimo.ai_tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nimo.input_tools.html">nimo.input_tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nimo.output_tools.html">nimo.output_tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nimo.visualization.html">nimo.visualization</a></li>
 </ul>
 </li>
 </ul>
 </div>
+</section>
 </section>
 
 
@@ -170,13 +154,13 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024-, NIMO developers.</p>
+    <p>&#169; Copyright 2024–2026, NIMO developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
     provided by <a href="https://readthedocs.org">Read the Docs</a>.
-   
+
 
 </footer>
         </div>
@@ -185,20 +169,9 @@
   </div>
   <script>
       jQuery(function () {
-          SphinxRtdTheme.Navigation.enable(false);
+          SphinxRtdTheme.Navigation.enable(true);
       });
   </script>
-    <!-- Theme Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-XXXXXXX-1"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'UA-XXXXXXX-1', {
-          'anonymize_ip': false,
-      });
-    </script> 
 
 </body>
 </html>

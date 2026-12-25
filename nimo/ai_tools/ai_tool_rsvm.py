@@ -1,6 +1,5 @@
+from ._selection_io import require_candidates, candidate_header, numeric_candidates, report_proposals
 import numpy as np
-import random
-import copy
 import csv
 import itertools
 
@@ -61,7 +60,7 @@ class RSVM():
 
         """
 
-        arr = np.genfromtxt(self.input_file, skip_header=1, delimiter=',')
+        arr = numeric_candidates(self.input_file, self.num_objectives)
 
         arr_train = arr[~np.isnan(arr[:, - 1]), :]
         arr_test = arr[np.isnan(arr[:, - 1]), :]
@@ -151,8 +150,15 @@ class RSVM():
                     y_train.append(-1)
 
 
+        # Each stratified fold needs both ranking directions. Small training
+        # sets may supply fewer than five comparisons in one direction.
+        folds = min(5, y_train.count(1), y_train.count(-1))
+        if folds < 2:
+            raise ValueError("RSVM requires at least two comparisons in each ranking direction. "
+                             "Supply more distinct measurements or other_datasets.")
+
         params = {'C':[0.0001, 0.001, 0.01, 0.02, 0.05, 0.06, 0.1, 1,2,5, 10, 100, 1000]}
-        gridsearch = GridSearchCV(LinearSVC(dual = False, max_iter = 10000), param_grid = params, cv = 5, scoring = 'accuracy', n_jobs = 1, verbose = 1)
+        gridsearch = GridSearchCV(LinearSVC(dual = False, max_iter = 10000), param_grid = params, cv = folds, scoring = 'accuracy', n_jobs = 1, verbose = 1)
         gridsearch.fit(X_train,y_train)
 
         print(f"Best score of SVC (accuracy): {gridsearch.best_score_:.3f}")
@@ -176,9 +182,7 @@ class RSVM():
         
             res_tot = []
 
-            f = open(self.input_file, 'r')
-            reader = csv.reader(f)
-            header = next(reader)
+            header = candidate_header(self.input_file)
 
             header = header[0 : - self.num_objectives]
 
@@ -227,7 +231,7 @@ class RSVM():
         This function do not depend on robot.
 
         Returns:
-            True (str) for success.
+            Proposal rows for output_file=None, otherwise 'True'.
 
         """
 
@@ -235,40 +239,9 @@ class RSVM():
 
         t_train, X_all, train_actions, test_actions = self.load_data()
 
+        require_candidates(test_actions, self.num_proposals)
         actions = self.calc_ai(t_train = t_train, X_all = X_all, 
         train_actions = train_actions, test_actions = test_actions)
 
-
-        print('Proposals')
-
-        proposals_all = []
-
-        input_data = open(self.input_file, 'r')
-        indexes = input_data.readlines()[0].rstrip('\n').split(',')
-
-        indexes = ["actions"] + indexes[0 : - self.num_objectives]
-
-        proposals_all.append(indexes)
-
-        for i in range(len(actions)):
-
-            row = [str(X_all[actions[i]][j]) for j in range(len(X_all[actions[i]]))]
-
-            row = [str(actions[i])] + row
-
-            proposals_all.append(row)
-
-            print("###")
-            print("number =", i+1)
-            print("actions = ", actions[i])
-            print("proposal = ", X_all[actions[i]])
-            print("###")
-
-
-        with open(self.output_file, 'w', newline="") as f:
-            writer = csv.writer(f)
-            writer.writerows(proposals_all)
-
-        print("Finish selection of proposals!")
-
-        return "True"
+        return report_proposals(self.input_file, self.output_file,
+                                self.num_objectives, actions, X_all)

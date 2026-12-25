@@ -1,6 +1,5 @@
+from ._selection_io import require_candidates, candidate_header, split_candidates, report_proposals
 import numpy as np
-import random
-import copy
 import csv
 import physbo
 from scipy.stats import norm
@@ -8,11 +7,12 @@ from scipy.stats import norm
 class PTR():
     """Class of PTR
 
-    This class can select the next candidates by random exploration.
+    This class can select the next candidates by joint target-range probability.
 
     """
 
-    def __init__(self, input_file, output_file, num_objectives, num_proposals, ptr_ranges, output_res):
+    def __init__(self, input_file, output_file, num_objectives, num_proposals, ptr_ranges, output_res,
+                 *, repropose_partial=True, partial_observations=False):
         """Constructor
         
         This function do not depend on robot.
@@ -31,50 +31,22 @@ class PTR():
         self.output_file = output_file
         self.num_objectives = num_objectives
         self.num_proposals = num_proposals
+        self.repropose_partial = repropose_partial
+        self.partial_observations = partial_observations
         self.ranges = ptr_ranges
         self.output_res = output_res
 
 
     def load_data(self):
-        """Loading candidates
-
-        This function do not depend on robot.
-
-        Returns:
-            t_train (list[float]): the list where observed objectives are stored
-            X_all (list[float]): the list where all descriptors are stored
-            train_actions (list[float]): the list where observed actions are stored
-            test_actions (list[float]): the list where test actions are stored
-
-        """
-
-        arr = np.genfromtxt(self.input_file, skip_header=1, delimiter=',')
-
-        arr_train = arr[~np.isnan(arr[:, - 1]), :]
-        arr_test = arr[np.isnan(arr[:, - 1]), :]
-
-
-        X_train = arr_train[:, : - self.num_objectives]
-        t_train = arr_train[:, - self.num_objectives:]
-
-        X_test = arr_test[:, : - self.num_objectives]
-
-        test_actions = np.where(np.isnan(arr[:, -1]))[0].tolist()
-
-        X_all=arr[:, : - self.num_objectives]
-
-        all_actions = [i for i in range(len(X_all))]
-
-        train_actions = np.sort(list(set(all_actions) - set(test_actions)))
-
-        return t_train, X_all, train_actions, test_actions
-
-
+        """Split by the observation status of all selected properties."""
+        return split_candidates(
+            self.input_file, self.num_objectives, repropose_partial=self.repropose_partial,
+            partial_observations=self.partial_observations)
 
     def calc_ai(self, t_train, X_all, train_actions, test_actions):
         """Calculating the proposals by AI algorithm
 
-        This function is for BLOX.
+        This function is for PTR.
         This function do not depend on robot.
         If the new AI algorithm is developed, this function is only changed.
         
@@ -89,84 +61,58 @@ class PTR():
 
         """
 
-        X = np.array(X_all)
-        X_train = np.array(X[train_actions])
-        X_test = np.array(X[test_actions])
+        values = np.full((len(X_all), self.num_objectives), np.nan)
+        values[train_actions] = t_train
+        if not np.isfinite(values).any(axis=0).all():
+            raise ValueError("PTR needs observations for each selected objective.")
+        if self.ranges is None or len(self.ranges) != self.num_objectives:
+            raise ValueError("Supply one ptr_ranges interval per selected objective.")
+        ranges = []
+        for j, bounds in enumerate(self.ranges):
+            limits = {"min": np.nanmin(t_train[:, j]), "max": np.nanmax(t_train[:, j])}
+            try:
+                low, high = (float(limits.get(value, value)) for value in bounds)
+            except (TypeError, ValueError) as exc:
+                raise ValueError(f"Invalid ptr_ranges interval at index {j}.") from exc
+            if not low <= high:
+                raise ValueError(f"ptr_ranges[{j}] must have lower bound <= upper bound.")
+            ranges.append((low, high))
 
         actions = []
-
-        max_list = np.max(t_train, axis=0)
-
-        min_list = np.min(t_train, axis=0)
-
-
-        for jj in range(len(self.ranges)):
-            for ii in range(len(self.ranges[0])):
-
-                if self.ranges[jj][ii] == "max":
-                    self.ranges[jj][ii] = max_list[jj]
-                if self.ranges[jj][ii] == "min":
-                    self.ranges[jj][ii] = min_list[jj]
-
-
         for kk in range(self.num_proposals):
-
+            X_test = X_all[test_actions]
             tot_mean = []
-            tot_std = []
+            scores = np.ones(len(test_actions))
+            for j, (lower, upper) in enumerate(ranges):
+                observed = np.isfinite(values[:, j])
+                X_train, y_train = X_all[observed], values[observed, j]
+                gp = physbo.gp.Model(lik=physbo.gp.lik.Gauss(), mean=physbo.gp.mean.Const(),
+                                     cov=physbo.gp.cov.Gauss(X_train.shape[1], ard=True))
+                gp.fit(X_train, y_train, physbo.misc.SetConfig())
+                gp.prepare(X_train, y_train)
+                mean = gp.get_post_fmean(X_train, X_test)
+                std = np.sqrt(np.maximum(gp.get_post_fcov(X_train, X_test), 0))
+                if not (np.isfinite(mean).all() and np.isfinite(std).all()):
+                    raise ValueError(f"Non-finite PTR prediction for objective {j}.")
+                # A measured value is fixed. Only missing entries need a probability.
+                known = values[test_actions, j]
+                estimate = np.where(np.isfinite(known), known, mean)
+                tot_mean.append(estimate)
+                prob = ((lower <= estimate) & (estimate <= upper)).astype(float)
+                uncertain = np.isnan(known) & (std > 0)
+                mu, sigma = mean[uncertain], std[uncertain]
+                prob[uncertain] = (norm.cdf((upper - mu) / sigma)
+                                   - norm.cdf((lower - mu) / sigma))
+                scores *= prob
 
-            for ii in range(len(t_train[0])):
-
-                y_train = np.array([r[ii] for r in t_train])
-
-                cov  = physbo.gp.cov.Gauss( X_train.shape[1], ard = True )
-                mean = physbo.gp.mean.Const()
-                lik  = physbo.gp.lik.Gauss()
-                gp = physbo.gp.Model( lik=lik, mean=mean, cov=cov )
-                config = physbo.misc.SetConfig()
-
-                gp.fit( X_train, y_train, config )
-
-                gp.prepare( X_train, y_train )
-                y_mean = gp.get_post_fmean( X_train, X_test )
-                y_cov = gp.get_post_fcov( X_train, X_test )
-
-                tot_mean.append(y_mean)
-                tot_std.append([np.sqrt(y_cov[i]) for i in range(len(y_cov))])
-
-
-            scores = []
-            cdfs_all = []
-
-            for ii in range(len(tot_mean[0])):
-
-                cdfs = []
-
-                for jj in range(len(tot_mean)):
-
-                    cdfs.append(norm.cdf((self.ranges[jj][1] - tot_mean[jj][ii])/tot_std[jj][ii])
-                    - norm.cdf((self.ranges[jj][0] - tot_mean[jj][ii])/tot_std[jj][ii]))
-
-                cdfs_all.append(cdfs)
-
-                prob = 1
-
-                for jj in range(len(cdfs)):
-
-                    prob = prob * cdfs[jj]
-
-                scores.append(prob)
-
-            index = np.array(scores).argsort()[::-1]
-
+            index = scores.argsort()[::-1]
 
             #Output prediction results
             if kk == 0 and self.output_res == True:
 
                 res_tot = []
 
-                f = open(self.input_file, 'r')
-                reader = csv.reader(f)
-                header = next(reader)
+                header = candidate_header(self.input_file)
 
                 header.append('acquisition')
 
@@ -192,19 +138,10 @@ class PTR():
                     writer.writerows(res_tot)
 
 
-            #select candidates
-            actions.append(test_actions[index[0]])
-            
-            t_vals = [tot_mean[i][index[0]] for i in range(len(tot_mean))]
-
-            popped_item = test_actions.pop(index[0])
-            train_actions = np.sort(np.insert(train_actions, -1, popped_item))
-        
-            X_train = np.array(X[train_actions])
-            X_test = np.array(X[test_actions])
-
-            t_train = np.insert(t_train, list(train_actions).index(popped_item), t_vals, axis = 0)
-
+            best = index[0]
+            action = test_actions.pop(best)
+            actions.append(action)
+            values[action] = [column[best] for column in tot_mean]
 
         return actions
 
@@ -216,7 +153,7 @@ class PTR():
         This function do not depend on robot.
 
         Returns:
-            True (str) for success.
+            Proposal rows for output_file=None, otherwise 'True'.
 
         """
 
@@ -224,40 +161,9 @@ class PTR():
 
         t_train, X_all, train_actions, test_actions = self.load_data()
 
+        require_candidates(test_actions, self.num_proposals)
         actions = self.calc_ai(t_train = t_train, X_all = X_all, 
         train_actions = train_actions, test_actions = test_actions)
 
-
-        print('Proposals')
-
-        proposals_all = []
-
-        input_data = open(self.input_file, 'r')
-        indexes = input_data.readlines()[0].rstrip('\n').split(',')
-
-        indexes = ["actions"] + indexes[0 : - self.num_objectives]
-
-        proposals_all.append(indexes)
-
-        for i in range(len(actions)):
-
-            row = [str(X_all[actions[i]][j]) for j in range(len(X_all[actions[i]]))]
-
-            row = [str(actions[i])] + row
-
-            proposals_all.append(row)
-
-            print("###")
-            print("number =", i+1)
-            print("actions = ", actions[i])
-            print("proposal = ", X_all[actions[i]])
-            print("###")
-
-
-        with open(self.output_file, 'w', newline="") as f:
-            writer = csv.writer(f)
-            writer.writerows(proposals_all)
-
-        print("Finish selection of proposals!")
-
-        return "True"
+        return report_proposals(self.input_file, self.output_file,
+                                self.num_objectives, actions, X_all)

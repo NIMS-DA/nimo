@@ -1,3 +1,4 @@
+from ._selection_io import candidate_header, candidate_reader, report_proposals
 import numpy as np
 import random
 import copy
@@ -62,8 +63,8 @@ class PDC():
 
         if self.num_objectives != 1:
             raise ValueError("PDC requires exactly one classification label column")
-        with open(self.input_file, newline='', encoding='utf-8-sig') as f:
-            rows = list(csv.reader(f))
+        with candidate_reader(self.input_file) as reader:
+            rows = list(reader)
         if not rows or len(rows[0]) < 2:
             raise ValueError("CSV requires numeric features and one label column")
         header, rows = rows[0], rows[1:]
@@ -170,9 +171,7 @@ class PDC():
 
             res_tot = []
 
-            f = open(self.input_file, 'r')
-            reader = csv.reader(f)
-            header = next(reader)
+            header = candidate_header(self.input_file)
 
             for jj in range(len(label_distributions_all[0])):
 
@@ -312,7 +311,7 @@ class PDC():
         This function do not depend on robot.
 
         Returns:
-            True (str) for success.
+            Proposal rows for output_file=None, otherwise 'True'.
 
         """
 
@@ -323,37 +322,5 @@ class PDC():
         actions = self.calc_ai(t_train = t_train, X_all = X_all, 
         train_actions = train_actions, test_actions = test_actions)
 
-
-        print('Proposals')
-
-        proposals_all = []
-
-        input_data = open(self.input_file, 'r')
-        indexes = input_data.readlines()[0].rstrip('\n').split(',')
-
-        indexes = ["actions"] + indexes[0 : - self.num_objectives]
-
-        proposals_all.append(indexes)
-
-        for i in range(len(actions)):
-
-            row = [str(X_all[actions[i]][j]) for j in range(len(X_all[actions[i]]))]
-
-            row = [str(actions[i])] + row
-
-            proposals_all.append(row)
-
-            print("###")
-            print("number =", i+1)
-            print("actions = ", actions[i])
-            print("proposal = ", X_all[actions[i]])
-            print("###")
-
-
-        with open(self.output_file, 'w', newline="") as f:
-            writer = csv.writer(f)
-            writer.writerows(proposals_all)
-        
-        print("Finish selection of proposals!")
-
-        return "True"
+        return report_proposals(self.input_file, self.output_file,
+                                self.num_objectives, actions, X_all)

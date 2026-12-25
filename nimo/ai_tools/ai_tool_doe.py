@@ -1,7 +1,5 @@
+from ._selection_io import require_candidates, split_candidates, report_proposals
 import numpy as np
-import random
-import copy
-import csv
 from sklearn.metrics import pairwise_distances
 from sklearn.preprocessing import MinMaxScaler, PolynomialFeatures
 from scipy.spatial.distance import cdist
@@ -9,13 +7,10 @@ from pyDOE3 import lhs
 
 
 class DOE():
-    """Class of DOE
+    """Select a batch in descriptor space using the chosen experimental design criterion."""
 
-    This class can select the next candidates by exhaustive search.
-
-    """
-
-    def __init__(self, input_file, output_file, num_objectives, num_proposals, mode, max_iter):
+    def __init__(self, input_file, output_file, num_objectives, num_proposals, mode, max_iter,
+                 *, repropose_partial=True):
         """Constructor
         
         This function do not depend on robot.
@@ -34,51 +29,26 @@ class DOE():
         self.output_file = output_file
         self.num_objectives = num_objectives
         self.num_proposals = num_proposals
+        self.repropose_partial = repropose_partial
         self.mode = mode
         self.max_iter = max_iter
 
         if self.mode == None:
             self.mode = 'distance'
 
+        if self.mode == "d-optimal":
+            self.mode = "d_optimal"
+        if self.mode not in ("greedy", "distance", "d_optimal", "lhs"):
+            raise ValueError("DOE mode must be greedy, distance, d_optimal or lhs.")
+
         if self.max_iter == None:
             self.max_iter = 1000
 
 
     def load_data(self):
-        """Loading candidates
-
-        This function do not depend on robot.
-
-        Returns:
-            t_train (list[float]): the list where observed objectives are stored
-            X_all (list[float]): the list where all descriptors are stored
-            train_actions (list[float]): the list where observed actions are stored
-            test_actions (list[float]): the list where test actions are stored
-
-        """
-
-        arr = np.genfromtxt(self.input_file, skip_header=1, delimiter=',')
-
-        arr_train = arr[~np.isnan(arr[:, - 1]), :]
-        arr_test = arr[np.isnan(arr[:, - 1]), :]
-
-
-        X_train = arr_train[:, : - self.num_objectives]
-        t_train = arr_train[:, - self.num_objectives:]
-
-        X_test = arr_test[:, : - self.num_objectives]
-
-        test_actions = np.where(np.isnan(arr[:, -1]))[0].tolist()
-
-        X_all=arr[:, : - self.num_objectives]
-
-        all_actions = [i for i in range(len(X_all))]
-
-        train_actions = np.sort(list(set(all_actions) - set(test_actions)))
-
-        return t_train, X_all, train_actions, test_actions
-
-
+        """Split by the observation status of all selected properties."""
+        return split_candidates(
+            self.input_file, self.num_objectives, repropose_partial=self.repropose_partial, design=True)
 
     def calc_ai(self, t_train, X_all, train_actions, test_actions):
         """Calculating the proposals by AI algorithm
@@ -208,6 +178,8 @@ class DOE():
 
             #ideal LHS generation
             total_needed = len(existing_scaled) + self.num_proposals
+            if total_needed == 1:
+                return [test_actions[np.argmin(np.linalg.norm(pool_scaled, axis=1))]]
             ideal_lhs = lhs(len(pool_scaled[0]), samples = total_needed, criterion = 'maximin')
 
             scaler = MinMaxScaler(feature_range = (-1, 1))
@@ -215,31 +187,13 @@ class DOE():
     
             ideal_lhs_scaled = scaler.transform(ideal_lhs)
 
-            #Exclude points close to existing ones
-            dists_to_existing = cdist(ideal_lhs_scaled, existing_scaled)
-            used_lhs_indices = np.argmin(dists_to_existing, axis = 0)
-            remaining_lhs = np.delete(ideal_lhs_scaled, used_lhs_indices, axis = 0)
-
-            selected_indices = []
-    
-            for target in remaining_lhs:
-                dists = cdist([target], pool_scaled)
-                best_idx = np.argmin(dists)
-       
-                selected_indices.append(best_idx)
-
-            selected_indices = list(set(selected_indices))
-
-            #If duplicates exist, add them randomly
-            if len(selected_indices) < self.num_proposals:
-            
-                num_needed = self.num_proposals - len(selected_indices)
-                
-                all_indices = set(range(len(pool_scaled)))
-                candidates = list(all_indices - set(selected_indices))
-
-                additional_idx = random.sample(candidates, min(len(candidates), num_needed))
-                selected_indices.extend(additional_idx)
+            # Match each existing point to a distinct LHS target. Repeated
+            # descriptors must not leave extra targets in the requested batch.
+            from scipy.optimize import linear_sum_assignment
+            if len(existing_scaled):
+                used, _ = linear_sum_assignment(cdist(ideal_lhs_scaled, existing_scaled))
+                ideal_lhs_scaled = np.delete(ideal_lhs_scaled, used, axis=0)
+            _, selected_indices = linear_sum_assignment(cdist(ideal_lhs_scaled, pool_scaled))
 
         actions = np.array(test_actions)[selected_indices]
 
@@ -252,7 +206,7 @@ class DOE():
         This function do not depend on robot.
 
         Returns:
-            True (str) for success.
+            Proposal rows for output_file=None, otherwise 'True'.
 
         """
 
@@ -260,47 +214,9 @@ class DOE():
 
         t_train, X_all, train_actions, test_actions = self.load_data()
 
+        require_candidates(test_actions, self.num_proposals)
         actions = self.calc_ai(t_train = t_train, X_all = X_all, 
         train_actions = train_actions, test_actions = test_actions)
 
-        if len(actions) == 0:
-            print("!!!There are no new proposals at this time!!!")
-            import sys
-            sys.exit()
-
-
-        print('Proposals')
-
-        proposals_all = []
-
-        input_data = open(self.input_file, 'r')
-        indexes = input_data.readlines()[0].rstrip('\n').split(',')
-
-        indexes = ["actions"] + indexes[0 : - self.num_objectives]
-
-        proposals_all.append(indexes)
-
-        for i in range(len(actions)):
-
-            row = [str(X_all[actions[i]][j]) for j in range(len(X_all[actions[i]]))]
-
-            row = [str(actions[i])] + row
-
-            proposals_all.append(row)
-
-            print("###")
-            print("number =", i+1)
-            print("actions = ", actions[i])
-            print("proposal = ", X_all[actions[i]])
-            print("###")
-
-
-        with open(self.output_file, 'w', newline="") as f:
-            writer = csv.writer(f)
-            writer.writerows(proposals_all)
-
-        print("Finish selection of proposals!")
-
-        return "True"
-
-
+        return report_proposals(self.input_file, self.output_file,
+                                self.num_objectives, actions, X_all)

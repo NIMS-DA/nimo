@@ -1,147 +1,41 @@
-import csv
-import sys
+"""Insert measured properties by matching the descriptors of existing candidates."""
 
-import os
+from math import isfinite
+from numbers import Integral
 
-
-class Insert():
-    """Class of Standard
-
-    This class can perform analysis of outputs from robot.
-
-    """
-
-    def __init__(self, input_file, output_file, num_objectives, ndigits):
-        """Constructor
-        
-        This function do not depend on robot.
-
-        Args:
-            input_file (str): the file for parameters and objective function values
-            output_file (str): the file for candidates which will be updated in this script
-            num_objectives (int): the number of objectives
-            ndigits (int): the number of decimal places for round up.
-
-        """
-
-        self.input_file = input_file
-        self.output_file = output_file
-        self.num_objectives = num_objectives
-        self.ndigits = ndigits
-
-        if self.ndigits == None:
-            self.ndigits = 5
-
-    def perform(self):
-        """perfroming analysis of output from robots
-
-        This function do not depend on robot.
-    
-        Returns:
-            res (str): True for success, False otherwise.
-
-        """
-
-        print("Start inserting objective function values into the candidates file!")
-        
-        res, p_List = self.load_data(self.input_file)
-
-        if res == False:
-            print("ErrorCode: error in load_data function")
-            sys.exit()
-
-        res = self.update_candidate_file(self.num_objectives, self.output_file, p_List)
-
-        if res == False:
-            print("ErrorCode: error in update_candidate_file function")
-            sys.exit()
+from ._objective_io import ObjectiveWriter
 
 
-        print("Finish inserting objective function values into the candidates file!")
+class Insert(ObjectiveWriter):
+    """Match measurements to existing candidates by rounded numeric descriptors."""
+    def __init__(self, input_file, output_file, num_objectives, ndigits=None,
+                 objective_indices=None, overwrite=True):
+        super().__init__(input_file, output_file, num_objectives, objective_indices, overwrite)
+        self.ndigits = 5 if ndigits is None else ndigits
+        if isinstance(self.ndigits, bool) or not isinstance(self.ndigits, Integral):
+            raise ValueError("ndigits must be an integer.")
 
-        return "True"
-
-
-
-    def load_data(self, input_file):
-        """Loading proposals
-
-        This function do not depend on robot.
-
-        Args:
-            input_file (str): the file for proposals from MI algorithm
-
-        Returns:
-            res (bool): True for success, False otherwise.
-            p_List (list[float]): list of proposals
-
-        """
-
-        p_List = []
-        o_List = []
-
+    def _key(self, descriptors):
         try:
-            with open(input_file) as inf:
-                reader = csv.reader(inf)
-                p_List = [row for row in reader]
+            values = tuple(float(v) for v in descriptors)
+        except (ValueError, TypeError) as exc:
+            raise ValueError("Matching requires numeric descriptors.") from exc
+        if not all(map(isfinite, values)):
+            raise ValueError("Matching requires finite descriptors.")
+        return tuple(round(v, self.ndigits) for v in values)
 
-            res = True
-
-        except:
-            res = False
-
-        return res, p_List
-
-
-    def update_candidate_file(self, num_objectives, output_file, p_List):
-        """Updating candidates
-
-        This function do not depend on robot.
-
-        Args:
-            num_objectives (int): the number of objectives
-            output_file (str): the file for candidates
-            o_List (list[float]): the list of objectives
-
-        Returns:
-            res (bool): True for success, False otherwise.
-
-        """
-
-
-        try:
-            with open(output_file) as inf:
-                reader = csv.reader(inf)
-                c_List = [row for row in reader]
-
-
-            for iii in range(len(p_List) - 1):
-
-                num = 0
-                target_p = p_List[iii + 1][0 : - num_objectives]
-                target_p = [round(float(target_p[i]), self.ndigits) for i in range(len(target_p))]
-
-                for ii in range(len(c_List) - 1):
-
-                    target_c = c_List[ii + 1][0 : - num_objectives]
-                    target_c = [round(float(target_c[i]), self.ndigits) for i in range(len(target_c))]
-     
-                    if target_p == target_c:
-                        c_List[ii + 1] = p_List[iii + 1]
-                        num = 1
-
-                if num == 0:
-                    print(str(p_List[iii + 1][0 : - num_objectives]) + " is not found in the candidates file.")
-
-
-            with open(output_file, 'w', newline="") as f:
-                writer = csv.writer(f)
-                writer.writerows(c_List)
-
-            res = True
-
-        except:
-            res = False
-
-        return res
-
+    def measurements(self, source, candidates, start):
+        """Use rounding for lookup only, preserving original descriptor precision."""
+        if len(source[0]) != start + len(self.indices):
+            raise ValueError(f"Expected {start} descriptors and {len(self.indices)} measurements.")
+        lookup = {}
+        for action, row in enumerate(candidates[1:]):
+            key = self._key(row[:start])
+            lookup[key] = action if key not in lookup else None
+        for row in source[1:]:
+            key = self._key(row[:start])
+            if key not in lookup:
+                raise ValueError(f"No candidate matches descriptors {row[:start]}.")
+            if lookup[key] is None:
+                raise ValueError(f"Multiple candidates match {key}. Increase ndigits or use output_update.")
+            yield lookup[key], row[start:]

@@ -1,5 +1,8 @@
 import os
 import sys
+
+__version__ = "3.0.0"
+
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 from .nimo_modules import selection
@@ -29,12 +32,8 @@ from .ai_tools import ai_tool_rsvm
 from .ai_tools import ai_tool_llmep
 
 from .input_tools import preparation_input_standard
-from .input_tools import preparation_input_naree
-from .input_tools import preparation_input_combat
 
 from .output_tools import analysis_output_standard
-from .output_tools import analysis_output_naree
-from .output_tools import analysis_output_combat
 from .output_tools import analysis_output_update
 from .output_tools import analysis_output_insert
 

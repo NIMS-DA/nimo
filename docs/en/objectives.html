@@ -1,0 +1,391 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Choosing which properties to optimize &mdash; NIMO 3.0.0</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/nimo.css?v=139c2d1c" />
+
+
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=acc74ff5"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Selection methods" href="ai_tools_manual_en.html" />
+    <link rel="prev" title="Recording measurements" href="measurements.html" />
+</head>
+
+<body class="wy-body-for-nav">
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+
+
+
+          <a href="index.html">
+
+              <img src="_static/NIMO.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+
+
+  <div class="nimo-edition">
+    <span>v3.0.0</span>
+    <a hreflang="ja" lang="ja" href="../ja/objectives.html">日本語</a>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Install and Uninstall</a></li>
+<li class="toctree-l1"><a class="reference internal" href="basic_usage.html">Basic usage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Planning experiments</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="measurements.html">Recording measurements</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Choosing which properties to optimize</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#optimize-a-selected-subset-of-properties">1. Optimize a selected subset of properties</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#record-the-experimental-results">2. Record the experimental results</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#record-one-experiment">Record one experiment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#record-two-experiments-together">Record two experiments together</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#what-if-one-target-measurement-is-missing">3. What if one target measurement is missing?</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#using-available-measurements-in-ptr">Using available measurements in PTR</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ai_tools_manual_en.html">Selection methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="main_sample.html">Runnable examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integration.html">Instruments, history and visualization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ivoryos.html">IvoryOS Interface</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">NIMO</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Choosing which properties to optimize</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+
+  <section id="choosing-which-properties-to-optimize">
+<h1>Choosing which properties to optimize<a class="headerlink" href="#choosing-which-properties-to-optimize" title="Link to this heading"></a></h1>
+<p>You can select a subset of the properties in a candidate table for optimization.
+For example, optimize two of five properties and record all five measurements in the same table.</p>
+<section id="optimize-a-selected-subset-of-properties">
+<h2>1. Optimize a selected subset of properties<a class="headerlink" href="#optimize-a-selected-subset-of-properties" title="Link to this heading"></a></h2>
+<p>Let <code class="docutils literal notranslate"><span class="pre">x</span></code> be the experimental condition and <code class="docutils literal notranslate"><span class="pre">y0</span></code> through <code class="docutils literal notranslate"><span class="pre">y4</span></code> the five properties.
+Here we use PHYSBO for <strong>two-objective optimization, maximizing both y0 and y3</strong>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">candidates</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span><span class="s2">&quot;x&quot;</span><span class="p">,</span> <span class="s2">&quot;y0&quot;</span><span class="p">,</span> <span class="s2">&quot;y1&quot;</span><span class="p">,</span> <span class="s2">&quot;y2&quot;</span><span class="p">,</span> <span class="s2">&quot;y3&quot;</span><span class="p">,</span> <span class="s2">&quot;y4&quot;</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">0</span><span class="p">,</span>    <span class="mi">8</span><span class="p">,</span>   <span class="mi">12</span><span class="p">,</span>   <span class="mi">14</span><span class="p">,</span>   <span class="mi">18</span><span class="p">,</span>   <span class="mi">16</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">1</span><span class="p">,</span>   <span class="mi">12</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">,</span>   <span class="mi">14</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">2</span><span class="p">,</span>    <span class="mi">9</span><span class="p">,</span>   <span class="mi">10</span><span class="p">,</span>   <span class="mi">13</span><span class="p">,</span>   <span class="mi">17</span><span class="p">,</span>   <span class="mi">12</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">3</span><span class="p">,</span>   <span class="mi">11</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">,</span>   <span class="mi">15</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">4</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">5</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">6</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">],</span>
+<span class="p">]</span>
+
+<span class="n">proposals</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;PHYSBO&quot;</span><span class="p">,</span>
+                           <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                           <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                           <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span>
+                           <span class="n">objective_indices</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>
+                           <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">proposals</span><span class="p">)</span>
+
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span> <span class="pre">=</span> <span class="pre">5</span></code> counts all property columns in the table.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">objective_indices</span> <span class="pre">=</span> <span class="pre">[0,</span> <span class="pre">3]</span></code> selects the two properties to optimize. Count from zero within the property columns, excluding <code class="docutils literal notranslate"><span class="pre">x</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">num_proposals</span> <span class="pre">=</span> <span class="pre">1</span></code> requests one experimental condition.</p></li>
+</ul>
+<p>For example, the row with <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">1</span></code> has measurements for <code class="docutils literal notranslate"><span class="pre">y0</span> <span class="pre">=</span> <span class="pre">12</span></code> and <code class="docutils literal notranslate"><span class="pre">y3</span> <span class="pre">=</span> <span class="pre">14</span></code>.
+PHYSBO uses this row for training even though the other three properties are blank.
+The columns <code class="docutils literal notranslate"><span class="pre">y1</span></code>, <code class="docutils literal notranslate"><span class="pre">y2</span></code> and <code class="docutils literal notranslate"><span class="pre">y4</span></code> serve as neither descriptors nor objectives.</p>
+</section>
+<section id="record-the-experimental-results">
+<h2>2. Record the experimental results<a class="headerlink" href="#record-the-experimental-results" title="Link to this heading"></a></h2>
+<p>In <code class="docutils literal notranslate"><span class="pre">nimo.selection</span></code>, <code class="docutils literal notranslate"><span class="pre">objective_indices</span></code> selects <strong>the properties to optimize</strong>.
+In <code class="docutils literal notranslate"><span class="pre">nimo.output_update</span></code>, it specifies <strong>which columns receive the values you supply</strong>.
+If the instrument automatically measures all five properties, you can record all five even when optimizing only <code class="docutils literal notranslate"><span class="pre">y0</span></code> and <code class="docutils literal notranslate"><span class="pre">y3</span></code>.</p>
+<p>Keep <code class="docutils literal notranslate"><span class="pre">num_objectives</span> <span class="pre">=</span> <span class="pre">5</span></code> in every case because the candidate table has five property columns.</p>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Choose the format that matches the instrument output</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Instrument output</p></th>
+<th class="head"><p>Values for one experiment</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">objective_indices</span></code> in <code class="docutils literal notranslate"><span class="pre">output_update</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>All five properties</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">15,</span> <span class="pre">15,</span> <span class="pre">20,</span> <span class="pre">15]</span></code></p></td>
+<td><p>Omit</p></td>
+</tr>
+<tr class="row-odd"><td><p>Five columns with gaps</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">&quot;&quot;,</span> <span class="pre">&quot;&quot;,</span> <span class="pre">20,</span> <span class="pre">&quot;&quot;]</span></code></p></td>
+<td><p>Omit</p></td>
+</tr>
+<tr class="row-even"><td><p>Only <code class="docutils literal notranslate"><span class="pre">y0</span></code> and <code class="docutils literal notranslate"><span class="pre">y3</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">20]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">3]</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<section id="record-one-experiment">
+<h3>Record one experiment<a class="headerlink" href="#record-one-experiment" title="Link to this heading"></a></h3>
+<p>For the proposal in section 1, run the example that matches your measurements.</p>
+<p><strong>1. The instrument automatically returns all five measurements</strong></p>
+<p>Pass five values in candidate column order, <code class="docutils literal notranslate"><span class="pre">[y0,</span> <span class="pre">y1,</span> <span class="pre">y2,</span> <span class="pre">y3,</span> <span class="pre">y4]</span></code>.
+The three properties outside the optimization targets are also recorded.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">values</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">15</span><span class="p">]</span>
+
+<span class="n">nimo</span><span class="o">.</span><span class="n">output_update</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals</span><span class="p">,</span>
+                   <span class="n">output_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                   <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span>
+                   <span class="n">objective_values</span> <span class="o">=</span> <span class="n">values</span><span class="p">)</span>
+
+</pre></div>
+</div>
+<p><strong>2. Unmeasured properties have blank entries</strong></p>
+<p>If only <code class="docutils literal notranslate"><span class="pre">y0</span> <span class="pre">=</span> <span class="pre">10</span></code> and <code class="docutils literal notranslate"><span class="pre">y3</span> <span class="pre">=</span> <span class="pre">20</span></code> are available, you can still pass a list of five entries.
+An empty string <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code> leaves the corresponding cell unchanged.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">values</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">]</span>
+
+<span class="n">nimo</span><span class="o">.</span><span class="n">output_update</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals</span><span class="p">,</span>
+                   <span class="n">output_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                   <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span>
+                   <span class="n">objective_values</span> <span class="o">=</span> <span class="n">values</span><span class="p">)</span>
+
+</pre></div>
+</div>
+<p><strong>3. The instrument returns only two columns, y0 and y3</strong></p>
+<p>With <code class="docutils literal notranslate"><span class="pre">objective_indices</span> <span class="pre">=</span> <span class="pre">[0,</span> <span class="pre">3]</span></code>, the first value goes to <code class="docutils literal notranslate"><span class="pre">y0</span></code> and the second to <code class="docutils literal notranslate"><span class="pre">y3</span></code>.
+This produces the same update as example 2.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">values</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">]</span>
+
+<span class="n">nimo</span><span class="o">.</span><span class="n">output_update</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals</span><span class="p">,</span>
+                   <span class="n">output_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                   <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span>
+                   <span class="n">objective_indices</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>
+                   <span class="n">objective_values</span> <span class="o">=</span> <span class="n">values</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="record-two-experiments-together">
+<h3>Record two experiments together<a class="headerlink" href="#record-two-experiments-together" title="Link to this heading"></a></h3>
+<p>Next, request two experiments with <code class="docutils literal notranslate"><span class="pre">num_proposals</span> <span class="pre">=</span> <span class="pre">2</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">proposals</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;PHYSBO&quot;</span><span class="p">,</span>
+                           <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                           <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                           <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span>
+                           <span class="n">objective_indices</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>
+                           <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">proposals</span><span class="p">)</span>
+
+</pre></div>
+</div>
+<p><strong>Use one list per experiment, in proposal order.</strong>
+Suppose the first experiment yields <code class="docutils literal notranslate"><span class="pre">y0</span> <span class="pre">=</span> <span class="pre">10</span></code> and <code class="docutils literal notranslate"><span class="pre">y3</span> <span class="pre">=</span> <span class="pre">20</span></code>, and the second yields <code class="docutils literal notranslate"><span class="pre">y0</span> <span class="pre">=</span> <span class="pre">15</span></code> and <code class="docutils literal notranslate"><span class="pre">y3</span> <span class="pre">=</span> <span class="pre">30</span></code>.
+Again, choose one of the following three examples.</p>
+<p><strong>1. The instrument automatically returns all five measurements</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">values</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">15</span><span class="p">],</span>
+          <span class="p">[</span><span class="mi">15</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">16</span><span class="p">]]</span>
+
+<span class="n">nimo</span><span class="o">.</span><span class="n">output_update</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals</span><span class="p">,</span>
+                   <span class="n">output_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                   <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span>
+                   <span class="n">objective_values</span> <span class="o">=</span> <span class="n">values</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>2. Unmeasured properties have blank entries</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">values</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">10</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">],</span>
+          <span class="p">[</span><span class="mi">15</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">]]</span>
+
+<span class="n">nimo</span><span class="o">.</span><span class="n">output_update</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals</span><span class="p">,</span>
+                   <span class="n">output_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                   <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span>
+                   <span class="n">objective_values</span> <span class="o">=</span> <span class="n">values</span><span class="p">)</span>
+
+</pre></div>
+</div>
+<p><strong>3. The instrument returns only two columns, y0 and y3</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">values</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">],</span>
+          <span class="p">[</span><span class="mi">15</span><span class="p">,</span> <span class="mi">30</span><span class="p">]]</span>
+
+<span class="n">nimo</span><span class="o">.</span><span class="n">output_update</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals</span><span class="p">,</span>
+                   <span class="n">output_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                   <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span>
+                   <span class="n">objective_indices</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>
+                   <span class="n">objective_values</span> <span class="o">=</span> <span class="n">values</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>With any of these formats, use <code class="docutils literal notranslate"><span class="pre">objective_indices</span> <span class="pre">=</span> <span class="pre">[0,</span> <span class="pre">3]</span></code> in the next <code class="docutils literal notranslate"><span class="pre">nimo.selection</span></code> call to continue optimizing
+only <code class="docutils literal notranslate"><span class="pre">y0</span></code> and <code class="docutils literal notranslate"><span class="pre">y3</span></code>. Change it to <code class="docutils literal notranslate"><span class="pre">[3]</span></code> to optimize <code class="docutils literal notranslate"><span class="pre">y3</span></code> alone.</p>
+<p>Download <a class="reference download internal" download="" href="_downloads/56251301262189ad66067a7e35b3ec13/properties.py"><code class="xref download docutils literal notranslate"><span class="pre">properties.py</span></code></a> to run example 2 for one experiment and then for two experiments.
+See <a class="reference internal" href="measurements.html"><span class="doc">Recording measurements</span></a> for options when repeating measurements.</p>
+</section>
+</section>
+<section id="what-if-one-target-measurement-is-missing">
+<h2>3. What if one target measurement is missing?<a class="headerlink" href="#what-if-one-target-measurement-is-missing" title="Link to this heading"></a></h2>
+<p>When the targets are <code class="docutils literal notranslate"><span class="pre">y0</span></code> and <code class="docutils literal notranslate"><span class="pre">y3</span></code>, measuring just one of them gives a <strong>partial observation</strong>.
+If both are available, missing values in the other three columns do not make the observation partial.</p>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-text">How PHYSBO uses each row by default</span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>y0</p></th>
+<th class="head"><p>y1</p></th>
+<th class="head"><p>y2</p></th>
+<th class="head"><p>y3</p></th>
+<th class="head"><p>y4</p></th>
+<th class="head"><p>Used for training?</p></th>
+<th class="head"><p>Eligible for selection?</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>10</p></td>
+<td></td>
+<td></td>
+<td><p>20</p></td>
+<td></td>
+<td><p>Yes</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>No</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><p>No</p></td>
+<td><p>Yes</p></td>
+</tr>
+</tbody>
+</table>
+<p>If only <code class="docutils literal notranslate"><span class="pre">y0</span></code> is available as in the second row, two settings in <code class="docutils literal notranslate"><span class="pre">nimo.selection</span></code> govern what happens next.</p>
+<ul class="simple">
+<li><p><strong>Can the same condition be proposed again?</strong> With <code class="docutils literal notranslate"><span class="pre">repropose_partial</span> <span class="pre">=</span> <span class="pre">True</span></code> (default), the condition remains eligible.
+Set it to <code class="docutils literal notranslate"><span class="pre">False</span></code> to consider only candidates missing both <code class="docutils literal notranslate"><span class="pre">y0</span></code> and <code class="docutils literal notranslate"><span class="pre">y3</span></code>.</p></li>
+<li><p><strong>Can the available measurement train a model?</strong> With <code class="docutils literal notranslate"><span class="pre">partial_observations</span> <span class="pre">=</span> <span class="pre">False</span></code> (default), training uses rows with both targets measured.
+Set it to <code class="docutils literal notranslate"><span class="pre">True</span></code> in BLOX or PTR to use the available <code class="docutils literal notranslate"><span class="pre">y0</span></code> value for the <code class="docutils literal notranslate"><span class="pre">y0</span></code> model.
+Multi-objective PHYSBO and BOMP do not accept <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
+</ul>
+<section id="using-available-measurements-in-ptr">
+<h3>Using available measurements in PTR<a class="headerlink" href="#using-available-measurements-in-ptr" title="Link to this heading"></a></h3>
+<p>Suppose the only measurement at <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">4</span></code> is <code class="docutils literal notranslate"><span class="pre">y0</span> <span class="pre">=</span> <span class="pre">10</span></code>.
+The example below uses that value to train the <code class="docutils literal notranslate"><span class="pre">y0</span></code> model and proposes either <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">5</span></code> or <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">6</span></code>.
+The two intervals in <code class="docutils literal notranslate"><span class="pre">ptr_ranges</span></code> correspond to <code class="docutils literal notranslate"><span class="pre">y0</span></code> and <code class="docutils literal notranslate"><span class="pre">y3</span></code> in that order.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">candidates</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span><span class="s2">&quot;x&quot;</span><span class="p">,</span> <span class="s2">&quot;y0&quot;</span><span class="p">,</span> <span class="s2">&quot;y1&quot;</span><span class="p">,</span> <span class="s2">&quot;y2&quot;</span><span class="p">,</span> <span class="s2">&quot;y3&quot;</span><span class="p">,</span> <span class="s2">&quot;y4&quot;</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">0</span><span class="p">,</span>    <span class="mi">8</span><span class="p">,</span>   <span class="mi">12</span><span class="p">,</span>   <span class="mi">14</span><span class="p">,</span>   <span class="mi">18</span><span class="p">,</span>   <span class="mi">16</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">1</span><span class="p">,</span>   <span class="mi">12</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">,</span>   <span class="mi">14</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">2</span><span class="p">,</span>    <span class="mi">9</span><span class="p">,</span>   <span class="mi">10</span><span class="p">,</span>   <span class="mi">13</span><span class="p">,</span>   <span class="mi">17</span><span class="p">,</span>   <span class="mi">12</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">3</span><span class="p">,</span>   <span class="mi">11</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">,</span>   <span class="mi">15</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">4</span><span class="p">,</span>   <span class="mi">10</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">5</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">6</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">],</span>
+<span class="p">]</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;PTR&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span>
+                       <span class="n">objective_indices</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                       <span class="n">ptr_ranges</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">9</span><span class="p">,</span> <span class="mi">12</span><span class="p">],</span> <span class="p">[</span><span class="mi">15</span><span class="p">,</span> <span class="mi">20</span><span class="p">]],</span>
+                       <span class="n">partial_observations</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+                       <span class="n">repropose_partial</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>A proposal identifies an experimental condition. You decide which properties to measure.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="measurements.html" class="btn btn-neutral float-left" title="Recording measurements" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ai_tools_manual_en.html" class="btn btn-neutral float-right" title="Selection methods" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024–2026, NIMO developers.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+</body>
+</html>

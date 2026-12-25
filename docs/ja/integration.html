@@ -1,0 +1,204 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>装置連携・履歴・可視化 &mdash; NIMO 3.0.0</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/nimo.css?v=139c2d1c" />
+
+
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=35ddf45b"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="IvoryOSインターフェース" href="ivoryos.html" />
+    <link rel="prev" title="実行例とサンプルコード" href="main_sample.html" />
+</head>
+
+<body class="wy-body-for-nav">
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+
+
+
+          <a href="index.html">
+
+              <img src="_static/NIMO.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+
+
+  <div class="nimo-edition">
+    <span>v3.0.0</span>
+    <a hreflang="en" lang="en" href="../en/integration.html">English</a>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">はじめに</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">インストール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="basic_usage.html">基本的な使い方</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">実験計画とデータ管理</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="measurements.html">実験結果の登録</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objectives.html">探索に使う物性を選ぶ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ai_tools_manual.html">探索アルゴリズム一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="main_sample.html">実行例とサンプルコード</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">装置連携・履歴・可視化</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">実験を外部プログラムで実行する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">装置用モジュールの利用例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">履歴と可視化</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ivoryos.html">IvoryOSインターフェース</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">リファレンス</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API リファレンス</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">NIMO</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">装置連携・履歴・可視化</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+
+  <section id="id1">
+<h1>装置連携・履歴・可視化<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="id2">
+<h2>実験を外部プログラムで実行する<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>提案 CSV の各行から <code class="docutils literal notranslate"><span class="pre">actions</span></code> を除いた記述子を装置に渡します。
+候補 ID は測定結果と一緒に保存してください。実験が提案順に完了しなかった場合は、測定結果を提案順に並べ直して
+<a class="reference internal" href="measurements.html"><span class="doc">nimo.output_update</span></a> に渡します。
+装置が候補 ID を受け取れない場合は、<a class="reference internal" href="measurements.html#match-by-conditions"><span class="std std-ref">実験条件を照合して測定結果を登録する方法</span></a> を参照してください。</p>
+</section>
+<section id="id3">
+<h2>装置用モジュールの利用例<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>NIMO と実験装置を連携させるには、<strong>使用する装置に合わせて入出力モジュールを作成する必要があります。</strong>
+装置ごとに、実験条件や測定結果のファイル形式、実験の開始や完了を知らせる方法が異なるためです。</p>
+<p>NIMO には、装置用モジュールの標準的な構成を示す実装例として <code class="docutils literal notranslate"><span class="pre">STAN</span></code> が用意されています。
+ご使用の装置用にモジュールを作成する際の参考にしてください。</p>
+<p>NIMO 3 から、<code class="docutils literal notranslate"><span class="pre">machine</span></code> に指定できるのは <code class="docutils literal notranslate"><span class="pre">&quot;STAN&quot;</span></code> のみです。
+NAREE、COMBAT、CERTUS、CERTUS_SC、SD8 のコードは
+<a class="reference external" href="https://github.com/NIMS-DA/nimo/tree/main/examples/instruments">GitHub の装置別の実装例</a> に移しました。
+従来これらの装置名を指定していた場合は、該当するコードを手元の装置制御プログラムに取り込んでください。</p>
+<p>以下は <code class="docutils literal notranslate"><span class="pre">STAN</span></code> を使って、1 件の実験条件を装置に渡し、測定結果を候補表に登録する例です。</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">nimo.preparation_input</span></code> が提案 CSV から装置用の入力ファイルを作成し、装置に実験開始を通知します。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nimo.analysis_output</span></code> が装置からの完了通知を待ち、測定結果を読み込んで候補 CSV を更新します。</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">nimo</span><span class="o">.</span><span class="n">preparation_input</span><span class="p">(</span><span class="n">machine</span> <span class="o">=</span> <span class="s2">&quot;STAN&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="s2">&quot;proposals.csv&quot;</span><span class="p">,</span>
+                       <span class="n">input_folder</span> <span class="o">=</span> <span class="s2">&quot;./input&quot;</span><span class="p">)</span>
+<span class="n">nimo</span><span class="o">.</span><span class="n">analysis_output</span><span class="p">(</span><span class="n">machine</span> <span class="o">=</span> <span class="s2">&quot;STAN&quot;</span><span class="p">,</span>
+                     <span class="n">input_file</span> <span class="o">=</span> <span class="s2">&quot;proposals.csv&quot;</span><span class="p">,</span>
+                     <span class="n">output_file</span> <span class="o">=</span> <span class="s2">&quot;candidates.csv&quot;</span><span class="p">,</span>
+                     <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                     <span class="n">output_folder</span> <span class="o">=</span> <span class="s2">&quot;./output&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>この例では、事前に <code class="docutils literal notranslate"><span class="pre">./input</span></code> と <code class="docutils literal notranslate"><span class="pre">./output</span></code> を作成し、装置側で結果の出力と完了通知を行う必要があります。
+装置は <code class="docutils literal notranslate"><span class="pre">./output/results.csv</span></code> にヘッダーなしで提案順に測定値を書き込み、<code class="docutils literal notranslate"><span class="pre">./output/outputend.txt</span></code> を作成して完了を知らせます。
+各行には物性数分の列を用意し、測定できなかった物性は空欄にします。空欄の場合、登録済みの値は保持されます。
+装置を使わずに試す場合は、<a class="reference internal" href="main_sample.html"><span class="doc">実行例とサンプルコード</span></a> の模擬実験をご覧ください。</p>
+<p><code class="docutils literal notranslate"><span class="pre">analysis_output</span></code> で反映した同じ測定値を再登録する必要はありません。装置固有の処理に
+<code class="docutils literal notranslate"><span class="pre">objective_indices</span></code> が自動で引き継がれることはありません。測定列を選んで登録する場合は測定値を取り出して <a class="reference internal" href="measurements.html"><span class="doc">実験結果の登録</span></a> を使います。</p>
+</section>
+<section id="id4">
+<h2>履歴と可視化<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">nimo.history</span></code> は数値の候補 CSV を読み、初回はサイクル 0、以後は <code class="docutils literal notranslate"><span class="pre">itt</span> <span class="pre">+</span> <span class="pre">1</span></code> として新しい記述子を記録します。
+各要素は <code class="docutils literal notranslate"><span class="pre">[サイクル番号,</span> <span class="pre">記述子リスト,</span> <span class="pre">物性値リスト]</span></code> です。
+最終列が数値の行を観測済みとみなすため、複数物性の欠測状況や再測定の履歴は別途保存してください。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">history</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">history</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="s2">&quot;candidates.csv&quot;</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span>
+<span class="c1"># Run one experiment cycle and register the new measurements here.</span>
+<span class="n">history</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">history</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="s2">&quot;candidates.csv&quot;</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                       <span class="n">itt</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+                       <span class="n">history_file</span> <span class="o">=</span> <span class="n">history</span><span class="p">)</span>
+<span class="n">nimo</span><span class="o">.</span><span class="n">visualization</span><span class="o">.</span><span class="n">plot_history</span><span class="o">.</span><span class="n">best</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">history</span><span class="p">,</span>
+                                     <span class="n">num_cycles</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                                     <span class="n">fig_folder</span> <span class="o">=</span> <span class="s2">&quot;.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><a class="reference internal" href="nimo.visualization.html"><span class="doc">nimo.visualization</span></a> では、履歴から <code class="docutils literal notranslate"><span class="pre">plot_history.cycle</span></code> 、<code class="docutils literal notranslate"><span class="pre">best</span></code> 、<code class="docutils literal notranslate"><span class="pre">convex_hull</span></code> を、
+数値 CSV から <code class="docutils literal notranslate"><span class="pre">plot_distribution.plot</span></code> と <code class="docutils literal notranslate"><span class="pre">plot_phase_diagram.plot</span></code> を利用できます。
+相図の描画には数値の相ラベルを用意してください。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="main_sample.html" class="btn btn-neutral float-left" title="実行例とサンプルコード" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ivoryos.html" class="btn btn-neutral float-right" title="IvoryOSインターフェース" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024–2026, NIMO developers.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+</body>
+</html>

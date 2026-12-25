@@ -1,18 +1,13 @@
+from ._selection_io import require_candidates, candidate_header, numeric_candidates, report_proposals
 import numpy as np
 import random
-import copy
 import csv
 import physbo
 import itertools
-import sys
 import os
 
 class SLESA():
-    """Class of SLESA
-
-    This class can select the next candidates by random exploration.
-
-    """
+    """Select successive batches along an inverse-temperature schedule using SLESA logs."""
 
     def __init__(self, input_file, output_file, num_objectives, num_proposals, slesa_beta_max, slesa_beta_num, re_seed, output_res):
         """Constructor
@@ -57,7 +52,7 @@ class SLESA():
 
         """
 
-        arr = np.genfromtxt(self.input_file, skip_header=1, delimiter=',')
+        arr = numeric_candidates(self.input_file, self.num_objectives)
 
         arr_train = arr[~np.isnan(arr[:, - 1]), :]
         arr_test = arr[np.isnan(arr[:, - 1]), :]
@@ -109,6 +104,10 @@ class SLESA():
                 reader = csv.reader(f)
                 l = [row for row in reader]
 
+            if not l or len(l) != self.num_proposals + 1 or not l[0] or any(
+                    len(row) != len(l[0]) for row in l):
+                raise ValueError("SLESA history is incomplete or num_proposals changed.")
+
             #min-max standardization by initial data
             E_stand = []
 
@@ -118,10 +117,8 @@ class SLESA():
 
                     E_stand.append(list(itertools.chain.from_iterable(t_train))[index])
 
-            except:
-                print('WARNINGS from SLESA module')
-                print('The incorrect log file might be used.')
-                sys.exit()
+            except (ValueError, IndexError) as exc:
+                raise ValueError("SLESA history does not match the measured candidates.") from exc
 
             E_min = min(E_stand)
             E_max = max(E_stand)
@@ -130,8 +127,11 @@ class SLESA():
             biter = len(l[0])
 
             if len(l[0]) >= self.beta_num:
-                print("SLESA calculations were already finished!")
-                sys.exit()
+                raise ValueError("SLESA calculations were already finished.")
+
+            if E_max == E_min:
+                raise ValueError("SLESA needs at least two distinct measurements in the initial "
+                                 "batch to normalize the objective.")
 
             X = physbo.misc.centering( np.array(X_all) )
             X_train = np.array(X[train_actions])
@@ -151,7 +151,8 @@ class SLESA():
             y_mean = gp.get_post_fmean( X_train, X )
 
             #sampling
-            prob = np.exp(- betas[biter] * y_mean)
+            log_weights = -betas[biter] * y_mean
+            prob = np.exp(log_weights - np.max(log_weights))
             prob = prob/np.sum(prob)
 
             id = np.random.choice([i for i in range(len(prob))], self.num_proposals, p = prob, replace = True)
@@ -246,9 +247,7 @@ class SLESA():
 
                 res_tot = []
 
-                f = open(self.input_file, 'r')
-                reader = csv.reader(f)
-                header = next(reader)
+                header = candidate_header(self.input_file)
 
                 header.append('variance')
 
@@ -263,10 +262,7 @@ class SLESA():
 
                 for ii in range(len(X_test)):
 
-                    res_each = []
-
-                    for jj in range(len(X_test[0])):
-                        res_each.append(X_test_original[ii][jj])
+                    res_each = X_test_original[ii].tolist()
 
                     res_each.append(mean[ii])
                         
@@ -304,7 +300,7 @@ class SLESA():
         This function do not depend on robot.
 
         Returns:
-            True (str) for success.
+            Proposal rows for output_file=None, otherwise 'True'.
 
         """
 
@@ -312,40 +308,9 @@ class SLESA():
 
         t_train, X_all, train_actions, test_actions = self.load_data()
 
+        require_candidates(test_actions, self.num_proposals)
         actions = self.calc_ai(t_train = t_train, X_all = X_all, 
         train_actions = train_actions, test_actions = test_actions)
 
-
-        print('Proposals')
-
-        proposals_all = []
-
-        input_data = open(self.input_file, 'r')
-        indexes = input_data.readlines()[0].rstrip('\n').split(',')
-
-        indexes = ["actions"] + indexes[0 : - self.num_objectives]
-
-        proposals_all.append(indexes)
-
-        for i in range(len(actions)):
-
-            row = [str(X_all[actions[i]][j]) for j in range(len(X_all[actions[i]]))]
-
-            row = [str(actions[i])] + row
-
-            proposals_all.append(row)
-
-            print("###")
-            print("number =", i+1)
-            print("actions = ", actions[i])
-            print("proposal = ", X_all[actions[i]])
-            print("###")
-
-
-        with open(self.output_file, 'w', newline="") as f:
-            writer = csv.writer(f)
-            writer.writerows(proposals_all)
-
-        print("Finish selection of proposals!")
-
-        return "True"
+        return report_proposals(self.input_file, self.output_file,
+                                self.num_objectives, actions, X_all)

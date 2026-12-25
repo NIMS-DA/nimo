@@ -5,9 +5,11 @@ from collections import Counter
 from pathlib import Path
 from datetime import datetime, timezone
 import hashlib
-import time
-import numpy as np
 import csv
+import io
+import time
+from ._selection_io import candidate_header, candidate_reader, write_proposals
+import numpy as np
 import json
 import re
 import anthropic
@@ -29,7 +31,7 @@ class _BaseLLMEP():
                  num_runs, log_file, api_key, max_tokens,
                  use_web_search=False,
                  web_search_tool_version="web_search_20250305",
-                 max_web_searches=5):
+                 max_web_searches=5, repropose_partial=True):
         """Constructor
 
         Args:
@@ -51,6 +53,7 @@ class _BaseLLMEP():
             max_web_searches (int): max number of searches the model may run per request.
 
         """
+        self.repropose_partial = repropose_partial
         self.input_file         = input_file
         self.output_file        = output_file
         self.num_objectives     = num_objectives
@@ -92,9 +95,8 @@ class _BaseLLMEP():
             train_actions (np.ndarray): indices of observed rows
             test_actions (list[int]): indices of unobserved rows
         """
-        with open(self.input_file, 'r') as f:
-            reader    = csv.reader(f)
-            _headers  = next(reader)
+        with candidate_reader(self.input_file) as reader:
+            headers = next(reader)
             raw_rows  = list(reader)
 
         X_all         = []
@@ -103,6 +105,8 @@ class _BaseLLMEP():
         test_actions  = []
 
         for idx, row in enumerate(raw_rows):
+            if len(row) != len(headers):
+                raise ValueError(f"Candidate row {idx+2} must have {len(headers)} columns.")
             descriptors = row[:-self.num_objectives]  # kept as strings (numeric, categorical, text all accepted)
             objectives  = row[-self.num_objectives:]
             X_all.append(descriptors)
@@ -110,7 +114,7 @@ class _BaseLLMEP():
             if all(v.strip() != '' for v in objectives):
                 t_train.append(objectives)
                 train_actions.append(idx)
-            else:
+            elif self.repropose_partial or all(not v.strip() for v in objectives):
                 test_actions.append(idx)
 
         train_actions = np.array(train_actions)
@@ -137,21 +141,22 @@ class _BaseLLMEP():
         Returns:
             str: CSV-like text block
         """
-        with open(self.input_file, 'r') as f:
-            reader   = csv.reader(f)
+        with candidate_reader(self.input_file) as reader:
             headers  = next(reader)
             raw_rows = list(reader)
 
         descriptor_headers = headers[:-self.num_objectives]
         objective_headers  = headers[-self.num_objectives:]
 
-        lines = ["index," + ",".join(descriptor_headers) + "," + ",".join(objective_headers)]
+        text = io.StringIO(newline="")
+        writer = csv.writer(text)
+        writer.writerow(["index"] + descriptor_headers + objective_headers)
         for idx, row in enumerate(raw_rows):
             descriptors    = row[:-self.num_objectives]
             objectives_str = [v if v.strip() != '' else 'unknown' for v in row[-self.num_objectives:]]
-            lines.append(str(idx) + "," + ",".join(descriptors) + "," + ",".join(objectives_str))
+            writer.writerow([idx] + descriptors + objectives_str)
 
-        return "\n".join(lines), objective_headers
+        return text.getvalue().rstrip("\r\n"), objective_headers
 
 
     def _build_messages(self, user_prompt_md, candidates_text, objective_headers):
@@ -258,7 +263,7 @@ class _BaseLLMEP():
         if len(test_actions) < self.num_proposals:
             raise ValueError("Not enough unobserved candidates")
         audit_path = Path(str(self.log_file) + ".json")
-        if audit_path.exists() or Path(self.output_file).exists():
+        if audit_path.exists() or (self.output_file is not None and Path(self.output_file).exists()):
             raise FileExistsError("Use fresh output/log paths to avoid overwriting a previous attempt")
         audit_path.parent.mkdir(parents=True, exist_ok=True)
         candidates_text, headers = self._build_candidates_text(X_all, train_actions, test_actions)
@@ -317,7 +322,7 @@ class _BaseLLMEP():
         """Run the full selection pipeline and write proposals CSV.
 
         Returns:
-            str: "True" on success
+            Proposal rows for output_file=None, otherwise 'True'.
         """
         print("Start selection of proposals by LLMEP!")
 
@@ -330,14 +335,15 @@ class _BaseLLMEP():
 
         print('Proposals')
 
-        with open(self.input_file, 'r') as f:
-            indexes = f.readlines()[0].rstrip('\n').split(',')
-
+        indexes = candidate_header(self.input_file)
         indexes       = ["actions"] + indexes[:-self.num_objectives]
         proposals_all = [indexes]
 
         for i, action in enumerate(actions):
-            row = [str(action)] + [str(v) for v in X_all[action]]
+            values = X_all[action]
+            if self.output_file is None and isinstance(self.input_file, list):
+                values = self.input_file[action + 1][:-self.num_objectives]
+            row = [int(action)] + values
             proposals_all.append(row)
             print("###")
             print("number =", i + 1)
@@ -345,11 +351,10 @@ class _BaseLLMEP():
             print("proposal =", X_all[action])
             print("###")
 
-        with open(self.output_file, 'w', newline="") as f:
-            csv.writer(f).writerows(proposals_all)
+        result = write_proposals(self.output_file, proposals_all)
 
         print("Finish selection of proposals!")
-        return "True"
+        return result
 
 """Validated single-batch selection or Python voting over alternative proposals."""
 import hashlib,json,random,re,time
@@ -359,6 +364,7 @@ from pathlib import Path
 
 
 class LLMEP(_BaseLLMEP):
+    """Generate and validate candidate batches in one model response and aggregate votes."""
     def __init__(self,*args,tie_seed=0,**kwargs):
         super().__init__(*args,**kwargs)
         if type(tie_seed) is not int or tie_seed < 0:raise ValueError('tie_seed must be a nonnegative integer')
@@ -372,7 +378,8 @@ class LLMEP(_BaseLLMEP):
             instruction=(f'Generate exactly {self.num_runs} alternative proposals with distinct exploration strategies, '
                          f'each containing exactly {self.num_proposals} compositions. These are alternatives in one response, not independent API trials. '
                          'Python will count one vote per proposal per index, select by descending vote count, and resolve tied votes by a seeded uniform random permutation. Do not aggregate votes yourself.')
-        common=('Each selected index must be an integer from the index column whose observed label is unknown. '
+        rule = 'at least one unknown objective' if self.repropose_partial else 'all objectives unknown'
+        common=(f'Each selected index must be an integer from the index column with {rule}. '
                 'Do not repeat an index within a proposal. Return one JSON object: '
                 '{"runs":[{"run":1,"strategy":"brief explanation","selected_indices":[...]}]}. '
                 f'Include exactly {self.num_runs} runs numbered consecutively from 1. Each list must contain exactly {self.num_proposals} valid indices.')
@@ -407,7 +414,7 @@ class LLMEP(_BaseLLMEP):
     def calc_ai(self,t_train,X_all,train_actions,test_actions):
         if len(test_actions)<self.num_proposals:raise ValueError('Insufficient candidates')
         summary_path=Path(str(self.log_file)+'.json')
-        if summary_path.exists() or Path(self.output_file).exists():raise FileExistsError('Use fresh output paths')
+        if summary_path.exists() or (self.output_file is not None and Path(self.output_file).exists()):raise FileExistsError('Use fresh output paths')
         candidates,headers=self._build_candidates_text(X_all,train_actions,test_actions)
         messages,system=self._build_messages(self._load_prompt(),candidates,headers)
         summary={'protocol':'validated_llmep_python_voting','num_runs':self.num_runs,'num_proposals':self.num_proposals,

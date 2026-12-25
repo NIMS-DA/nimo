@@ -6,11 +6,12 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Example of Main Script &mdash; NIMO 3.0.0 documentation</title>
+  <title>Runnable examples &mdash; NIMO 3.0.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/nimo.css?v=139c2d1c" />
 
-  
+
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=acc74ff5"></script>
@@ -19,20 +20,21 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="IvoryOS Interface" href="ivoryos.html" />
-    <link rel="prev" title="Basic Usage" href="basic_usage.html" /> 
+    <link rel="next" title="Instruments, history and visualization" href="integration.html" />
+    <link rel="prev" title="Selection methods" href="ai_tools_manual_en.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
-        <div class="wy-side-nav-search"  style="background: #2980B9" >
+        <div class="wy-side-nav-search" >
 
-          
-          
+
+
+
           <a href="index.html">
-            
+
               <img src="_static/NIMO.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
@@ -42,30 +44,46 @@
     <input type="hidden" name="area" value="default" />
   </form>
 </div>
+
+
+
+  <div class="nimo-edition">
+    <span>v3.0.0</span>
+    <a hreflang="ja" lang="ja" href="../ja/main_sample.html">日本語</a>
+  </div>
+
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="install.html">Install and Uninstall</a></li>
-<li class="toctree-l1"><a class="reference internal" href="basic_usage.html">Basic Usage</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Example of Main Script</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#bayesian-optimization">Bayesian optimization</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#boundless-objective-free-exploration">Boundless objective-free exploration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#phase-diagram-construction">Phase diagram construction</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#usage-of-original-modules">Usage of original modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="basic_usage.html">Basic usage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Planning experiments</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="measurements.html">Recording measurements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objectives.html">Choosing which properties to optimize</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ai_tools_manual_en.html">Selection methods</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Runnable examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#from-random-initialization-to-bayesian-optimization">From random initialization to Bayesian optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#explore-diversity-across-two-properties">Explore diversity across two properties</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#construct-a-phase-diagram-with-class-labels">Construct a phase diagram with class labels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#more-examples">More examples</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="integration.html">Instruments, history and visualization</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ivoryos.html">IvoryOS Interface</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ai_tools_manual_en.html">AI Tool Modules</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api.html">API Reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API reference</a></li>
 </ul>
 
         </div>
       </div>
     </nav>
 
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
           <a href="index.html">NIMO</a>
       </nav>
@@ -75,7 +93,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Example of Main Script</li>
+      <li class="breadcrumb-item active">Runnable examples</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -83,292 +101,105 @@
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
-  <section id="example-of-main-script">
-<h1>Example of Main Script<a class="headerlink" href="#example-of-main-script" title="Link to this heading"></a></h1>
-<section id="bayesian-optimization">
-<h2>Bayesian optimization<a class="headerlink" href="#bayesian-optimization" title="Link to this heading"></a></h2>
+
+  <section id="runnable-examples">
+<h1>Runnable examples<a class="headerlink" href="#runnable-examples" title="Link to this heading"></a></h1>
+<p>Each example runs independently after installation. All results and labels
+in these examples are simulated.</p>
+<section id="from-random-initialization-to-bayesian-optimization">
+<h2>From random initialization to Bayesian optimization<a class="headerlink" href="#from-random-initialization-to-bayesian-optimization" title="Link to this heading"></a></h2>
+<p>Start with five random conditions out of 30, then propose two conditions
+per PHYSBO batch. Print the best value after each cycle and check that nine
+conditions have been evaluated. Replace <code class="docutils literal notranslate"><span class="pre">evaluate</span></code> with your measurement
+routine and return results in proposal order.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
 
-<span class="c1">#Specify the number of objective functions</span>
-<span class="n">n_objectives</span> <span class="o">=</span> <span class="mi">2</span>
-
-<span class="c1">#Specify the number of experimental conditions proposed by the exploration algorithm in one cycle.</span>
-<span class="n">n_proposals</span> <span class="o">=</span> <span class="mi">2</span>
-
-<span class="c1">#Specify the number of cycles.</span>
-<span class="n">n_cycles</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">candidates</span> <span class="o">=</span> <span class="p">[[</span><span class="s2">&quot;x1&quot;</span><span class="p">,</span> <span class="s2">&quot;x2&quot;</span><span class="p">,</span> <span class="s2">&quot;y&quot;</span><span class="p">]]</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+        <span class="n">candidates</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">i</span> <span class="o">/</span> <span class="mi">10</span><span class="p">,</span> <span class="n">j</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="kc">None</span><span class="p">])</span>
 
 
-<span class="c1">#Specify a file listing experimental conditions.</span>
-<span class="n">candidates_file</span> <span class="o">=</span> <span class="s2">&quot;./candidates.csv&quot;</span>
-
-<span class="c1">#Specify a file that describes the experimental conditions proposed by the exploration algorithm.</span>
-<span class="n">proposals_file</span> <span class="o">=</span> <span class="s2">&quot;./proposals.csv&quot;</span>
+<span class="k">def</span> <span class="nf">evaluate</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">):</span>
+    <span class="k">return</span> <span class="mi">1</span> <span class="o">-</span> <span class="p">(</span><span class="n">x1</span> <span class="o">-</span> <span class="mf">0.3</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="p">(</span><span class="n">x2</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
 
 
-<span class="c1">#Create a list to store history</span>
-<span class="n">res_history</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">history</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                             <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">cycle</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+    <span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;RE&quot;</span> <span class="k">if</span> <span class="n">cycle</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">&quot;PHYSBO&quot;</span><span class="p">,</span>
+                           <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                           <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                           <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                           <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">5</span> <span class="k">if</span> <span class="n">cycle</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">2</span><span class="p">,</span>
+                           <span class="n">re_seed</span> <span class="o">=</span> <span class="mi">7</span><span class="p">)</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="p">[</span><span class="n">evaluate</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">)</span> <span class="k">for</span> <span class="n">action</span><span class="p">,</span> <span class="n">x1</span><span class="p">,</span> <span class="n">x2</span> <span class="ow">in</span> <span class="n">batch</span><span class="p">[</span><span class="mi">1</span><span class="p">:]]</span>
+    <span class="n">nimo</span><span class="o">.</span><span class="n">output_update</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">batch</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                       <span class="n">objective_values</span> <span class="o">=</span> <span class="n">values</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">cycle</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">candidates</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">))</span>
 
-<span class="k">for</span> <span class="n">K</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_cycles</span><span class="p">):</span>
-
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Start cycle&quot;</span><span class="p">,</span> <span class="n">K</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span>
-
-    <span class="c1">#Random exploration is performed for the first cycle due to the lack of experimental data.</span>
-    <span class="c1">#If some experimental data are available from the beginning, the PHYSBO can be executed from the beginning and no branching is required.</span>
-    <span class="k">if</span> <span class="n">K</span><span class="o">==</span><span class="mi">0</span><span class="p">:</span>
-        <span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;RE&quot;</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;PHYSBO&quot;</span>
-
-    <span class="c1">#Execution of the exploration algorithm.</span>
-    <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="n">method</span><span class="p">,</span>
-                     <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                     <span class="n">output_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                     <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span>
-                     <span class="n">num_proposals</span> <span class="o">=</span> <span class="n">n_proposals</span><span class="p">)</span>
-
-
-    <span class="c1">#Creation of input files for robotic experiments and execution of robotic experiments.</span>
-    <span class="n">nimo</span><span class="o">.</span><span class="n">preparation_input</span><span class="p">(</span><span class="n">machine</span> <span class="o">=</span> <span class="s2">&quot;STAN&quot;</span><span class="p">,</span>
-                             <span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                             <span class="n">input_folder</span> <span class="o">=</span> <span class="s2">&quot;./EXPInput&quot;</span><span class="p">)</span>
-
-    <span class="c1">#Analysis of results by robotic experiments and update of candidates files.</span>
-    <span class="n">nimo</span><span class="o">.</span><span class="n">analysis_output</span><span class="p">(</span><span class="n">machine</span> <span class="o">=</span> <span class="s2">&quot;STAN&quot;</span><span class="p">,</span>
-                           <span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                           <span class="n">output_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                           <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span>
-                           <span class="n">output_folder</span> <span class="o">=</span> <span class="s2">&quot;./EXPOutput&quot;</span><span class="p">)</span>
-
-    <span class="c1">#Update list to store history</span>
-    <span class="n">res_history</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">history</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                                 <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span>
-                                 <span class="n">itt</span> <span class="o">=</span> <span class="n">K</span><span class="p">,</span>
-                                 <span class="n">history_file</span> <span class="o">=</span> <span class="n">res_history</span><span class="p">)</span>
-
-    <span class="c1">#Output the distribution of the objective functions for each cycle.</span>
-    <span class="n">nimo</span><span class="o">.</span><span class="n">visualization</span><span class="o">.</span><span class="n">plot_distribution</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                                                <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">)</span>
-
-
-<span class="c1">#Plot the cycle dependence of the objective functions.</span>
-<span class="n">nimo</span><span class="o">.</span><span class="n">visualization</span><span class="o">.</span><span class="n">plot_history</span><span class="o">.</span><span class="n">cycle</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">res_history</span><span class="p">,</span>
-                                        <span class="n">num_cycles</span> <span class="o">=</span> <span class="n">n_cycles</span><span class="p">)</span>
-
-<span class="c1">#Plot the cycle dependence of the maximum value of the objective functions.</span>
-<span class="n">nimo</span><span class="o">.</span><span class="n">visualization</span><span class="o">.</span><span class="n">plot_history</span><span class="o">.</span><span class="n">best</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">res_history</span><span class="p">,</span>
-                                       <span class="n">num_cycles</span> <span class="o">=</span> <span class="n">n_cycles</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">sum</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">candidates</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="o">==</span> <span class="mi">9</span>
 </pre></div>
 </div>
+<p><a class="reference download internal" download="" href="_downloads/6d7dd66a8a9738f2392374e833eca159/loop.py"><code class="xref download docutils literal notranslate"><span class="pre">loop.py</span></code></a></p>
 </section>
-<section id="boundless-objective-free-exploration">
-<h2>Boundless objective-free exploration<a class="headerlink" href="#boundless-objective-free-exploration" title="Link to this heading"></a></h2>
+<section id="explore-diversity-across-two-properties">
+<h2>Explore diversity across two properties<a class="headerlink" href="#explore-diversity-across-two-properties" title="Link to this heading"></a></h2>
+<p>BLOX explores property space. Here <code class="docutils literal notranslate"><span class="pre">values</span></code> contains two properties for each of two proposals.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
 
-<span class="c1">#Specify the number of objective functions.</span>
-<span class="n">n_objectives</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="n">pool</span> <span class="o">=</span> <span class="p">[[</span><span class="s2">&quot;x&quot;</span><span class="p">,</span> <span class="s2">&quot;y0&quot;</span><span class="p">,</span> <span class="s2">&quot;y1&quot;</span><span class="p">]]</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">15</span><span class="p">):</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="o">/</span> <span class="mi">10</span><span class="p">,</span> <span class="p">(</span><span class="n">i</span> <span class="o">-</span> <span class="mi">4</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">]</span> <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="mi">8</span> <span class="k">else</span> <span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span>
+    <span class="n">pool</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">y</span><span class="p">)</span>
 
-<span class="c1">#Specify the number of experimental conditions proposed by the exploration algorithm in one cycle.</span>
-<span class="n">n_proposals</span> <span class="o">=</span> <span class="mi">2</span>
-
-<span class="c1">#Specify the number of cycles.</span>
-<span class="n">n_cycles</span> <span class="o">=</span> <span class="mi">3</span>
-
-
-<span class="c1">#Specify a file listing experimental conditions.</span>
-<span class="n">candidates_file</span> <span class="o">=</span> <span class="s2">&quot;./candidates.csv&quot;</span>
-
-<span class="c1">#Specify a file that describes the experimental conditions proposed by the exploration algorithm.</span>
-<span class="n">proposals_file</span> <span class="o">=</span> <span class="s2">&quot;./proposals.csv&quot;</span>
-
-
-<span class="c1">#Create a list to store history</span>
-<span class="n">res_history</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">history</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                             <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">)</span>
-
-<span class="k">for</span> <span class="n">K</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_cycles</span><span class="p">):</span>
-
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Start cycle&quot;</span><span class="p">,</span> <span class="n">K</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span>
-
-    <span class="c1">#Random exploration is performed for the first cycle due to the lack of experimental data.</span>
-    <span class="c1">#If some experimental data are available from the beginning, the BLOX can be executed from the beginning and no branching is required.</span>
-    <span class="k">if</span> <span class="n">K</span><span class="o">==</span><span class="mi">0</span><span class="p">:</span>
-        <span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;RE&quot;</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;BLOX&quot;</span>
-
-    <span class="c1">#Execution of the exploration algorithm.</span>
-    <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="n">method</span><span class="p">,</span>
-                     <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                     <span class="n">output_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                     <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span>
-                     <span class="n">num_proposals</span> <span class="o">=</span> <span class="n">n_proposals</span><span class="p">)</span>
-
-    <span class="c1">#Creation of input files for robotic experiments and execution of robotic experiments.</span>
-    <span class="n">nimo</span><span class="o">.</span><span class="n">preparation_input</span><span class="p">(</span><span class="n">machine</span> <span class="o">=</span> <span class="s2">&quot;STAN&quot;</span><span class="p">,</span>
-                             <span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                             <span class="n">input_folder</span> <span class="o">=</span> <span class="s2">&quot;./EXPInput&quot;</span><span class="p">)</span>
-
-    <span class="c1">#Analysis of results by robotic experiments and update of candidates files.</span>
-    <span class="n">nimo</span><span class="o">.</span><span class="n">analysis_output</span><span class="p">(</span><span class="n">machine</span> <span class="o">=</span> <span class="s2">&quot;STAN&quot;</span><span class="p">,</span>
-                           <span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                           <span class="n">output_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                           <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span>
-                           <span class="n">output_folder</span> <span class="o">=</span> <span class="s2">&quot;./EXPOutput&quot;</span><span class="p">)</span>
-
-    <span class="c1">#Update list to store history</span>
-    <span class="n">res_history</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">history</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                                 <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span>
-                                 <span class="n">itt</span> <span class="o">=</span> <span class="n">K</span><span class="p">,</span>
-                                 <span class="n">history_file</span> <span class="o">=</span> <span class="n">res_history</span><span class="p">)</span>
-
-    <span class="c1">#Output the distribution of the objective functions for each cycle.</span>
-    <span class="n">nimo</span><span class="o">.</span><span class="n">visualization</span><span class="o">.</span><span class="n">plot_distribution</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                                                <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">)</span>
-
-
-<span class="c1">#Plot the cycle dependence of the objective functions.</span>
-<span class="n">nimo</span><span class="o">.</span><span class="n">visualization</span><span class="o">.</span><span class="n">plot_history</span><span class="o">.</span><span class="n">cycle</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">res_history</span><span class="p">,</span>
-                                        <span class="n">num_cycles</span> <span class="o">=</span> <span class="n">n_cycles</span><span class="p">)</span>
-
-<span class="c1">#Plot the cycle dependence of the maximum value of the objective functions.</span>
-<span class="n">nimo</span><span class="o">.</span><span class="n">visualization</span><span class="o">.</span><span class="n">plot_history</span><span class="o">.</span><span class="n">best</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">res_history</span><span class="p">,</span>
-                                       <span class="n">num_cycles</span> <span class="o">=</span> <span class="n">n_cycles</span><span class="p">)</span>
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;BLOX&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">pool</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">blox_batch_mode</span> <span class="o">=</span> <span class="s2">&quot;fixed&quot;</span><span class="p">)</span>
+<span class="n">values</span> <span class="o">=</span> <span class="p">[[</span><span class="n">x</span> <span class="o">/</span> <span class="mi">10</span><span class="p">,</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="mi">4</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">action</span><span class="p">,</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">batch</span><span class="p">[</span><span class="mi">1</span><span class="p">:]]</span>
+<span class="n">nimo</span><span class="o">.</span><span class="n">output_update</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">batch</span><span class="p">,</span>
+                   <span class="n">output_file</span> <span class="o">=</span> <span class="n">pool</span><span class="p">,</span>
+                   <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                   <span class="n">objective_values</span> <span class="o">=</span> <span class="n">values</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="n">pool</span><span class="p">[</span><span class="n">action</span> <span class="o">+</span> <span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">:]</span> <span class="o">==</span> <span class="n">y</span> <span class="k">for</span> <span class="p">(</span><span class="n">action</span><span class="p">,</span> <span class="n">x</span><span class="p">),</span> <span class="n">y</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">batch</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">values</span><span class="p">))</span>
 </pre></div>
 </div>
+<p><a class="reference download internal" download="" href="_downloads/daaa52f423dd88e15abaa9a5278a2c28/diversity.py"><code class="xref download docutils literal notranslate"><span class="pre">diversity.py</span></code></a></p>
 </section>
-<section id="phase-diagram-construction">
-<h2>Phase diagram construction<a class="headerlink" href="#phase-diagram-construction" title="Link to this heading"></a></h2>
+<section id="construct-a-phase-diagram-with-class-labels">
+<h2>Construct a phase diagram with class labels<a class="headerlink" href="#construct-a-phase-diagram-with-class-labels" title="Link to this heading"></a></h2>
+<p>PDC accepts string labels. Only three conditions at zero temperature are
+unmeasured in this example. See <a class="reference internal" href="basic_usage.html"><span class="doc">Basic usage</span></a> for the tutorial with numeric labels and plots.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
 
-<span class="c1">#Specify the number of objective functions.</span>
-<span class="n">n_objectives</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="n">pool</span> <span class="o">=</span> <span class="p">[[</span><span class="s2">&quot;temperature&quot;</span><span class="p">,</span> <span class="s2">&quot;pressure&quot;</span><span class="p">,</span> <span class="s2">&quot;phase&quot;</span><span class="p">]]</span>
+<span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="p">(</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">):</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="s2">&quot;solid&quot;</span> <span class="k">if</span> <span class="n">t</span> <span class="o">==</span> <span class="o">-</span><span class="mi">10</span> <span class="k">else</span> <span class="s2">&quot;liquid&quot;</span> <span class="k">if</span> <span class="n">t</span> <span class="o">==</span> <span class="mi">10</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">pool</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">t</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">label</span><span class="p">])</span>
 
-<span class="c1">#Specify the number of experimental conditions proposed by the exploration algorithm in one cycle.</span>
-<span class="n">n_proposals</span> <span class="o">=</span> <span class="mi">2</span>
-
-<span class="c1">#Specify the number of cycles.</span>
-<span class="n">n_cycles</span> <span class="o">=</span> <span class="mi">3</span>
-
-
-<span class="c1">#Specify a file listing experimental conditions.</span>
-<span class="n">candidates_file</span> <span class="o">=</span> <span class="s2">&quot;./candidates.csv&quot;</span>
-
-<span class="c1">#Specify a file that describes the experimental conditions proposed by the exploration algorithm.</span>
-<span class="n">proposals_file</span> <span class="o">=</span> <span class="s2">&quot;./proposals.csv&quot;</span>
-
-
-<span class="c1">#Create a list to store history.</span>
-<span class="n">res_history</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">history</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                             <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">)</span>
-
-<span class="k">for</span> <span class="n">K</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_cycles</span><span class="p">):</span>
-
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Start cycle&quot;</span><span class="p">,</span> <span class="n">K</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span>
-
-    <span class="c1">#Random exploration is performed for the first cycle due to the lack of experimental data.</span>
-    <span class="c1">#If some experimental data are available from the beginning, the PDC can be executed from the beginning and no branching is required.</span>
-    <span class="k">if</span> <span class="n">K</span><span class="o">==</span><span class="mi">0</span><span class="p">:</span>
-        <span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;RE&quot;</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;PDC&quot;</span>
-
-    <span class="c1">#Execution of the exploration algorithm.</span>
-    <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="n">method</span><span class="p">,</span>
-                     <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                     <span class="n">output_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                     <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span>
-                     <span class="n">num_proposals</span> <span class="o">=</span> <span class="n">n_proposals</span><span class="p">)</span>
-
-    <span class="c1">#Creation of input files for robotic experiments and execution of robotic experiments.</span>
-    <span class="n">nimo</span><span class="o">.</span><span class="n">preparation_input</span><span class="p">(</span><span class="n">machine</span> <span class="o">=</span> <span class="s2">&quot;STAN&quot;</span><span class="p">,</span>
-                             <span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                             <span class="n">input_folder</span> <span class="o">=</span> <span class="s2">&quot;./EXPInput&quot;</span><span class="p">)</span>
-
-    <span class="c1">#Analysis of results by robotic experiments and update of candidates files.</span>
-    <span class="n">nimo</span><span class="o">.</span><span class="n">analysis_output</span><span class="p">(</span><span class="n">machine</span> <span class="o">=</span> <span class="s2">&quot;STAN&quot;</span><span class="p">,</span>
-                           <span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                           <span class="n">output_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                           <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span>
-                           <span class="n">output_folder</span> <span class="o">=</span> <span class="s2">&quot;./EXPOutput&quot;</span><span class="p">)</span>
-
-    <span class="c1">#Update list to store history.</span>
-    <span class="n">res_history</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">history</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                                 <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span>
-                                 <span class="n">itt</span> <span class="o">=</span> <span class="n">K</span><span class="p">,</span>
-                                 <span class="n">history_file</span> <span class="o">=</span> <span class="n">res_history</span><span class="p">)</span>
-
-    <span class="c1">#Output phase diagram for each cycle.</span>
-    <span class="n">nimo</span><span class="o">.</span><span class="n">visualization</span><span class="o">.</span><span class="n">plot_phase_diagram</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">)</span>
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;PDC&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">pool</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">batch</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span>
 </pre></div>
 </div>
+<p><a class="reference download internal" download="" href="_downloads/47595e1c5b01dab67bb07cc850dfdb38/phases.py"><code class="xref download docutils literal notranslate"><span class="pre">phases.py</span></code></a></p>
 </section>
-<section id="usage-of-original-modules">
-<h2>Usage of original modules<a class="headerlink" href="#usage-of-original-modules" title="Link to this heading"></a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
-
-<span class="c1">#Specify the number of objective functions.</span>
-<span class="n">n_objectives</span> <span class="o">=</span> <span class="mi">2</span>
-
-<span class="c1">#Specify the number of experimental conditions proposed by the exploration algorithm in one cycle.</span>
-<span class="n">n_proposals</span> <span class="o">=</span> <span class="mi">2</span>
-
-<span class="c1">#Specify the number of cycles.</span>
-<span class="n">n_cycles</span> <span class="o">=</span> <span class="mi">3</span>
-
-
-<span class="c1">#Specify a file listing experimental conditions.</span>
-<span class="n">candidates_file</span> <span class="o">=</span> <span class="s2">&quot;./candidates.csv&quot;</span>
-
-<span class="c1">#Specify a file that describes the experimental conditions proposed by the exploration algorithm.</span>
-<span class="n">proposals_file</span> <span class="o">=</span> <span class="s2">&quot;./proposals.csv&quot;</span>
-
-
-<span class="c1">#Create a list to store history.</span>
-<span class="n">res_history</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">history</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span> <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">)</span>
-
-<span class="k">for</span> <span class="n">K</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_cycles</span><span class="p">):</span>
-
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Start cycle&quot;</span><span class="p">,</span> <span class="n">K</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span>
-
-
-    <span class="c1">#Execution of the exploration algorithm.</span>
-    <span class="kn">import</span> <span class="nn">ai_tool_original</span>
-    <span class="n">ai_tool_original</span><span class="o">.</span><span class="n">ORIGINAL</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                              <span class="n">output_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                              <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span>
-                              <span class="n">num_proposals</span> <span class="o">=</span> <span class="n">n_proposals</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">()</span>
-
-
-    <span class="c1">#Creation of input files for robotic experiments and execution of robotic experiments.</span>
-    <span class="kn">import</span> <span class="nn">preparation_input_original</span>
-    <span class="n">preparation_input_original</span><span class="o">.</span><span class="n">ORIGINAL</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                                        <span class="n">input_folder</span> <span class="o">=</span> <span class="s2">&quot;./EXPInput&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">perform</span><span class="p">()</span>
-
-
-    <span class="c1">#Analysis of results by robotic experiments and update of candidates files.</span>
-    <span class="kn">import</span> <span class="nn">analysis_output_original</span>
-    <span class="n">analysis_output_original</span><span class="o">.</span><span class="n">ORIGINAL</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                                      <span class="n">output_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                                      <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span>
-                                      <span class="n">output_folder</span> <span class="o">=</span> <span class="s2">&quot;./EXPOutput&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">perform</span><span class="p">()</span>
-
-    <span class="c1">#Update list to store history</span>
-    <span class="n">res_history</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">history</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span> <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span> <span class="n">itt</span> <span class="o">=</span> <span class="n">K</span><span class="p">,</span> <span class="n">history_file</span> <span class="o">=</span> <span class="n">res_history</span><span class="p">)</span>
-
-    <span class="c1">#Output the distribution of the objective functions for each cycle.</span>
-    <span class="n">nimo</span><span class="o">.</span><span class="n">visualization</span><span class="o">.</span><span class="n">plot_distribution</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span> <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">)</span>
-
-
-<span class="c1">#Plot the cycle dependence of the objective functions.</span>
-<span class="n">nimo</span><span class="o">.</span><span class="n">visualization</span><span class="o">.</span><span class="n">plot_history</span><span class="o">.</span><span class="n">cycle</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">res_history</span><span class="p">,</span> <span class="n">num_cycles</span> <span class="o">=</span> <span class="n">n_cycles</span><span class="p">)</span>
-
-<span class="c1">#Plot the cycle dependence of the maximum value of the objective functions.</span>
-<span class="n">nimo</span><span class="o">.</span><span class="n">visualization</span><span class="o">.</span><span class="n">plot_history</span><span class="o">.</span><span class="n">best</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">res_history</span><span class="p">,</span> <span class="n">num_cycles</span> <span class="o">=</span> <span class="n">n_cycles</span><span class="p">)</span>
-</pre></div>
-</div>
+<section id="more-examples">
+<h2>More examples<a class="headerlink" href="#more-examples" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference download internal" download="" href="_downloads/8f98db155fbe5e2ae2a8e21d09ae644e/csv_loop.py"><code class="xref download docutils literal notranslate"><span class="pre">CSV</span> <span class="pre">experiment</span> <span class="pre">cycle</span></code></a> and <a class="reference download internal" download="" href="_downloads/df7172f3aac664ae6de11e078d185b0d/candidates.csv"><code class="xref download docutils literal notranslate"><span class="pre">candidates.csv</span></code></a></p></li>
+<li><p><a class="reference download internal" download="" href="_downloads/546fc71d05da0856ea7d7d54e9f471d2/register.py"><code class="xref download docutils literal notranslate"><span class="pre">Record</span> <span class="pre">single</span> <span class="pre">and</span> <span class="pre">multiple</span> <span class="pre">objectives</span> <span class="pre">and</span> <span class="pre">update</span> <span class="pre">repeat</span> <span class="pre">measurements</span></code></a></p></li>
+<li><p><a class="reference download internal" download="" href="_downloads/56251301262189ad66067a7e35b3ec13/properties.py"><code class="xref download docutils literal notranslate"><span class="pre">Optimize</span> <span class="pre">two</span> <span class="pre">of</span> <span class="pre">five</span> <span class="pre">properties</span> <span class="pre">and</span> <span class="pre">record</span> <span class="pre">the</span> <span class="pre">results</span></code></a></p></li>
+<li><p><a class="reference download internal" download="" href="_downloads/1e37005088a9c7cf1398ff98b0523b64/partial.py"><code class="xref download docutils literal notranslate"><span class="pre">PTR</span> <span class="pre">using</span> <span class="pre">partial</span> <span class="pre">observations</span></code></a></p></li>
+</ul>
 </section>
 </section>
 
@@ -376,20 +207,20 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="basic_usage.html" class="btn btn-neutral float-left" title="Basic Usage" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="ivoryos.html" class="btn btn-neutral float-right" title="IvoryOS Interface" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="ai_tools_manual_en.html" class="btn btn-neutral float-left" title="Selection methods" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="integration.html" class="btn btn-neutral float-right" title="Instruments, history and visualization" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024-, NIMO developers.</p>
+    <p>&#169; Copyright 2024–2026, NIMO developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
     provided by <a href="https://readthedocs.org">Read the Docs</a>.
-   
+
 
 </footer>
         </div>
@@ -398,20 +229,9 @@
   </div>
   <script>
       jQuery(function () {
-          SphinxRtdTheme.Navigation.enable(false);
+          SphinxRtdTheme.Navigation.enable(true);
       });
   </script>
-    <!-- Theme Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-XXXXXXX-1"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'UA-XXXXXXX-1', {
-          'anonymize_ip': false,
-      });
-    </script> 
 
 </body>
 </html>

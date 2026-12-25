@@ -11,6 +11,7 @@ This module selects and classifies only; margin confidence is not a stop decisio
 import csv
 from pathlib import Path
 
+from ._selection_io import candidate_reader, report_proposals
 import numpy as np
 import physbo
 from scipy.special import ndtr, ndtri
@@ -130,16 +131,16 @@ class LSE():
         self._manual_epsilon = (None if lse_epsilon is None else
                                 _finite_scalar(lse_epsilon, 'lse_epsilon', positive=True))
         self.epsilon = self._manual_epsilon
-        self.input_file = Path(input_file)
+        self.input_file = input_file if isinstance(input_file, list) else Path(input_file)
         self.output_file = Path(output_file) if output_file is not None else None
-        if self.output_file is not None and self.output_file.resolve() == self.input_file.resolve():
+        if (isinstance(self.input_file, Path) and self.output_file is not None
+                and self.output_file.resolve() == self.input_file.resolve()):
             raise ValueError('Input and output files must be different.')
         self.output_res = output_res
 
     def load_data(self):
         """Read the NIMO numeric CSV while preserving row-based action IDs."""
-        with self.input_file.open(newline='', encoding='utf-8-sig') as f:
-            reader = csv.reader(f)
+        with candidate_reader(self.input_file) as reader:
             try:
                 self.header = next(reader)
             except StopIteration:
@@ -269,7 +270,7 @@ class LSE():
         if not self.output_res:
             return
         path = Path('output_res.csv') if self.output_res is True else Path(self.output_res)
-        protected = [self.input_file.resolve()]
+        protected = [self.input_file.resolve()] if isinstance(self.input_file, Path) else []
         if self.output_file is not None:
             protected.append(self.output_file.resolve())
         if path.resolve() in protected:
@@ -297,8 +298,6 @@ class LSE():
         Automatic epsilon is held fixed within this batch and recomputed from
         current real data at the next call. All score ties use CSV row order.
         """
-        if self.output_file is None:
-            raise ValueError('LSE selection requires output_file.')
         print("Start selection of proposals by LSE!")
         result = self.evaluate()
         if len(self.unmeasured) == 0:
@@ -328,16 +327,5 @@ class LSE():
                 self._gp.prepare(real_x, real_y)
         result.update(selected_actions=self.actions.copy(), batch_trace=list(self.batch_trace))
         self._write_results(result)
-        with self.output_file.open('w', newline='', encoding='utf-8') as f:
-            writer = csv.writer(f)
-            writer.writerow(['actions'] + self.header[:-1])
-            writer.writerows([action] + self.features[action].tolist() for action in self.actions)
-        print("Proposals")
-        for number, action in enumerate(self.actions, start=1):
-            print("###")
-            print("number =", number)
-            print("actions = ", action)
-            print("proposal = ", self.features[action])
-            print("###")
-        print("Finish selection of proposals!")
-        return 'True'
+        return report_proposals(self.input_file, self.output_file, 1,
+                                self.actions, self.features)

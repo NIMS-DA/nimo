@@ -1,454 +1,177 @@
-******************************
-Basic Usage
-******************************
+Basic usage
+===========
 
-Import
-==========
+Prepare a candidate table
+--------------------------
 
-First, we will import NIMO.
+List one possible experiment per row. CSV files and Python lists use the same
+table layout. You can easily create a candidate table by describing your experimental
+conditions and constraints in a natural language prompt to a large language model
+(LLM) such as Claude or ChatGPT.
 
-.. code-block:: python
+In this example, each descriptor, ``x1`` and ``x2``, takes three
+values (0, 0.5 and 1). This gives nine candidate conditions. Each experiment
+measures two properties, ``y1`` and ``y2``.
 
-    import nimo
+Using a CSV file
+^^^^^^^^^^^^^^^^^
 
+1. Enter the column names in the first row of a spreadsheet.
+2. Fill the leftmost columns with descriptors such as composition or temperature. Leave no gaps.
+3. Reserve the rightmost columns for properties. Enter any preliminary results and **leave unmeasured cells empty**.
+4. Save the sheet in CSV format as ``candidates.csv``.
 
-Definition of parameters
-==========================
+This table includes three preliminary experiments. If no experiments have been
+run, keep the headers and leave all cells under ``y1`` and ``y2`` empty.
 
-* ``n_objectives``: Specify the number of objective functions.
-* ``n_proposals``: Specify the number of experimental conditions proposed by the exploration algorithm in one cycle. This corresponds to the number of parallel experiments in a robotic experiments.
-* ``n_cycles``: Specify the number of cycles.
+.. csv-table::
+   :file: ../examples/candidates.csv
+   :header-rows: 1
+   :widths: 25 25 25 25
 
+Here is the same file in a text editor. The two trailing commas in ``1,0,,``
+represent empty cells for ``y1`` and ``y2``.
 
-For example, if the number of objective functions is two, the number of parallel experiments is two, and the optimization is performed in three cycles, 
-the following settings are used.
+.. literalinclude:: ../examples/candidates.csv
+   :language: text
 
-.. code-block:: python
+You can also download :download:`candidates.csv <../examples/candidates.csv>`.
+If you save it in the Python working directory, pass ``input_file = "candidates.csv"``
+to ``nimo.selection``.
 
-    n_objectives = 2
-    n_proposals = 2
-    n_cycles = 3
+Using a Python list
+^^^^^^^^^^^^^^^^^^^^
 
+Start with a list of column names, followed by one list per candidate.
+Use either ``None`` or ``""`` for unmeasured properties. The first candidate
+uses ``None`` and the third uses ``""``. Both correspond to empty CSV cells.
 
-Preparation of candidates file
-======================================================
+.. literalinclude:: ../examples/first_batch.py
+   :language: python
+   :end-before: proposals = nimo.selection
 
-``candidates_file`` is a file listing the conditions of the experiment.
+.. note::
 
-The candidates file is prepared in advance as follows.
-The example is that there is a :math:`d` dimensional descriptor and :math:`l` objective functions are considered.
-Enter all the candidate descriptors in the first :math:`d` column.
-This is the search space for the materials, and there should be no empty space in this part.
-In the subsequent :math:`l` column, enter the value of the objective functions.
-If there is no experimental data in the initial stage, the all part of objective functions will be left blank.
+   NumPy's ``np.nan`` is also accepted. Zero counts as a measurement.
+   In a CSV, leave the cell empty instead of typing the word ``None``.
+   Numeric methods require finite descriptors. See :doc:`ai_tools_manual_en`
+   for categorical labels.
 
+.. _candidate-constraints:
 
+Apply constraints when preparing the candidate table
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-+----------------+-------+----------------------+-------------+------+---------------------+
-| descriptor 1   | ...   | descriptor :math:`d` | objective 1 | ...  | objective :math:`l` |
-+================+=======+======================+=============+======+=====================+
-| 1              | ...   | 0                    |             |      |                     |
-+----------------+-------+----------------------+-------------+------+---------------------+
-| 1              | ...   | 0.5                  |             |      |                     |
-+----------------+-------+----------------------+-------------+------+---------------------+
-| 1              | ...   | 1                    |             |      |                     |
-+----------------+-------+----------------------+-------------+------+---------------------+
-| 0.5            | ...   | 0                    |             |      |                     |
-+----------------+-------+----------------------+-------------+------+---------------------+
-| 0.5            | ...   | 0.5                  |             |      |                     |
-+----------------+-------+----------------------+-------------+------+---------------------+
-| 0.5            | ...   | 1                    |             |      |                     |
-+----------------+-------+----------------------+-------------+------+---------------------+
-| 0              | ...   | 0                    |             |      |                     |
-+----------------+-------+----------------------+-------------+------+---------------------+
-| 0              | ...   | 0.5                  |             |      |                     |
-+----------------+-------+----------------------+-------------+------+---------------------+
-| 0              | ...   | 1                    |             |      |                     |
-+----------------+-------+----------------------+-------------+------+---------------------+
+Suppose ``x1`` and ``x2`` are the masses of two additives in grams and their
+combined mass must not exceed 1.5 g. Only the combination with 1 g of each
+additive exceeds this limit. In a CSV, omit that row before starting the search.
+Leaving the property cells blank would still allow the row to be proposed as
+an unmeasured candidate.
 
+In Python, keep the header and select only rows that satisfy the constraint.
 
+.. include:: ../shared/constraints.rst
 
-For example, if the name of the candidates file is "candidates.csv" and the file is stored in the same folder as the main script, 
-set as follows.
+Pass ``input_file = limited_candidates`` to ``nimo.selection`` to have methods
+such as PHYSBO and RE choose from these eight conditions. When recording
+results by action ID, use the same table as ``output_file = limited_candidates``.
 
+.. note::
 
-.. code-block:: python
+   COMBI can generate compositions outside the candidate table. Specify
+   composition ranges with ``combi_ranges`` and check that the generated
+   compositions satisfy your experimental constraints.
 
-    candidates_file = "./candidates.csv"
+Select and record a first batch
+-------------------------------
 
+Using the original nine rows in ``candidates``, exhaustive search (``ES``) selects the first two unmeasured
+conditions in table order. ``num_objectives`` counts all trailing property columns.
+``num_proposals`` is the number of experiments to propose in one batch.
 
+.. literalinclude:: ../examples/first_batch.py
+   :language: python
+   :start-at: proposals = nimo.selection
 
-If you have some experimental data, enter all :math:`l` objective functions as follows
+The first proposal column, ``actions``, holds zero-based candidate IDs excluding
+the header. Here IDs 0 and 2 receive the measurements in ``candidates[1]`` and
+``candidates[3]``. Keep candidate rows in the same order until registration.
 
-+----------------+-------+----------------------+-------------+------+---------------------+
-| descriptor 1   | ...   | descriptor :math:`d` | objective 1 | ...  | objective :math:`l` |
-+================+=======+======================+=============+======+=====================+
-| 1              | ...   | 0                    |             |      |                     |
-+----------------+-------+----------------------+-------------+------+---------------------+
-| 1              | ...   | 0.5                  | 12          | ...  | 20                  |
-+----------------+-------+----------------------+-------------+------+---------------------+
-| 1              | ...   | 1                    |             |      |                     |
-+----------------+-------+----------------------+-------------+------+---------------------+
-| 0.5            | ...   | 0                    |             |      |                     |
-+----------------+-------+----------------------+-------------+------+---------------------+
-| 0.5            | ...   | 0.5                  |             |      |                     |
-+----------------+-------+----------------------+-------------+------+---------------------+
-| 0.5            | ...   | 1                    | 5           | ...  | 8                   |
-+----------------+-------+----------------------+-------------+------+---------------------+
-| 0              | ...   | 0                    |             |      |                     |
-+----------------+-------+----------------------+-------------+------+---------------------+
-| 0              | ...   | 0.5                  |             |      |                     |
-+----------------+-------+----------------------+-------------+------+---------------------+
-| 0              | ...   | 1                    | 23          | ...  | 2                   |
-+----------------+-------+----------------------+-------------+------+---------------------+
+Download :download:`first_batch.py <../examples/first_batch.py>` to run the example
+from table preparation through registration.
 
+Choose lists or CSV files
+--------------------------
 
+``nimo.selection`` leaves its input intact. Choose the input and output formats independently.
 
-**Note: If a non-numeric value is entered in the cell for the objective function, the cell is treated by NIMO as a blank cell. Therefore, exploration algorithm may suggest experimental conditions for cells with non-numeric values.**
+.. list-table::
+   :header-rows: 1
 
+   * - ``input_file``
+     - ``output_file``
+     - Where to find proposals
+   * - CSV path or list
+     - ``None``
+     - Returned list including a header
+   * - CSV path or list
+     - Proposal CSV path
+     - Specified file (the call returns a ``selection`` instance)
 
-Proposals file by exploration algorithm
-======================================================
+Run the same experiment with CSV files
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Specify a file in ``proposals_file`` that describes the experimental conditions proposed by the exploration algorithm.
-This file is automatically created by the NIMO, and you do not need to create the file in advance.
-You only need to specify the name of the file.
+Repeat the two experiments from the list example using CSV files.
+Save :download:`candidates.csv <../examples/candidates.csv>` and
+:download:`csv_loop.py <../examples/csv_loop.py>` in a new directory and run the
+example there. The last step updates the candidate CSV.
 
-For example, if you want to store the file named "proposals.csv" in the same folder as the main script,
-set as follows.
+**1. Propose two experiments**
 
+``nimo.selection`` reads ``candidates.csv`` and writes the proposals to ``proposals.csv``.
 
-.. code-block:: python
+.. literalinclude:: ../examples/csv_loop.py
+   :language: python
+   :end-before: conditions =
 
-    proposals_file = "./proposals.csv"
+**2. Run the proposed experiments**
 
+``nimo.proposed_conditions`` returns just the experimental conditions from the
+proposal CSV, leaving out the candidate IDs.
 
+.. literalinclude:: ../examples/csv_loop.py
+   :language: python
+   :start-at: conditions =
+   :end-before: values =
 
-Execution of exploration algorithm
-======================================================
+Suppose the experiments yield the following measurements.
 
-Using ``nimo.selection`` , computes suggestions for experimental conditions by exploration algorithm.
-The results are written to "proposals_file".
-In this file, the first column contains the IDs of each experimental condition, listed in the same order as in "candidates_file".
-Since this information is not required for conducting the experiments, please ignore the first column.
+.. list-table::
+   :header-rows: 1
 
+   * - Proposal order
+     - Conditions ``[x1, x2]``
+     - Measurements ``[y1, y2]``
+   * - First
+     - ``[1, 0]``
+     - ``[10, 15]``
+   * - Second
+     - ``[1, 1]``
+     - ``[18, 9]``
 
-Arguments
-^^^^^^^^^^^^^^^
+**3. Record the measurements**
 
-* ``method``: Specify the exploration algorithm." PHYSBO": Bayesian Optimization by PHYSBO, "BLOX": Boundless objective-free exploration by BLOX, "PDC": Phase diagram construction by PDC, "RE": Random exploration can be used.
-* ``input_file``: Specify the file stored experimental conditions, that is, "candidates_file".
-* ``output_file``: Specify the file stored proposal conditions by exploration algorithm, that is "proposals_file".
-* ``num_objectives``: Specify "n_objectives", the number of objective functions. Of course, you can also directly specify a numerical value.
-* ``num_proposals``: Specify "n_proposals", the number of conditions proposed by the exploration algorithm in one cycle. Of course, you can also directly specify a numerical value.
-* ``output_res``: By specifying "True", we can obtain output_res.csv that contains the predicted values of the objective functions and the acquisition function when using an AI other than “RE”. The default value is "False".
+Pass the measurements to ``nimo.output_update`` in proposal order.
+Now ``proposals.csv`` is the input. The candidate IDs in that file identify
+the rows to update in ``candidates.csv``.
 
+.. literalinclude:: ../examples/csv_loop.py
+   :language: python
+   :start-at: values =
 
-For example, to compute proposals by Bayesian optimization,
-set as follows.
+Phase diagram tutorial
+-----------------------
 
-.. code-block:: python
-
-    nimo.selection(method = "PHYSBO", 
-                     input_file = candidates_file, 
-                     output_file = proposals_file,
-                     num_objectives = n_objectives, 
-                     num_proposals = n_proposals)
-
-
-
-
-Creation of input files for robotic experiments and execution of robotic experiments
-================================================================================================
-
-Using ``nimo.preparation_input``, create input files for the robotic experiments and execute the robotic experiments. 
-
-This part must be revised **depending on the robot to be used**.
-
-
-Arguments
-^^^^^^^^^^^^^^^
-
-* ``machine``: Specify the robot to be used. "STAN": Standard format module, "NAREE": NIMS automated robotic electrochemical experiments can be used.
-* ``input_file``: Specify "proposals_file", which is a file of proposals from the exploration algorithm.
-* ``input_folder``: Specify the folder "input_folder" to store the input files for the robotic experiments.
-
-For example, to use a standard format module,
-set as follows.
-
-
-.. code-block:: python
-
-    nimo.preparation_input(machine = "STAN", 
-                             input_file = proposals_file, 
-                             input_folder = input_folder)
-
-
-Analysis of results by robotic experiments and update of candidates files
-==============================================================================
-
-Using ``nimo.analysis_output`` , analyze the results by the robotic experiments and update the candidates file.
-
-This part must be revised **depending on the robot to be used**.
-
-
-Arguments
-^^^^^^^^^^^^^^^
-
-* ``machine``: Specify the robot to be used. "STAN": Standard format module, "NAREE": NIMS automated robotic electrochemical experiments can be used.
-* ``input_file``: Specify "proposals_file", which is a file of proposals from the exploration algorithm.
-* ``output_file``: Specify the file stored experimental conditions, that is, "candidates_file".
-* ``num_objectives``: Specify "n_objectives", the number of objective functions. Of course, you can also directly specify a numerical value.
-* ``output_folder``: Specify the folder "output_folder" to store the results by the robotic experiments.
-* ``objectives_info``: If "NAREE" is specified, we set which properties of the experimental results are used as the objective functios. It must be specified as dictionary.
-
-For example, to use a standard format module,
-set as follows.
-
-.. code-block:: python
-
-    nimo.analysis_output(machine = "STAN", 
-                           input_file = proposals_file, 
-                           output_file = candidates_file,
-                           num_objectives = n_objectives, 
-                           output_folder = output_folder)
-
-
-
-
-Storing and updating results history
-======================================================
-
-Using ``nimo.history`` , save a history of optimization results.
-
-Arguments
-^^^^^^^^^^^^^^^
-
-* ``input_file``: Specify the file stored experimental conditions, that is, "candidates_file".
-* ``num_objectives``: Specify "n_objectives", the number of objective functions. Of course, you can also directly specify a numerical value.
-* ``itt``: Enter the current number of cycles. If not specified, a new list will be created to store the history.
-* ``history_file``: If a ``history_file`` has already been created, this will update the file. If not specified, a new history list is created.
-
-When storing optimization results for the first time, 
-set as follows.
-
-
-.. code-block:: python
-
-    res_history = nimo.history(input_file = candidates_file, 
-                                 num_objectives = n_objectives)
-
-
-If you want to update ``res_history`` in cycle K,
-set as follows.
-
-
-.. code-block:: python
-
-    res_history = nimo.history(input_file = candidates_file, 
-                                 num_objectives = n_objectives, 
-                                 itt = K, 
-                                 history_file = res_history)
-
-
-
-
-Visualization of results
-======================================================
-
-Using ``nimo.visualization``, figures of the results are obtained.
-First, create a folder named ``fig`` in the same folder as the main script.
-The output will be stored in this folder.
-
-
-
-Visualization of history
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-
-Using ``nimo.visualization.plot_history`` , figures for history are obtained.
-
-* ``nimo.visualization.plot_history.cycle``: The cycle dependence of all data can be plotted.
-
-* ``nimo.visualization.plot_history.best``: The maximum value in each cycle can be plotted.
-
-Arguments
-^^^^^^^^^^^^^^^
-
-* ``input_file``: Specify the file "res_history" that contains the history.
-* ``num_cycles``: Specify the number of cycles "n_cycles". Of course, you can also directly specify a numerical value.
-
-
-Specifically, set as follows.
-
-
-.. code-block:: python
-
-    nimo.visualization.plot_history.cycle(input_file = res_history, 
-                                            num_cycles = n_cycles)
-
-    nimo.visualization.plot_history.best(input_file = res_history, 
-                                           num_cycles = n_cycles)
-
-
-
-
-Distributions of objective functions
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-
-Using ``nimo.visualization.plot_distribution.plot`` , the distributions of objective functions are obtained.
-If the objective function is one dimensional, it is output as a histogram. 
-If the objective function is two or three dimensional, it is output as a scatter plot.
-For four or more dimensions, no plot is output.
-
-
-Arguments
-^^^^^^^^^^^^^^^
-
-* ``input_file``: Specify the file "res_history" that contains the history.
-* ``num_objectives``: Specify the number of objective functions "n_objectives". Of course, you can also directly specify a numerical value.
-
-
-Specifically, set as follows.
-
-
-.. code-block:: python
-
-    nimo.visualization.plot_distribution.plot(input_file = candidates_file, 
-                                                num_objectives = n_objectives)
-
-
-
-
-Predicted phase diagram
-^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-
-Using ``nimo.visualization.plot_phase_diagram.plot`` , the predicted phase diagrams are obtained.
-
-This can be used when "PDC" is used as the exploration algorithm.
-If the descriptor has one dimension or four or more dimensions, no plot is output.
-
-
-
-Arguments
-^^^^^^^^^^^^^^^
-
-* ``input_file``: Specify the file stored experimental conditions, that is, "candidates_file".
-
-
-Specifically, set as follows.
-
-
-.. code-block:: python
-
-    nimo.visualization.plot_phase_diagram.plot(input_file = candidates_file)
-
-
-
-
-
-Usage of original module
-====================================================================
-
-
-Preparation of ``ai_tool_original.py``
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-If we want to use original exploration algorithm, create a ``ai_tool_original.py`` and put it in the same folder containing the main script.
-To create it, the most basic module ``ai_tool_re.py`` should be rewritten appropriately.
-If ``ORIGINAL`` is used as the class name, this module can also be used in the GUI version.
-
-
-.. code-block:: python
-
-    class ORIGINAL():
-
-
-
-Specifically, set as follows.
-
-.. code-block:: python
-
-     import ai_tool_original
-     ai_tool_original.ORIGINAL(input_file = candidates_file,
-                               output_file = proposals_file,
-                               num_objectives = n_objectives,
-                               num_proposals = n_proposals).select()
-
-
-
-Preparation of ``preparation_input_original.py``
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-
-If we want to use original robotic system, create a ``preparation_input_original.py`` and put it in the same folder containing the main script.
-To create it, the most basic module ``preparation_input_standard.py`` should be rewritten appropriately.
-If ``ORIGINAL`` is used as the class name, this module can also be used in the GUI version.
-
-
-
-.. code-block:: python
-
-    class ORIGINAL():
-
-
-
-Specifically, set as follows.
-
-.. code-block:: python
-
-    import preparation_input_original
-    preparation_input_original.ORIGINAL(input_file = proposals_file,
-                                        input_folder = input_folder).perform()
-
-
-Preparation of ``analysis_output_original.py``
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-If we want to use original robotic system, create a ``analysis_output_original.py`` and put it in the same folder containing the main script.
-To create it, the most basic module ``analysis_output_standard.py`` should be rewritten appropriately.
-If ``ORIGINAL`` is used as the class name, this module can also be used in the GUI version.
-
-
-.. code-block:: python
-
-    class ORIGINAL():
-
-
-
-Specifically, set as follows.
-
-.. code-block:: python
-
-    import analysis_output_original
-    analysis_output_original.ORIGINAL(input_file = proposals_file,
-                                      output_file = candidates_file,
-                                      num_objectives = n_objectives,
-                                      output_folder = output_folder).perform()
-
-
-
-Write the objective function values to the candidates file
-====================================================================
-
-In the above ``nimo.analysis_output`` function, the candidates file is also updated within the function.
-On the other hand, considering cases where the experimental operations are carried out by a different program and only the exploration algorithm is used, 
-we provide the function ``nimo.output_update``, which writes the objective function values obtained from the experiments into the candidates file.
-
-
-Arguments
-^^^^^^^^^^^^^^
-
-* ``input_file``: Specify the proposal file "proposals_file" generated by the exploration algorithm.
-* ``output_file``: Specify the candidates file "candidates_file".
-* ``num_objectives``: Specify the number of objective functions "n_objectives". You may also directly provide the value.
-* ``objective_values``: Specify the objective function values to be written as a list. The order must follow that in "proposals_file". For example, for a single objective, prepare a list like: objs = [0.5, 1.0, ...]. For multiple objectives, prepare a list like: objs = [[1.1, 3.2], [5, 8.2], ...].
-
-.. code-block:: python
-    
-    nimo.output_update(input_file = proposals_file,
-                         output_file = candidates_file,
-                         num_objectives = n_objectives,
-                         objective_values = objs)
+Use a simulated instrument to query a phase at a given temperature and pressure.
+Download the `notebook <tutorial/tutorial_en.ipynb>`_ and `candidate CSV <tutorial/candidates.csv>`_
+or `open the published tutorial in Colab <https://colab.research.google.com/github/NIMS-DA/nimo/blob/main/docs/en/tutorial/tutorial_en.ipynb>`_.
