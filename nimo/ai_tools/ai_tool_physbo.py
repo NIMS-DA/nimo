@@ -1,9 +1,6 @@
-import sys
-import os
 
+from ._selection_io import candidate_header, split_candidates, report_proposals, select_complete_policy
 import numpy as np
-import random
-import copy
 import csv
 
 import physbo
@@ -17,7 +14,8 @@ class PHYSBO():
 
     """
 
-    def __init__(self, input_file, output_file, num_objectives, num_proposals, physbo_score, minimization, output_res, training_res):
+    def __init__(self, input_file, output_file, num_objectives, num_proposals, physbo_score, minimization, output_res, training_res,
+                 *, repropose_partial=True):
         """Constructor
         
         This function do not depend on robot.
@@ -38,6 +36,7 @@ class PHYSBO():
         self.output_file = output_file
         self.num_objectives = num_objectives
         self.num_proposals = num_proposals
+        self.repropose_partial = repropose_partial
         self.score = physbo_score
         self.minimization = minimization
         self.output_res = output_res
@@ -65,44 +64,12 @@ class PHYSBO():
 
 
     def load_data(self):
-        """Loading candidates
-
-        This function do not depend on robot.
-
-        Returns:
-            t_train (list[float]): the list where observed objectives are stored
-            X_all (list[float]): the list where all descriptors are stored
-            train_actions (list[float]): the list where observed actions are stored
-            test_actions (list[float]): the list where test actions are stored
-
-        """
-
-        arr = np.genfromtxt(self.input_file, skip_header=1, delimiter=',')
-
-        arr_train = arr[~np.isnan(arr[:, - 1]), :]
-        arr_test = arr[np.isnan(arr[:, - 1]), :]
-
-
-        X_train = arr_train[:, : - self.num_objectives]
-        
-        if self.minimization == False:
-            t_train = arr_train[:, - self.num_objectives:]
-        else:
-            t_train = - arr_train[:, - self.num_objectives:]
-
-        X_test = arr_test[:, : - self.num_objectives]
-
-        test_actions = np.where(np.isnan(arr[:, -1]))[0].tolist()
-
-        X_all=arr[:, : - self.num_objectives]
-
-        all_actions = [i for i in range(len(X_all))]
-
-        train_actions = np.sort(list(set(all_actions) - set(test_actions)))
-
-        return t_train, X_all, train_actions, test_actions
-
-
+        """Split by the observation status of all selected properties."""
+        targets, features, train, candidates = split_candidates(
+            self.input_file, self.num_objectives, repropose_partial=self.repropose_partial)
+        if self.minimization:
+            targets = -targets
+        return targets, features, train, candidates
 
     def calc_ai(self, t_train, X_all, train_actions, test_actions):
         """Calculating the proposals by AI algorithm
@@ -144,9 +111,7 @@ class PHYSBO():
 
                 res_tot = []
 
-                f = open(self.input_file, 'r')
-                reader = csv.reader(f)
-                header = next(reader)
+                header = candidate_header(self.input_file)
 
                 header.append('variance')
                 header.append('acquisition')
@@ -163,10 +128,7 @@ class PHYSBO():
 
                 for ii in range(len(X_test)):
 
-                    res_each = []
-
-                    for jj in range(len(X_test[0])):
-                        res_each.append(X_test_original[ii][jj])
+                    res_each = X_test_original[ii].tolist()
 
                     if self.minimization == False:
                         res_each.append(mean[ii])
@@ -187,9 +149,7 @@ class PHYSBO():
 
                 res_tot = []
 
-                f = open(self.input_file, 'r')
-                reader = csv.reader(f)
-                header = next(reader)
+                header = candidate_header(self.input_file)
 
                 header.append('variance')
                 header.append('acquisition')
@@ -206,10 +166,7 @@ class PHYSBO():
 
                 for ii in range(len(X_test)):
 
-                    res_each = []
-
-                    for jj in range(len(X_test[0])):
-                        res_each.append(X_test_original[ii][jj])
+                    res_each = X_test_original[ii].tolist()
 
                     if self.minimization == False:
                         res_each.append(mean[ii])
@@ -253,9 +210,7 @@ class PHYSBO():
 
                 res_tot = []
 
-                f = open(self.input_file, 'r')
-                reader = csv.reader(f)
-                header = next(reader)
+                header = candidate_header(self.input_file)
 
                 for ii in range(self.num_objectives):
                     header.append('variance' + str(int(ii)))
@@ -270,10 +225,7 @@ class PHYSBO():
 
                 for ii in range(len(X_test)):
 
-                    res_each = []
-
-                    for jj in range(len(X_test[0])):
-                        res_each.append(X_test_original[ii][jj])
+                    res_each = X_test_original[ii].tolist()
 
                     if self.minimization == False:
                         for jj in range(self.num_objectives):
@@ -297,9 +249,7 @@ class PHYSBO():
 
                 res_tot = []
 
-                f = open(self.input_file, 'r')
-                reader = csv.reader(f)
-                header = next(reader)
+                header = candidate_header(self.input_file)
 
                 for ii in range(self.num_objectives):
                     header.append('variance' + str(int(ii)))
@@ -314,10 +264,7 @@ class PHYSBO():
 
                 for ii in range(len(X_test)):
 
-                    res_each = []
-
-                    for jj in range(len(X_test[0])):
-                        res_each.append(X_test_original[ii][jj])
+                    res_each = X_test_original[ii].tolist()
 
                     if self.minimization == False:
                         for jj in range(self.num_objectives):
@@ -346,7 +293,7 @@ class PHYSBO():
         This function do not depend on robot.
 
         Returns:
-            True (str) for success.
+            Proposal rows for output_file=None, otherwise 'True'.
 
         """
 
@@ -354,40 +301,8 @@ class PHYSBO():
 
         t_train, X_all, train_actions, test_actions = self.load_data()
 
-        actions = self.calc_ai(t_train = t_train, X_all = X_all, 
-        train_actions = train_actions, test_actions = test_actions)
+        actions = select_complete_policy(self.calc_ai, t_train, X_all, train_actions,
+                                         test_actions, self.num_proposals)
 
-
-        print('Proposals')
-
-        proposals_all = []
-
-        input_data = open(self.input_file, 'r')
-        indexes = input_data.readlines()[0].rstrip('\n').split(',')
-
-        indexes = ['actions'] + indexes[0 : - self.num_objectives]
-
-        proposals_all.append(indexes)
-
-        for i in range(len(actions)):
-
-            row = [str(X_all[actions[i]][j]) for j in range(len(X_all[actions[i]]))]
-
-            row = [str(actions[i])] + row
-
-            proposals_all.append(row)
-
-            print("###")
-            print("number =", i+1)
-            print("actions = ", actions[i])
-            print("proposal = ", X_all[actions[i]])
-            print("###")
-
-
-        with open(self.output_file, 'w', newline="") as f:
-            writer = csv.writer(f)
-            writer.writerows(proposals_all)
-        
-        print("Finish selection of proposals!")
-
-        return 'True'
+        return report_proposals(self.input_file, self.output_file,
+                                self.num_objectives, actions, X_all)

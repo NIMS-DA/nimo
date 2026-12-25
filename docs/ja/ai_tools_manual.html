@@ -1,38 +1,41 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="./">
+<html class="writer-html5" lang="ja" data-content_root="./">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI ツールモジュール &mdash; NIMO 2.0.0 documentation</title>
+  <title>探索アルゴリズム一覧 &mdash; NIMO 3.0.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/nimo.css?v=139c2d1c" />
 
-  
+
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=51b770b3"></script>
+      <script src="_static/documentation_options.js?v=35ddf45b"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
     <script src="_static/js/theme.js"></script>
-    <link rel="index" title="Index" href="genindex.html" />
-    <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="API Reference" href="api.html" />
-    <link rel="prev" title="IvoryOSインターフェース" href="ivoryos.html" /> 
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="実行例とサンプルコード" href="main_sample.html" />
+    <link rel="prev" title="探索に使う物性を選ぶ" href="objectives.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
-        <div class="wy-side-nav-search"  style="background: #2980B9" >
+        <div class="wy-side-nav-search" >
 
-          
-          
+
+
+
           <a href="index.html">
-            
+
               <img src="_static/NIMO.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
@@ -42,107 +45,58 @@
     <input type="hidden" name="area" value="default" />
   </form>
 </div>
+
+
+
+  <div class="nimo-edition">
+    <span>v3.0.0</span>
+    <a hreflang="en" lang="en" href="../en/ai_tools_manual_en.html">English</a>
+  </div>
+
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">はじめに</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="introduction.html">はじめに</a></li>
 <li class="toctree-l1"><a class="reference internal" href="install.html">インストール</a></li>
 <li class="toctree-l1"><a class="reference internal" href="basic_usage.html">基本的な使い方</a></li>
-<li class="toctree-l1"><a class="reference internal" href="main_sample.html">メインスクリプト例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">実験計画とデータ管理</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="measurements.html">実験結果の登録</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objectives.html">探索に使う物性を選ぶ</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">探索アルゴリズム一覧</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#selection-arguments">各手法に共通する引数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#re">RE　ランダム探索</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#doe">DOE　実験計画法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#es">ES　網羅的探索</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#physbo">PHYSBO　ベイズ最適化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#bomp">BOMP　プロセス条件を共有するベイズ最適化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#combi">COMBI　組成スプレッド探索</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#blox">BLOX　物性の多様性を重視した無目的探索</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ptr">PTR　目標範囲に入る確率による探索</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#pdc">PDC　相図作成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#bald">BALD　分類モデルの情報利得による探索</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#lse">LSE　しきい値を境にした領域推定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#nts">NTS　しきい値を用いたサンプリング</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#rsvm">RSVM　ランキング学習</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slesa">SLESA　逆温度を変えながら行う探索</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#llmep">LLMEP　言語モデルによる実験計画</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="main_sample.html">実行例とサンプルコード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integration.html">装置連携・履歴・可視化</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ivoryos.html">IvoryOSインターフェース</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">AI ツールモジュール</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#blox">BLOX：無目的探索</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id3">概要</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id4">引数</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id5">ライセンスと引用</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id6">使用例</a></li>
 </ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#bomp">BOMP：プロセス制約付きベイズ最適化</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id8">概要</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id9">引数</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id10">使用例</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#combi">COMBI：組成スプレッド探索</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id12">概要</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id13">引数</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id14">ライセンスと引用</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id15">使用例</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#doe">DOE：実験計画法</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id17">概要</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id18">引数</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id19">使用例</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#es">ES：網羅的探索</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id21">概要</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id22">引数</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id23">使用例</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#llmep-llm">LLMEP：LLMによる実験提案</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id24">概要</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id25">引数</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id26">入力ファイル形式</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id27">依存パッケージ</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id28">プロンプトファイル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id29">使用例</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#nts">NTS：閾値ベースサンプリング</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id31">概要</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id32">引数</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id33">使用例</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#pdc">PDC：相図作成</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id35">概要</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id36">引数</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id37">ライセンスと引用</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id38">使用例</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#physbo">PHYSBO：ベイズ最適化</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id40">概要</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id41">引数</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id42">ライセンスと引用</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id43">使用例</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#ptr">PTR：目標範囲確率最大化</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id45">概要</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id46">引数</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id47">ライセンスと引用</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id48">使用例</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#re">RE：ランダム探索</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id50">概要</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id51">引数</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id52">使用例</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#rsvm-svm">RSVM：ランクSVM</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id53">概要</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id54">引数</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id55">ライセンスと引用</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id56">使用例</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="api.html">API Reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+<p class="caption" role="heading"><span class="caption-text">リファレンス</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API リファレンス</a></li>
 </ul>
 
         </div>
       </div>
     </nav>
 
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
           <a href="index.html">NIMO</a>
       </nav>
@@ -152,7 +106,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">AI ツールモジュール</li>
+      <li class="breadcrumb-item active">探索アルゴリズム一覧</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -160,984 +114,1032 @@
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
-  <section id="ai">
-<h1>AI ツールモジュール<a class="headerlink" href="#ai" title="Link to this heading"></a></h1>
-<p>NIMOで利用できる探索アルゴリズムのモジュール一覧です．
-各モジュールは <code class="docutils literal notranslate"><span class="pre">nimo.selection</span></code> 関数から <code class="docutils literal notranslate"><span class="pre">method</span></code> 引数で指定するか，直接インポートして使用することができます．</p>
-<nav class="contents local" id="id1">
-<p class="topic-title">目次</p>
-<ul class="simple">
-<li><p><a class="reference internal" href="#blox" id="id57">BLOX：無目的探索</a></p></li>
-<li><p><a class="reference internal" href="#bomp" id="id58">BOMP：プロセス制約付きベイズ最適化</a></p></li>
-<li><p><a class="reference internal" href="#combi" id="id59">COMBI：組成スプレッド探索</a></p></li>
-<li><p><a class="reference internal" href="#doe" id="id60">DOE：実験計画法</a></p></li>
-<li><p><a class="reference internal" href="#es" id="id61">ES：網羅的探索</a></p></li>
-<li><p><a class="reference internal" href="#llmep-llm" id="id62">LLMEP：LLMによる実験提案</a></p></li>
-<li><p><a class="reference internal" href="#nts" id="id63">NTS：閾値ベースサンプリング</a></p></li>
-<li><p><a class="reference internal" href="#pdc" id="id64">PDC：相図作成</a></p></li>
-<li><p><a class="reference internal" href="#physbo" id="id65">PHYSBO：ベイズ最適化</a></p></li>
-<li><p><a class="reference internal" href="#ptr" id="id66">PTR：目標範囲確率最大化</a></p></li>
-<li><p><a class="reference internal" href="#re" id="id67">RE：ランダム探索</a></p></li>
-<li><p><a class="reference internal" href="#rsvm-svm" id="id68">RSVM：ランクSVM</a></p></li>
-</ul>
-</nav>
-<hr class="docutils" />
-<section id="blox">
-<span id="id2"></span><h2><a class="toc-backref" href="#id57" role="doc-backlink">BLOX：無目的探索</a><a class="headerlink" href="#blox" title="Link to this heading"></a></h2>
-<section id="id3">
-<h3>概要<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">ai_tool_blox.py</span></code> はBLOXアルゴリズムを実装したモジュールです．
-目的関数の最大化を目指すのではなく，目的関数空間における多様性（Stein Novelty）を指標として未探索領域を効率的に探索します．
-目的関数を事前に定義せずに探索を行う「無目的探索」に適しています．</p>
-</section>
-<section id="id4">
-<h3>引数<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+
+  <section id="id1">
+<h1>探索アルゴリズム一覧<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>探索の目的に合う手法名をクリックすると、その手法の引数と使用例を確認できます。
+表の「物性数」は、候補表のうち <strong>探索に使う物性の数</strong> です。
+「学習データ」は、探索を始める前に測定済みの物性値や相ラベルが必要かどうかを示します。</p>
 <table class="docutils align-default">
 <colgroup>
-<col style="width: 25.0%" />
 <col style="width: 15.0%" />
-<col style="width: 60.0%" />
+<col style="width: 41.0%" />
+<col style="width: 15.0%" />
+<col style="width: 29.0%" />
 </colgroup>
 <thead>
-<tr class="row-odd"><th class="head"><p>引数名</p></th>
-<th class="head"><p>型</p></th>
-<th class="head"><p>説明</p></th>
+<tr class="row-odd"><th class="head"><p>手法</p></th>
+<th class="head"><p>用途</p></th>
+<th class="head"><p>物性数</p></th>
+<th class="head"><p>学習データ</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>実験条件ファイルのパス</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#method-re"><span class="std std-ref">RE</span></a></p></td>
+<td><p>ランダム探索</p></td>
+<td><p>1 以上</p></td>
+<td><p>不要</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>提案ファイルのパス</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#method-doe"><span class="std std-ref">DOE</span></a></p></td>
+<td><p>実験計画法</p></td>
+<td><p>1 以上</p></td>
+<td><p>不要</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code></p></td>
-<td><p>int</p></td>
-<td><p>目的関数の個数</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#method-es"><span class="std std-ref">ES</span></a></p></td>
+<td><p>網羅的探索</p></td>
+<td><p>1 以上</p></td>
+<td><p>不要</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num_proposals</span></code></p></td>
-<td><p>int</p></td>
-<td><p>1サイクルで提案する実験条件の数</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#method-physbo"><span class="std std-ref">PHYSBO</span></a></p></td>
+<td><p>ベイズ最適化</p></td>
+<td><p>1 以上</p></td>
+<td><p>必要</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">output_res</span></code></p></td>
-<td><p>bool</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> の場合，予測値・獲得関数値を <code class="docutils literal notranslate"><span class="pre">output_res.csv</span></code> に出力する</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#method-bomp"><span class="std std-ref">BOMP</span></a></p></td>
+<td><p>プロセス条件を共有するベイズ最適化</p></td>
+<td><p>1 以上</p></td>
+<td><p>必要</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#method-combi"><span class="std std-ref">COMBI</span></a></p></td>
+<td><p>組成スプレッド探索</p></td>
+<td><p>1</p></td>
+<td><p>必要（<code class="docutils literal notranslate"><span class="pre">physbo_score</span> <span class="pre">=</span> <span class="pre">&quot;RE&quot;</span></code> なら不要）</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#method-blox"><span class="std std-ref">BLOX</span></a></p></td>
+<td><p>物性の多様性を重視した無目的探索</p></td>
+<td><p>1 以上</p></td>
+<td><p>必要</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#method-ptr"><span class="std std-ref">PTR</span></a></p></td>
+<td><p>目標範囲に入る確率による探索</p></td>
+<td><p>1 以上</p></td>
+<td><p>必要</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#method-pdc"><span class="std std-ref">PDC</span></a></p></td>
+<td><p>相図作成</p></td>
+<td><p>1</p></td>
+<td><p>必要（2 種類以上の相ラベル）</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#method-bald"><span class="std std-ref">BALD</span></a></p></td>
+<td><p>分類モデルの情報利得による探索</p></td>
+<td><p>1</p></td>
+<td><p>不要（2 クラス未満ではランダム探索）</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#method-lse"><span class="std std-ref">LSE</span></a></p></td>
+<td><p>しきい値を境にした領域推定</p></td>
+<td><p>1</p></td>
+<td><p>必要（2 件以上）</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#method-nts"><span class="std std-ref">NTS</span></a></p></td>
+<td><p>しきい値を用いたサンプリング</p></td>
+<td><p>1</p></td>
+<td><p>必要</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#method-rsvm"><span class="std std-ref">RSVM</span></a></p></td>
+<td><p>ランキング学習</p></td>
+<td><p>1</p></td>
+<td><p>必要</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#method-slesa"><span class="std std-ref">SLESA</span></a></p></td>
+<td><p>逆温度を変えながら行う探索</p></td>
+<td><p>1</p></td>
+<td><p>初回は不要（ランダム探索）</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#method-llmep"><span class="std std-ref">LLMEP</span></a></p></td>
+<td><p>言語モデルによる実験計画</p></td>
+<td><p>1 以上</p></td>
+<td><p>不要</p></td>
 </tr>
 </tbody>
 </table>
-</section>
-<section id="id5">
-<h3>ライセンスと引用<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
-<p>ライセンス：MIT</p>
-<p>BLOXを使用した際は，以下の文献を引用してください．</p>
-<p>Kei Terayama, Masato Sumita, Ryo Tamura, Daniel T. Payne, Mandeep K. Chahal, Shinsuke Ishihara, and Koji Tsuda,
-Pushing property limits in materials discovery via boundless objective-free exploration,
-Chemical Science 11, 5959-5968 (2020).
-Available from <a class="reference external" href="https://pubs.rsc.org/en/content/articlelanding/2020/SC/d0sc00982b">https://pubs.rsc.org/en/content/articlelanding/2020/SC/d0sc00982b</a>.</p>
-</section>
-<section id="id6">
-<h3>使用例<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">ai_tool_blox</span>
-<span class="n">ai_tool_blox</span><span class="o">.</span><span class="n">BLOX</span><span class="p">(</span>
-    <span class="n">input_file</span> <span class="o">=</span> <span class="s2">&quot;candidates.csv&quot;</span><span class="p">,</span>
-    <span class="n">output_file</span> <span class="o">=</span> <span class="s2">&quot;proposals.csv&quot;</span><span class="p">,</span>
-    <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
-    <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
-    <span class="n">output_res</span> <span class="o">=</span> <span class="kc">False</span>
-<span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">()</span>
-</pre></div>
-</div>
-<hr class="docutils" />
-</section>
-</section>
-<section id="bomp">
-<span id="id7"></span><h2><a class="toc-backref" href="#id58" role="doc-backlink">BOMP：プロセス制約付きベイズ最適化</a><a class="headerlink" href="#bomp" title="Link to this heading"></a></h2>
-<section id="id8">
-<h3>概要<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">ai_tool_bomp.py</span></code> はBOMP（Bayesian Optimization with Material Process）モジュールです．
-PHYSBOによるベイズ最適化に加え， <code class="docutils literal notranslate"><span class="pre">process_X</span></code> で指定したプロセスパラメータを固定した上で，
-残りのパラメータ空間を最適化する「プロセス制約付き」ベイズ最適化を実行します．</p>
-</section>
-<section id="id9">
-<h3>引数<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
+<section id="selection-arguments">
+<span id="id2"></span><h2>各手法に共通する引数<a class="headerlink" href="#selection-arguments" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">nimo.selection</span></code> には、<code class="docutils literal notranslate"><span class="pre">method</span></code> から <code class="docutils literal notranslate"><span class="pre">num_proposals</span></code> までの五つの引数を必ず指定します。
+各例の <code class="docutils literal notranslate"><span class="pre">candidates</span></code> には、<a class="reference internal" href="basic_usage.html"><span class="doc">基本的な使い方</span></a> の形式で用意した候補表を指定してください。</p>
+<table class="nimo-arguments docutils align-default">
 <colgroup>
-<col style="width: 25.0%" />
-<col style="width: 15.0%" />
-<col style="width: 60.0%" />
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
 </colgroup>
 <thead>
-<tr class="row-odd"><th class="head"><p>引数名</p></th>
-<th class="head"><p>型</p></th>
-<th class="head"><p>説明</p></th>
+<tr class="row-odd"><th class="head"><p>引数</p></th>
+<th class="head"><p>必須・既定値</p></th>
+<th class="head"><p>指定方法</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>実験条件ファイルのパス</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">method</span></code></p></td>
+<td><p>必須</p></td>
+<td><p>一覧の手法名を文字列で指定します。例は <code class="docutils literal notranslate"><span class="pre">&quot;PHYSBO&quot;</span></code> です。</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>提案ファイルのパス</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code></p></td>
+<td><p>必須</p></td>
+<td><p>候補表をヘッダー付きのリストまたは CSV のパスで指定します。</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code></p></td>
-<td><p>int</p></td>
-<td><p>目的関数の個数</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code></p></td>
+<td><p>必須</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code> なら提案表をリストで返します。<code class="docutils literal notranslate"><span class="pre">&quot;proposals.csv&quot;</span></code> などのパスを渡すと表を保存し、<code class="docutils literal notranslate"><span class="pre">selection</span></code> インスタンスを返します。</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num_proposals</span></code></p></td>
-<td><p>int</p></td>
-<td><p>1サイクルで提案する実験条件の数</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code></p></td>
+<td><p>必須</p></td>
+<td><p>候補表の右端にある物性列の総数です。5 物性から 2 物性を選ぶ場合も <code class="docutils literal notranslate"><span class="pre">5</span></code> です。</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">physbo_score</span></code></p></td>
-<td><p>str</p></td>
-<td><p>獲得関数．<code class="docutils literal notranslate"><span class="pre">'TS'</span></code> ， <code class="docutils literal notranslate"><span class="pre">'EI'</span></code> ， <code class="docutils literal notranslate"><span class="pre">'PI'</span></code> から選択．<code class="docutils literal notranslate"><span class="pre">None</span></code> の場合，単目的は <code class="docutils literal notranslate"><span class="pre">'EI'</span></code> ，多目的は <code class="docutils literal notranslate"><span class="pre">'TS'</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num_proposals</span></code></p></td>
+<td><p>必須</p></td>
+<td><p>1 回に提案する実験条件の数を正の整数で指定します。</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">minimization</span></code></p></td>
-<td><p>bool</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> の場合，最小化問題として扱う．<code class="docutils literal notranslate"><span class="pre">None</span></code> の場合は <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">process_X</span></code></p></td>
-<td><p>list</p></td>
-<td><p>固定するプロセスパラメータのインデックスリスト</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_res</span></code></p></td>
-<td><p>bool</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> の場合，予測結果を <code class="docutils literal notranslate"><span class="pre">output_res.csv</span></code> に出力する</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">training_res</span></code></p></td>
-<td><p>bool</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> の場合，学習データの予測結果を <code class="docutils literal notranslate"><span class="pre">training_res.csv</span></code> に出力する</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">objective_indices</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>探索に使う物性を 0 始まりの番号で指定します。<code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">3]</span></code> なら 1 番目と 4 番目です。省略すると全物性を使います。</p></td>
 </tr>
 </tbody>
 </table>
-</section>
-<section id="id10">
-<h3>使用例<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">ai_tool_bomp</span>
-<span class="n">ai_tool_bomp</span><span class="o">.</span><span class="n">BOMP</span><span class="p">(</span>
-    <span class="n">input_file</span> <span class="o">=</span> <span class="s2">&quot;candidates.csv&quot;</span><span class="p">,</span>
-    <span class="n">output_file</span> <span class="o">=</span> <span class="s2">&quot;proposals.csv&quot;</span><span class="p">,</span>
-    <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
-    <span class="n">physbo_score</span> <span class="o">=</span> <span class="s2">&quot;EI&quot;</span><span class="p">,</span>
-    <span class="n">minimization</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="n">process_X</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
-    <span class="n">output_res</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="n">training_res</span> <span class="o">=</span> <span class="kc">False</span>
-<span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">()</span>
-</pre></div>
-</div>
-<hr class="docutils" />
-</section>
-</section>
-<section id="combi">
-<span id="id11"></span><h2><a class="toc-backref" href="#id59" role="doc-backlink">COMBI：組成スプレッド探索</a><a class="headerlink" href="#combi" title="Link to this heading"></a></h2>
-<section id="id12">
-<h3>概要<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">ai_tool_combi.py</span></code> はCOMBI（Combinatorial）法を実装したモジュールです．
-ベイズ最適化で最良の組成点をまず決定し，その組成を起点として指定した元素ペア間で組成を連続的に変化させた候補群（組成スプレッド）を提案し，その中で最もポテンシャルの高い元素ペアも提案します．
-コンビナトリアル実験に適した手法です．</p>
-</section>
-<section id="id13">
-<h3>引数<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
+<p><strong>一部の物性値が得られていない場合</strong></p>
+<p>対象物性が複数ある場合、学習に使う測定値と再提案する候補を別々に設定できます。対応する手法の表にも引数を記載しています。具体例は <a class="reference internal" href="objectives.html"><span class="doc">探索に使う物性を選ぶ</span></a> を参照してください。</p>
+<table class="nimo-arguments docutils align-default">
 <colgroup>
-<col style="width: 25.0%" />
-<col style="width: 15.0%" />
-<col style="width: 60.0%" />
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
 </colgroup>
 <thead>
-<tr class="row-odd"><th class="head"><p>引数名</p></th>
-<th class="head"><p>型</p></th>
-<th class="head"><p>説明</p></th>
+<tr class="row-odd"><th class="head"><p>引数</p></th>
+<th class="head"><p>必須・既定値</p></th>
+<th class="head"><p>指定方法</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>実験条件ファイルのパス</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">partial_observations</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> なら、ほかの対象物性が未測定でも、その物性の測定値を学習に使います。</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>提案ファイルのパス</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code></p></td>
-<td><p>int</p></td>
-<td><p>目的関数の個数</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num_proposals</span></code></p></td>
-<td><p>int</p></td>
-<td><p>1サイクルで提案する実験条件の数（組成スプレッドの分割数）</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">physbo_score</span></code></p></td>
-<td><p>str</p></td>
-<td><p>獲得関数．<code class="docutils literal notranslate"><span class="pre">'TS'</span></code> ， <code class="docutils literal notranslate"><span class="pre">'EI'</span></code> ， <code class="docutils literal notranslate"><span class="pre">'PI'</span></code> ， <code class="docutils literal notranslate"><span class="pre">'RE'</span></code> から選択</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">minimization</span></code></p></td>
-<td><p>bool</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> の場合，最小化問題として扱う．<code class="docutils literal notranslate"><span class="pre">None</span></code> の場合は <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">combi_ranges</span></code></p></td>
-<td><p>list</p></td>
-<td><p>各元素の組成範囲 <code class="docutils literal notranslate"><span class="pre">[[最小値,</span> <span class="pre">最大値],</span> <span class="pre">...]</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">spread_elements</span></code></p></td>
-<td><p>list</p></td>
-<td><p>組成スプレッドを行う元素ペアのインデックスリスト <code class="docutils literal notranslate"><span class="pre">[[i,</span> <span class="pre">j],</span> <span class="pre">...]</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">repropose_partial</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>対象物性の一部だけが測定済みの候補も提案されます。<code class="docutils literal notranslate"><span class="pre">False</span></code> なら対象物性がすべて未測定の候補に限ります。</p></td>
 </tr>
 </tbody>
 </table>
-</section>
-<section id="id14">
-<h3>ライセンスと引用<a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
-<p>COMBIを使用した際は，以下の文献を引用してください．</p>
-<p>Ryo Toyama, Ryo Tamura, Shoichi Matsuda, Yuma Iwasaki, and Yuya Sakuraba,
-Autonomous closed-loop exploration of composition-spread films for the anomalous Hall effect,
-npj Computational Materials 11, 329 (2025).
-Available from <a class="reference external" href="https://www.nature.com/articles/s41524-025-01828-7">https://www.nature.com/articles/s41524-025-01828-7</a>.</p>
-</section>
-<section id="id15">
-<h3>使用例<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">ai_tool_combi</span>
-<span class="n">ai_tool_combi</span><span class="o">.</span><span class="n">COMBI</span><span class="p">(</span>
-    <span class="n">input_file</span> <span class="o">=</span> <span class="s2">&quot;candidates.csv&quot;</span><span class="p">,</span>
-    <span class="n">output_file</span> <span class="o">=</span> <span class="s2">&quot;proposals.csv&quot;</span><span class="p">,</span>
-    <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span>
-    <span class="n">physbo_score</span> <span class="o">=</span> <span class="s2">&quot;EI&quot;</span><span class="p">,</span>
-    <span class="n">minimization</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="n">combi_ranges</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">]],</span>
-    <span class="n">spread_elements</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">]]</span>
-<span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">()</span>
-</pre></div>
-</div>
-<hr class="docutils" />
-</section>
-</section>
-<section id="doe">
-<span id="id16"></span><h2><a class="toc-backref" href="#id60" role="doc-backlink">DOE：実験計画法</a><a class="headerlink" href="#doe" title="Link to this heading"></a></h2>
-<section id="id17">
-<h3>概要<a class="headerlink" href="#id17" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">ai_tool_doe.py</span></code> は実験計画法（Design of Experiments）に基づくモジュールです．
-既存の観測点との距離や行列式を基準として，探索空間を均一にカバーする実験条件を選択します．
-<code class="docutils literal notranslate"><span class="pre">greedy</span></code> ， <code class="docutils literal notranslate"><span class="pre">distance</span></code> ， <code class="docutils literal notranslate"><span class="pre">d_optimal</span></code> ， <code class="docutils literal notranslate"><span class="pre">lhs</span></code> の4つのモードを選択できます．</p>
-</section>
-<section id="id18">
-<h3>引数<a class="headerlink" href="#id18" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 15.0%" />
-<col style="width: 60.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>引数名</p></th>
-<th class="head"><p>型</p></th>
-<th class="head"><p>説明</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>実験条件ファイルのパス</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>提案ファイルのパス</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code></p></td>
-<td><p>int</p></td>
-<td><p>目的関数の個数</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num_proposals</span></code></p></td>
-<td><p>int</p></td>
-<td><p>1サイクルで提案する実験条件の数</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code></p></td>
-<td><p>str</p></td>
-<td><p>サンプリングモード．<code class="docutils literal notranslate"><span class="pre">'greedy'</span></code> ， <code class="docutils literal notranslate"><span class="pre">'distance'</span></code> ， <code class="docutils literal notranslate"><span class="pre">'d_optimal'</span></code> ， <code class="docutils literal notranslate"><span class="pre">'lhs'</span></code> から選択．<code class="docutils literal notranslate"><span class="pre">None</span></code> の場合は <code class="docutils literal notranslate"><span class="pre">'distance'</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_iter</span></code></p></td>
-<td><p>int</p></td>
-<td><p>交換法（Exchange Algorithm）の反復回数．<code class="docutils literal notranslate"><span class="pre">None</span></code> の場合は <code class="docutils literal notranslate"><span class="pre">1000</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="id19">
-<h3>使用例<a class="headerlink" href="#id19" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">ai_tool_doe</span>
-<span class="n">ai_tool_doe</span><span class="o">.</span><span class="n">DOE</span><span class="p">(</span>
-    <span class="n">input_file</span> <span class="o">=</span> <span class="s2">&quot;candidates.csv&quot;</span><span class="p">,</span>
-    <span class="n">output_file</span> <span class="o">=</span> <span class="s2">&quot;proposals.csv&quot;</span><span class="p">,</span>
-    <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
-    <span class="n">mode</span> <span class="o">=</span> <span class="s2">&quot;distance&quot;</span><span class="p">,</span>
-    <span class="n">max_iter</span> <span class="o">=</span> <span class="mi">1000</span>
-<span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">()</span>
-</pre></div>
-</div>
-<hr class="docutils" />
-</section>
-</section>
-<section id="es">
-<span id="id20"></span><h2><a class="toc-backref" href="#id61" role="doc-backlink">ES：網羅的探索</a><a class="headerlink" href="#es" title="Link to this heading"></a></h2>
-<section id="id21">
-<h3>概要<a class="headerlink" href="#id21" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">ai_tool_es.py</span></code> は網羅的探索（Exhaustive Search）を実装したモジュールです．
-実験条件ファイルの上から順に <code class="docutils literal notranslate"><span class="pre">num_proposals</span></code> 件を提案します．
-全候補を順番に実験したい場合や，候補数が少ない場合に使用します．</p>
-</section>
-<section id="id22">
-<h3>引数<a class="headerlink" href="#id22" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 15.0%" />
-<col style="width: 60.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>引数名</p></th>
-<th class="head"><p>型</p></th>
-<th class="head"><p>説明</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>実験条件ファイルのパス</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>提案ファイルのパス</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code></p></td>
-<td><p>int</p></td>
-<td><p>目的関数の個数</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num_proposals</span></code></p></td>
-<td><p>int</p></td>
-<td><p>1サイクルで提案する実験条件の数</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="id23">
-<h3>使用例<a class="headerlink" href="#id23" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">ai_tool_es</span>
-<span class="n">ai_tool_es</span><span class="o">.</span><span class="n">ES</span><span class="p">(</span>
-    <span class="n">input_file</span> <span class="o">=</span> <span class="s2">&quot;candidates.csv&quot;</span><span class="p">,</span>
-    <span class="n">output_file</span> <span class="o">=</span> <span class="s2">&quot;proposals.csv&quot;</span><span class="p">,</span>
-    <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span>
-<span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">()</span>
-</pre></div>
-</div>
-<hr class="docutils" />
-</section>
-</section>
-<section id="llmep-llm">
-<span id="llmep"></span><h2><a class="toc-backref" href="#id62" role="doc-backlink">LLMEP：LLMによる実験提案</a><a class="headerlink" href="#llmep-llm" title="Link to this heading"></a></h2>
-<section id="id24">
-<h3>概要<a class="headerlink" href="#id24" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">ai_tool_llmep.py</span></code> はLarge Language Model（LLM）を用いた実験提案モジュール(LLM-based Experimental Planner)です．</p>
-<p>候補リストと実験背景をMarkdown形式のプロンプトとして入力し，LLMが複数の独立した探索戦略を実行・多数決により最終提案を決定します．
-目的関数は数値に限らず，相名・結晶構造・テキストなどのカテゴリ変数にも対応しており，状態図作成・物性最適化・プロセス探索など幅広い問題に適用できます．</p>
-</section>
-<section id="id25">
-<h3>引数<a class="headerlink" href="#id25" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 15.0%" />
-<col style="width: 60.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>引数名</p></th>
-<th class="head"><p>型</p></th>
-<th class="head"><p>説明</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>実験条件ファイルのパス（CSV形式，右端の <code class="docutils literal notranslate"><span class="pre">num_objectives</span></code> 列が目的関数）</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>提案ファイルのパス</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code></p></td>
-<td><p>int</p></td>
-<td><p>目的関数の個数</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num_proposals</span></code></p></td>
-<td><p>int</p></td>
-<td><p>1サイクルで提案する実験条件の数</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">prompt_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>実験背景を記述したMarkdownファイルのパス</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">system_prompt_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>LLMの役割設定を記述したMarkdownファイルのパス</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model</span></code></p></td>
-<td><p>str</p></td>
-<td><p>使用するAnthropicモデルのID</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num_runs</span></code></p></td>
-<td><p>int</p></td>
-<td><p>独立した選択ランの回数（多数決に使用，デフォルト: <code class="docutils literal notranslate"><span class="pre">10</span></code>）</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">log_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>選択過程のログを保存するMarkdownファイルのパス（省略可）</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">api_key</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Anthropic APIキー</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_tokens</span></code></p></td>
-<td><p>int</p></td>
-<td><p>LLMレスポンスの最大トークン数（デフォルト: <code class="docutils literal notranslate"><span class="pre">8192</span></code>）</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="id26">
-<h3>入力ファイル形式<a class="headerlink" href="#id26" title="Link to this heading"></a></h3>
-<p>CSVファイルの右端 <code class="docutils literal notranslate"><span class="pre">num_objectives</span></code> 列が目的関数，それ以外が説明変数として扱われます．
-説明変数・目的関数ともに数値・カテゴリ・テキストが使用可能です．
-未測定の行は目的関数列を空欄にしてください．</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Co,Al,Ge,phase
-0.5,0.25,0.25,B2 CoAl(Ge)
-0.5,0.0,0.5,
-0.8,0.0,0.2,
-</pre></div>
-</div>
-</section>
-<section id="id27">
-<h3>依存パッケージ<a class="headerlink" href="#id27" title="Link to this heading"></a></h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>anthropic<span class="w"> </span>numpy
-</pre></div>
-</div>
-</section>
-<section id="id28">
-<h3>プロンプトファイル<a class="headerlink" href="#id28" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">prompt_file</span></code> には実験の背景・目的・制約条件を自由に記述します．
-候補テーブルはコードが自動で挿入するため，プロンプトに含める必要はありません．</p>
-<p><strong>状態図作成の例</strong> (<code class="docutils literal notranslate"><span class="pre">prompt.md</span></code>)</p>
-<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span>We want to construct a ternary phase diagram of the Co-Al-Ge system at 900 degC.
-Select 8 compositions for the next round of experiments.
-</pre></div>
-</div>
-<p><strong>物性最適化の例</strong> (<code class="docutils literal notranslate"><span class="pre">prompt.md</span></code>)</p>
-<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span>We are searching for superconducting materials with high critical temperature (Tc).
-The <span class="sb">`Tc`</span> column shows the measured critical temperature in Kelvin. Higher Tc is better.
-Select 8 candidates likely to have high Tc, balancing exploitation and exploration.
-</pre></div>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">system_prompt_file</span></code> にはLLMの専門家役割を記述します．</p>
-<p><strong>状態図作成の例</strong> (<code class="docutils literal notranslate"><span class="pre">system.md</span></code>)</p>
-<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span>You are an expert materials scientist specializing in alloy phase diagram construction.
-Your task is to select the most informative experimental compositions from a candidate list
-to efficiently map an unknown phase diagram.
-</pre></div>
-</div>
-</section>
-<section id="id29">
-<h3>使用例<a class="headerlink" href="#id29" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">ai_tool_llmep</span>
-<span class="n">ai_tool_llmep</span><span class="o">.</span><span class="n">LLMEP</span><span class="p">(</span>
-    <span class="n">input_file</span>         <span class="o">=</span> <span class="s2">&quot;candidates.csv&quot;</span><span class="p">,</span>
-    <span class="n">output_file</span>        <span class="o">=</span> <span class="s2">&quot;proposals.csv&quot;</span><span class="p">,</span>
-    <span class="n">num_objectives</span>     <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">num_proposals</span>      <span class="o">=</span> <span class="mi">8</span><span class="p">,</span>
-    <span class="n">prompt_file</span>        <span class="o">=</span> <span class="s2">&quot;prompt.md&quot;</span><span class="p">,</span>
-    <span class="n">system_prompt_file</span> <span class="o">=</span> <span class="s2">&quot;system.md&quot;</span><span class="p">,</span>
-    <span class="n">model</span>              <span class="o">=</span> <span class="s2">&quot;claude-opus-4-6&quot;</span><span class="p">,</span>
-    <span class="n">num_runs</span>           <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
-    <span class="n">log_file</span>           <span class="o">=</span> <span class="s2">&quot;log.md&quot;</span><span class="p">,</span>
-    <span class="n">api_key</span>            <span class="o">=</span> <span class="s2">&quot;your-api-key-here&quot;</span><span class="p">,</span>
-<span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">()</span>
-</pre></div>
-</div>
-<hr class="docutils" />
-</section>
-</section>
-<section id="nts">
-<span id="id30"></span><h2><a class="toc-backref" href="#id63" role="doc-backlink">NTS：閾値ベースサンプリング</a><a class="headerlink" href="#nts" title="Link to this heading"></a></h2>
-<section id="id31">
-<h3>概要<a class="headerlink" href="#id31" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">ai_tool_nts.py</span></code> はNTS（Nested Thompson Sampling）を実装したモジュールです．
-観測済みの目的関数の最大値に基づいた閾値を設定し，その閾値を超える確率が高い候補を優先的に選択します．
-<code class="docutils literal notranslate"><span class="pre">sample_mode</span></code> により閾値の厳しさを調整できます．</p>
-</section>
-<section id="id32">
-<h3>引数<a class="headerlink" href="#id32" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 15.0%" />
-<col style="width: 60.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>引数名</p></th>
-<th class="head"><p>型</p></th>
-<th class="head"><p>説明</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>実験条件ファイルのパス</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>提案ファイルのパス</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code></p></td>
-<td><p>int</p></td>
-<td><p>目的関数の個数（現在は1のみ対応）</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num_proposals</span></code></p></td>
-<td><p>int</p></td>
-<td><p>1サイクルで提案する実験条件の数</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sample_mode</span></code></p></td>
-<td><p>str</p></td>
-<td><p>閾値スケールのモード．<code class="docutils literal notranslate"><span class="pre">'aggressive'</span></code> （0.99）， <code class="docutils literal notranslate"><span class="pre">'moderate'</span></code> （0.95）， <code class="docutils literal notranslate"><span class="pre">'conservative'</span></code> （0.9）から選択</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">minimization</span></code></p></td>
-<td><p>bool</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> の場合，最小化問題として扱う．<code class="docutils literal notranslate"><span class="pre">None</span></code> の場合は <code class="docutils literal notranslate"><span class="pre">False</span></code> （最大化）</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">use_dpp</span></code></p></td>
-<td><p>bool</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> の場合，DPPを用いてバッチ内の多様性を考慮する</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">re_seed</span></code></p></td>
-<td><p>int</p></td>
-<td><p>乱数シード</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">output_res</span></code></p></td>
-<td><p>bool</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> の場合，予測値・分散・獲得関数値を <code class="docutils literal notranslate"><span class="pre">output_res.csv</span></code> に出力する</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="id33">
-<h3>使用例<a class="headerlink" href="#id33" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">ai_tool_nts</span>
-<span class="n">ai_tool_nts</span><span class="o">.</span><span class="n">NTS</span><span class="p">(</span>
-    <span class="n">input_file</span> <span class="o">=</span> <span class="s2">&quot;candidates.csv&quot;</span><span class="p">,</span>
-    <span class="n">output_file</span> <span class="o">=</span> <span class="s2">&quot;proposals.csv&quot;</span><span class="p">,</span>
-    <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
-    <span class="n">sample_mode</span> <span class="o">=</span> <span class="s2">&quot;moderate&quot;</span><span class="p">,</span>
-    <span class="n">minimization</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="n">use_dpp</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="n">re_seed</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
-    <span class="n">output_res</span> <span class="o">=</span> <span class="kc">False</span>
-<span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">()</span>
-</pre></div>
-</div>
-<hr class="docutils" />
-</section>
-</section>
-<section id="pdc">
-<span id="id34"></span><h2><a class="toc-backref" href="#id64" role="doc-backlink">PDC：相図作成</a><a class="headerlink" href="#pdc" title="Link to this heading"></a></h2>
-<section id="id35">
-<h3>概要<a class="headerlink" href="#id35" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">ai_tool_pdc.py</span></code> は相図作成効率化（Phase Diagram Construction）のためのモジュールです．
-ラベル伝播法（Label Propagation / Label Spreading）を用いて各実験条件の相を予測し，
-不確実性の高い領域を優先的に探索することで，効率的な相図作成を実現します．</p>
-</section>
-<section id="id36">
-<h3>引数<a class="headerlink" href="#id36" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 15.0%" />
-<col style="width: 60.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>引数名</p></th>
-<th class="head"><p>型</p></th>
-<th class="head"><p>説明</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>実験条件ファイルのパス</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>提案ファイルのパス</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code></p></td>
-<td><p>int</p></td>
-<td><p>目的関数の個数（相ラベルの列数）．PDCでは <code class="docutils literal notranslate"><span class="pre">1</span></code> のみ指定可能</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num_proposals</span></code></p></td>
-<td><p>int</p></td>
-<td><p>1サイクルで提案する実験条件の数</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pdc_estimation</span></code></p></td>
-<td><p>str</p></td>
-<td><p>相推定アルゴリズム．<code class="docutils literal notranslate"><span class="pre">'LP'</span></code> （Label Propagation）または <code class="docutils literal notranslate"><span class="pre">'LS'</span></code> （Label Spreading）．<code class="docutils literal notranslate"><span class="pre">None</span></code> の場合は <code class="docutils literal notranslate"><span class="pre">'LP'</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pdc_sampling</span></code></p></td>
-<td><p>str</p></td>
-<td><p>サンプリング戦略．<code class="docutils literal notranslate"><span class="pre">'LC'</span></code> （Least Confidence）， <code class="docutils literal notranslate"><span class="pre">'MS'</span></code> （Margin Sampling）， <code class="docutils literal notranslate"><span class="pre">'EA'</span></code> （Entropy）から選択．<code class="docutils literal notranslate"><span class="pre">None</span></code> の場合は <code class="docutils literal notranslate"><span class="pre">'LC'</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">output_res</span></code></p></td>
-<td><p>bool</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> の場合，各相の予測確率を <code class="docutils literal notranslate"><span class="pre">output_res.csv</span></code> に出力する</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="id37">
-<h3>ライセンスと引用<a class="headerlink" href="#id37" title="Link to this heading"></a></h3>
-<p>ライセンス：MIT</p>
-<p>PDCを使用した際は，以下の文献を引用してください．</p>
-<p>Kei Terayama, Ryo Tamura, Yoshitaro Nose, Hidenori Hiramatsu, Hideo Hosono, Yasushi Okuno, and Koji Tsuda,
-Efficient construction method for phase diagrams using uncertainty sampling,
-Physical Review Materials 3, 033802 (2019).
-Available from <a class="reference external" href="https://journals.aps.org/prmaterials/abstract/10.1103/PhysRevMaterials.3.033802">https://journals.aps.org/prmaterials/abstract/10.1103/PhysRevMaterials.3.033802</a>.</p>
-<p>Ryo Tamura, Guillaume Deffrennes, Kwangsik Han, Taichi Abe, Haruhiko Morito, Yasuyuki Nakamura, Masanobu Naito, Ryoji Katsube, Yoshitaro Nose, and Kei Terayama,
-Machine-learning-based phase diagram construction for high-throughput batch experiments,
-Science and Technology of Advanced Materials: Methods 2, 153-161 (2022).
-Available from <a class="reference external" href="https://www.tandfonline.com/doi/full/10.1080/27660400.2022.2076548">https://www.tandfonline.com/doi/full/10.1080/27660400.2022.2076548</a>.</p>
-</section>
-<section id="id38">
-<h3>使用例<a class="headerlink" href="#id38" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">ai_tool_pdc</span>
-<span class="n">ai_tool_pdc</span><span class="o">.</span><span class="n">PDC</span><span class="p">(</span>
-    <span class="n">input_file</span> <span class="o">=</span> <span class="s2">&quot;candidates.csv&quot;</span><span class="p">,</span>
-    <span class="n">output_file</span> <span class="o">=</span> <span class="s2">&quot;proposals.csv&quot;</span><span class="p">,</span>
-    <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
-    <span class="n">pdc_estimation</span> <span class="o">=</span> <span class="s2">&quot;LP&quot;</span><span class="p">,</span>
-    <span class="n">pdc_sampling</span> <span class="o">=</span> <span class="s2">&quot;LC&quot;</span><span class="p">,</span>
-    <span class="n">output_res</span> <span class="o">=</span> <span class="kc">False</span>
-<span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">()</span>
-</pre></div>
-</div>
-<hr class="docutils" />
-</section>
-</section>
-<section id="physbo">
-<span id="id39"></span><h2><a class="toc-backref" href="#id65" role="doc-backlink">PHYSBO：ベイズ最適化</a><a class="headerlink" href="#physbo" title="Link to this heading"></a></h2>
-<section id="id40">
-<h3>概要<a class="headerlink" href="#id40" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">ai_tool_physbo.py</span></code> はPHYSBOパッケージを用いたベイズ最適化モジュールです．
-単目的・多目的最適化の両方に対応しています．
-獲得関数として TS（Thompson Sampling），EI（Expected Improvement），PI（Probability of Improvement）を選択できます．</p>
-</section>
-<section id="id41">
-<h3>引数<a class="headerlink" href="#id41" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 15.0%" />
-<col style="width: 60.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>引数名</p></th>
-<th class="head"><p>型</p></th>
-<th class="head"><p>説明</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>実験条件ファイルのパス</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>提案ファイルのパス</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code></p></td>
-<td><p>int</p></td>
-<td><p>目的関数の個数</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num_proposals</span></code></p></td>
-<td><p>int</p></td>
-<td><p>1サイクルで提案する実験条件の数</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">physbo_score</span></code></p></td>
-<td><p>str</p></td>
-<td><p>獲得関数．単目的の場合は <code class="docutils literal notranslate"><span class="pre">'TS'</span></code> ， <code class="docutils literal notranslate"><span class="pre">'EI'</span></code> ， <code class="docutils literal notranslate"><span class="pre">'PI'</span></code> から選択．多目的の場合は <code class="docutils literal notranslate"><span class="pre">'TS'</span></code> ， <code class="docutils literal notranslate"><span class="pre">'HVPI'</span></code> ， <code class="docutils literal notranslate"><span class="pre">'EHVI'</span></code> から選択．<code class="docutils literal notranslate"><span class="pre">None</span></code> の場合，単目的は <code class="docutils literal notranslate"><span class="pre">'EI'</span></code> ，多目的は <code class="docutils literal notranslate"><span class="pre">'TS'</span></code> が使用される</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">minimization</span></code></p></td>
-<td><p>bool</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> の場合，最小化問題として扱う．<code class="docutils literal notranslate"><span class="pre">None</span></code> の場合は <code class="docutils literal notranslate"><span class="pre">False</span></code> （最大化）</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">output_res</span></code></p></td>
-<td><p>bool</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> の場合，予測値・分散・獲得関数値を <code class="docutils literal notranslate"><span class="pre">output_res.csv</span></code> に出力する</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">training_res</span></code></p></td>
-<td><p>bool</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> の場合，学習データの予測結果を <code class="docutils literal notranslate"><span class="pre">training_res.csv</span></code> に出力する</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="id42">
-<h3>ライセンスと引用<a class="headerlink" href="#id42" title="Link to this heading"></a></h3>
-<p>ライセンス：Mozilla Public License version 2.0 (MPL v2)</p>
-<p>PHYSBOを使用した際は，以下の文献を引用してください．</p>
-<p>Yuichi Motoyama, Ryo Tamura, Kazuyoshi Yoshimi, Kei Terayama, Tsuyoshi Ueno, and Koji Tsuda,
-Bayesian optimization package: PHYSBO,
-Computer Physics Communications 278, 108405 (2022).
-Available from <a class="reference external" href="https://www.sciencedirect.com/science/article/pii/S0010465522001242?via%3Dihub">https://www.sciencedirect.com/science/article/pii/S0010465522001242?via%3Dihub</a>.</p>
-</section>
-<section id="id43">
-<h3>使用例<a class="headerlink" href="#id43" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">ai_tool_physbo</span>
-<span class="n">ai_tool_physbo</span><span class="o">.</span><span class="n">PHYSBO</span><span class="p">(</span>
-    <span class="n">input_file</span> <span class="o">=</span> <span class="s2">&quot;candidates.csv&quot;</span><span class="p">,</span>
-    <span class="n">output_file</span> <span class="o">=</span> <span class="s2">&quot;proposals.csv&quot;</span><span class="p">,</span>
-    <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
-    <span class="n">physbo_score</span> <span class="o">=</span> <span class="s2">&quot;EI&quot;</span><span class="p">,</span>
-    <span class="n">minimization</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="n">output_res</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="n">training_res</span> <span class="o">=</span> <span class="kc">False</span>
-<span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">()</span>
-</pre></div>
-</div>
-<hr class="docutils" />
-</section>
-</section>
-<section id="ptr">
-<span id="id44"></span><h2><a class="toc-backref" href="#id66" role="doc-backlink">PTR：目標範囲確率最大化</a><a class="headerlink" href="#ptr" title="Link to this heading"></a></h2>
-<section id="id45">
-<h3>概要<a class="headerlink" href="#id45" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">ai_tool_ptr.py</span></code> はPTR（Probability of Target Range）を実装したモジュールです．
-ガウス過程回帰で各目的関数を予測し，ユーザーが指定した目標範囲内に入る確率が最大となる実験条件を提案します．
-多目的最適化において，各目的関数に対して異なる目標範囲を設定できます．</p>
-</section>
-<section id="id46">
-<h3>引数<a class="headerlink" href="#id46" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 15.0%" />
-<col style="width: 60.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>引数名</p></th>
-<th class="head"><p>型</p></th>
-<th class="head"><p>説明</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>実験条件ファイルのパス</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>提案ファイルのパス</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code></p></td>
-<td><p>int</p></td>
-<td><p>目的関数の個数</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num_proposals</span></code></p></td>
-<td><p>int</p></td>
-<td><p>1サイクルで提案する実験条件の数</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ptr_ranges</span></code></p></td>
-<td><p>list</p></td>
-<td><p>各目的関数の目標範囲．<code class="docutils literal notranslate"><span class="pre">[[下限1,</span> <span class="pre">上限1],</span> <span class="pre">[下限2,</span> <span class="pre">上限2],</span> <span class="pre">...]</span></code> の形式．<code class="docutils literal notranslate"><span class="pre">'max'</span></code> ， <code class="docutils literal notranslate"><span class="pre">'min'</span></code> を指定すると観測済み最大・最小値が使用される</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_res</span></code></p></td>
-<td><p>bool</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> の場合，予測値・獲得関数値を <code class="docutils literal notranslate"><span class="pre">output_res.csv</span></code> に出力する</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="id47">
-<h3>ライセンスと引用<a class="headerlink" href="#id47" title="Link to this heading"></a></h3>
-<p>PTRを使用した際は，以下の文献を引用してください．</p>
-<p>Akira Takahashi, Kei Terayama, Yu Kumagai, Ryo Tamura, and Fumiyasu Oba,
-Fully autonomous materials screening methodology combining first-principles calculations, machine learning and high-performance computing system,
-Science and Technology of Advanced Materials: Methods 3, 1, 2261834 (2023).
-Available from <a class="reference external" href="https://www.tandfonline.com/doi/full/10.1080/27660400.2023.2261834">https://www.tandfonline.com/doi/full/10.1080/27660400.2023.2261834</a>.</p>
-</section>
-<section id="id48">
-<h3>使用例<a class="headerlink" href="#id48" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">ai_tool_ptr</span>
-<span class="n">ai_tool_ptr</span><span class="o">.</span><span class="n">PTR</span><span class="p">(</span>
-    <span class="n">input_file</span> <span class="o">=</span> <span class="s2">&quot;candidates.csv&quot;</span><span class="p">,</span>
-    <span class="n">output_file</span> <span class="o">=</span> <span class="s2">&quot;proposals.csv&quot;</span><span class="p">,</span>
-    <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
-    <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
-    <span class="n">ptr_ranges</span> <span class="o">=</span> <span class="p">[[</span><span class="mf">10.0</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]],</span>
-    <span class="n">output_res</span> <span class="o">=</span> <span class="kc">False</span>
-<span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">()</span>
-</pre></div>
-</div>
-<hr class="docutils" />
-</section>
+<p><code class="docutils literal notranslate"><span class="pre">partial_observations</span> <span class="pre">=</span> <span class="pre">True</span></code> で学習できるのは BLOX と PTR です。PHYSBO と BOMP の多目的探索では <code class="docutils literal notranslate"><span class="pre">False</span></code> のままにします。</p>
+<p>以下の表の既定値は、引数を省略したときに各手法が実際に使う値です。<code class="docutils literal notranslate"><span class="pre">output_res</span></code> と <code class="docutils literal notranslate"><span class="pre">training_res</span></code> は省略するとファイルを作成しません。<code class="docutils literal notranslate"><span class="pre">output_file</span> <span class="pre">=</span> <span class="pre">None</span></code> でも、診断ファイルやログは別途保存されることがあります。</p>
 </section>
 <section id="re">
-<span id="id49"></span><h2><a class="toc-backref" href="#id67" role="doc-backlink">RE：ランダム探索</a><a class="headerlink" href="#re" title="Link to this heading"></a></h2>
-<section id="id50">
-<h3>概要<a class="headerlink" href="#id50" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">ai_tool_re.py</span></code> はランダム探索（Random Exploration）を実装したモジュールです．
-未実験の候補の中からランダムに実験条件を選択します．
-初期探索や他の手法との比較ベースラインとして使用されます．</p>
-</section>
-<section id="id51">
-<h3>引数<a class="headerlink" href="#id51" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
+<span id="method-re"></span><span id="id3"></span><h2>RE　ランダム探索<a class="headerlink" href="#re" title="Link to this heading"></a></h2>
+<p>提案対象から重複なく無作為に選びます。測定値がまだないときの初期実験にも使えます。<code class="docutils literal notranslate"><span class="pre">process_X</span></code> を指定する場合、同じ条件で提案数を満たすグループが必要です。</p>
+<table class="nimo-arguments docutils align-default">
 <colgroup>
-<col style="width: 25.0%" />
-<col style="width: 15.0%" />
-<col style="width: 60.0%" />
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
 </colgroup>
 <thead>
-<tr class="row-odd"><th class="head"><p>引数名</p></th>
-<th class="head"><p>型</p></th>
-<th class="head"><p>説明</p></th>
+<tr class="row-odd"><th class="head"><p>引数</p></th>
+<th class="head"><p>必須・既定値</p></th>
+<th class="head"><p>指定方法</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>実験条件ファイル（candidates file）のパス</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">re_seed</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>乱数の種を整数で指定します。例では <code class="docutils literal notranslate"><span class="pre">7</span></code> を使います。</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>提案ファイル（proposals file）のパス</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">process_X</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0]</span></code> なら 1 列目の値をそろえ、<code class="docutils literal notranslate"><span class="pre">{0:</span> <span class="pre">100}</span></code> なら 100 に固定します。指定例は <a class="reference internal" href="#method-bomp"><span class="std std-ref">BOMP</span></a> を参照してください。</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code></p></td>
-<td><p>int</p></td>
-<td><p>目的関数の個数</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num_proposals</span></code></p></td>
-<td><p>int</p></td>
-<td><p>1サイクルで提案する実験条件の数</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">process_X</span></code></p></td>
-<td><p>list</p></td>
-<td><p>プロセスパラメータのインデックスリスト．<code class="docutils literal notranslate"><span class="pre">None</span></code> の場合は使用しない</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">re_seed</span></code></p></td>
-<td><p>int</p></td>
-<td><p>乱数シード．<code class="docutils literal notranslate"><span class="pre">None</span></code> の場合はシードを固定しない</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">repropose_partial</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>対象物性の一部だけが測定済みの候補も提案されます。<code class="docutils literal notranslate"><span class="pre">False</span></code> なら対象物性がすべて未測定の候補に限ります。</p></td>
 </tr>
 </tbody>
 </table>
-</section>
-<section id="id52">
-<h3>使用例<a class="headerlink" href="#id52" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">ai_tool_re</span>
-<span class="n">ai_tool_re</span><span class="o">.</span><span class="n">RE</span><span class="p">(</span>
-    <span class="n">input_file</span> <span class="o">=</span> <span class="s2">&quot;candidates.csv&quot;</span><span class="p">,</span>
-    <span class="n">output_file</span> <span class="o">=</span> <span class="s2">&quot;proposals.csv&quot;</span><span class="p">,</span>
-    <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
-    <span class="n">process_X</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">re_seed</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">()</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;RE&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">re_seed</span> <span class="o">=</span> <span class="mi">7</span><span class="p">)</span>
 </pre></div>
 </div>
-<hr class="docutils" />
 </section>
-</section>
-<section id="rsvm-svm">
-<span id="rsvm"></span><h2><a class="toc-backref" href="#id68" role="doc-backlink">RSVM：ランクSVM</a><a class="headerlink" href="#rsvm-svm" title="Link to this heading"></a></h2>
-<section id="id53">
-<h3>概要<a class="headerlink" href="#id53" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">ai_tool_rsvm.py</span></code> はランクSVM（Ranking Support Vector Machine）を実装したモジュールです．
-目的関数の絶対値ではなく，観測データの大小関係（ランク情報）を学習し，未観測データのスコアを予測して実験条件を選択します．
-<code class="docutils literal notranslate"><span class="pre">other_datasets</span></code> に外部データセットを追加することで，他の材料系のランク情報を転移学習的に活用できます．</p>
-</section>
-<section id="id54">
-<h3>引数<a class="headerlink" href="#id54" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
+<section id="doe">
+<span id="method-doe"></span><span id="id4"></span><h2>DOE　実験計画法<a class="headerlink" href="#doe" title="Link to this heading"></a></h2>
+<p>記述子空間に実験点を配置します。物性値の大小を使わないので、測定前にも使えます。例では点の入れ替えを行う <code class="docutils literal notranslate"><span class="pre">&quot;distance&quot;</span></code> を使います。</p>
+<table class="nimo-arguments docutils align-default">
 <colgroup>
-<col style="width: 25.0%" />
-<col style="width: 15.0%" />
-<col style="width: 60.0%" />
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
 </colgroup>
 <thead>
-<tr class="row-odd"><th class="head"><p>引数名</p></th>
-<th class="head"><p>型</p></th>
-<th class="head"><p>説明</p></th>
+<tr class="row-odd"><th class="head"><p>引数</p></th>
+<th class="head"><p>必須・既定値</p></th>
+<th class="head"><p>指定方法</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>実験条件ファイルのパス</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;distance&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;distance&quot;</span></code> は点間の最小距離を大きくし、<code class="docutils literal notranslate"><span class="pre">&quot;greedy&quot;</span></code> は既存の点から遠い候補を順に追加します。<code class="docutils literal notranslate"><span class="pre">&quot;d_optimal&quot;</span></code> は 2 次モデルの D 最適計画、<code class="docutils literal notranslate"><span class="pre">&quot;lhs&quot;</span></code> はラテン超方格法です。</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>提案ファイルのパス</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_iter</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1000</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;distance&quot;</span></code> と <code class="docutils literal notranslate"><span class="pre">&quot;d_optimal&quot;</span></code> で、選んだ候補の入れ替えを試す回数です。</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code></p></td>
-<td><p>int</p></td>
-<td><p>目的関数の個数</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">repropose_partial</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>対象物性の一部だけが測定済みの候補も提案されます。<code class="docutils literal notranslate"><span class="pre">False</span></code> なら対象物性がすべて未測定の候補に限ります。除外した部分観測の候補は既存の実験点として扱います。</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num_proposals</span></code></p></td>
-<td><p>int</p></td>
-<td><p>1サイクルで提案する実験条件の数</p></td>
+</tbody>
+</table>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;DOE&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">mode</span> <span class="o">=</span> <span class="s2">&quot;distance&quot;</span><span class="p">,</span>
+                       <span class="n">max_iter</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="es">
+<span id="method-es"></span><span id="id5"></span><h2>ES　網羅的探索<a class="headerlink" href="#es" title="Link to this heading"></a></h2>
+<p>候補表の上から順に提案します。残りが要求数より少ない場合は残りの候補だけを返します。部分観測の行が繰り返し選ばれる場合は、以下の設定を変更できます。</p>
+<table class="nimo-arguments docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>引数</p></th>
+<th class="head"><p>必須・既定値</p></th>
+<th class="head"><p>指定方法</p></th>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">other_datasets</span></code></p></td>
-<td><p>list</p></td>
-<td><p>転移学習に使用する外部データセットのパスリスト．使用しない場合は空リスト <code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">repropose_partial</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>対象物性の一部だけが測定済みの候補も提案されます。<code class="docutils literal notranslate"><span class="pre">False</span></code> なら対象物性がすべて未測定の候補に限ります。</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;ES&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="physbo">
+<span id="method-physbo"></span><span id="id6"></span><h2>PHYSBO　ベイズ最適化<a class="headerlink" href="#physbo" title="Link to this heading"></a></h2>
+<p>測定済みの物性値をもとに、次に実験する候補を選びます。学習には対象物性がすべてそろった行を使います。初期データがない場合は <a class="reference internal" href="#method-re"><span class="std std-ref">RE</span></a> や <a class="reference internal" href="#method-doe"><span class="std std-ref">DOE</span></a> を使います。多目的の例は <a class="reference internal" href="objectives.html"><span class="doc">探索に使う物性を選ぶ</span></a> を参照してください。</p>
+<table class="nimo-arguments docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>引数</p></th>
+<th class="head"><p>必須・既定値</p></th>
+<th class="head"><p>指定方法</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">physbo_score</span></code></p></td>
+<td><p>単目的 <code class="docutils literal notranslate"><span class="pre">&quot;EI&quot;</span></code> 、多目的 <code class="docutils literal notranslate"><span class="pre">&quot;TS&quot;</span></code></p></td>
+<td><p>単目的では <code class="docutils literal notranslate"><span class="pre">&quot;EI&quot;</span></code> （期待改善量）、<code class="docutils literal notranslate"><span class="pre">&quot;PI&quot;</span></code> （改善確率）、<code class="docutils literal notranslate"><span class="pre">&quot;TS&quot;</span></code> （トンプソンサンプリング）を選べます。多目的では <code class="docutils literal notranslate"><span class="pre">&quot;TS&quot;</span></code> 、<code class="docutils literal notranslate"><span class="pre">&quot;EHVI&quot;</span></code> 、<code class="docutils literal notranslate"><span class="pre">&quot;HVPI&quot;</span></code> を使えます。</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">minimization</span></code></p></td>
-<td><p>bool</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> の場合，最小化問題として扱う．<code class="docutils literal notranslate"><span class="pre">None</span></code> の場合は <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>デフォルトでは，物性値を最大化します．</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">output_res</span></code></p></td>
-<td><p>bool</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> の場合，予測スコアを <code class="docutils literal notranslate"><span class="pre">output_res.csv</span></code> に出力する</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">repropose_partial</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>対象物性の一部だけが測定済みの候補も提案されます。<code class="docutils literal notranslate"><span class="pre">False</span></code> なら対象物性がすべて未測定の候補に限ります。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_res</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> で予測値や評価結果を <code class="docutils literal notranslate"><span class="pre">output_res.csv</span></code> に保存します。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">training_res</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> で学習に使った候補の予測結果を <code class="docutils literal notranslate"><span class="pre">training_res.csv</span></code> に保存します。</p></td>
 </tr>
 </tbody>
 </table>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;PHYSBO&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">physbo_score</span> <span class="o">=</span> <span class="s2">&quot;EI&quot;</span><span class="p">,</span>
+                       <span class="n">minimization</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>PHYSBO を使用した際は、以下の文献を引用してください。</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://www.sciencedirect.com/science/article/pii/S0010465522001242?via%3Dihub">Bayesian optimization package: PHYSBO</a>.
+Yuichi Motoyama, Ryo Tamura, Kazuyoshi Yoshimi, Kei Terayama, Tsuyoshi Ueno, and Koji Tsuda.
+Computer Physics Communications 278, 108405 (2022).</p></li>
+<li><p><a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S0010465526003504">Update of PHYSBO: Improving usability and portability of Bayesian optimization for physics and materials research</a>.
+Yuichi Motoyama, Kazuyoshi Yoshimi, Tatsumi Aoyama, Kei Terayama, Koji Tsuda, and Ryo Tamura.
+Computer Physics Communications 329, 110368 (2026).</p></li>
+</ul>
 </section>
-<section id="id55">
-<h3>ライセンスと引用<a class="headerlink" href="#id55" title="Link to this heading"></a></h3>
-<p>RSVMを使用した際は，以下の文献を引用してください．</p>
-<p>Weilin Yuan, Yusuke Hibi, Ryo Tamura, Masato Sumita, Yasuyuki Nakamura, Masanobu Naito, and Koji Tsuda,
-Revealing factors influencing polymer degradation with rank-based machine learning,
-Patterns 4, 100846 (2023).
-Available from <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S2666389923002258">https://linkinghub.elsevier.com/retrieve/pii/S2666389923002258</a>.</p>
+<section id="bomp">
+<span id="method-bomp"></span><span id="id7"></span><h2>BOMP　プロセス条件を共有するベイズ最適化<a class="headerlink" href="#bomp" title="Link to this heading"></a></h2>
+<p>複数の試料を同じ温度や時間で処理するときに使います。例では 2 列目の記述子が共通の候補を 2 件選びます。対象物性がすべてそろった行で学習します。</p>
+<table class="nimo-arguments docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>引数</p></th>
+<th class="head"><p>必須・既定値</p></th>
+<th class="head"><p>指定方法</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">process_X</span></code></p></td>
+<td><p>2 件以上で必須</p></td>
+<td><p>記述子の列番号は 0 から数えます。辞書で指定すると、数値はその値に固定し、<code class="docutils literal notranslate"><span class="pre">None</span></code> はバッチ内で共通の値を探索します。列番号のリストでも指定できます。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">physbo_score</span></code></p></td>
+<td><p>単目的 <code class="docutils literal notranslate"><span class="pre">&quot;EI&quot;</span></code> 、多目的 <code class="docutils literal notranslate"><span class="pre">&quot;TS&quot;</span></code></p></td>
+<td><p>単目的では <code class="docutils literal notranslate"><span class="pre">&quot;EI&quot;</span></code> （期待改善量）、<code class="docutils literal notranslate"><span class="pre">&quot;PI&quot;</span></code> （改善確率）、<code class="docutils literal notranslate"><span class="pre">&quot;TS&quot;</span></code> （トンプソンサンプリング）を選べます。多目的では <code class="docutils literal notranslate"><span class="pre">&quot;TS&quot;</span></code> 、<code class="docutils literal notranslate"><span class="pre">&quot;EHVI&quot;</span></code> 、<code class="docutils literal notranslate"><span class="pre">&quot;HVPI&quot;</span></code> を使えます。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">minimization</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>デフォルトでは，物性値を最大化します．</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">repropose_partial</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>対象物性の一部だけが測定済みの候補も提案されます。<code class="docutils literal notranslate"><span class="pre">False</span></code> なら対象物性がすべて未測定の候補に限ります。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">output_res</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> で予測値や評価結果を <code class="docutils literal notranslate"><span class="pre">output_res.csv</span></code> に保存します。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">training_res</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> で学習に使った候補の予測結果を <code class="docutils literal notranslate"><span class="pre">training_res.csv</span></code> に保存します。</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;BOMP&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">process_X</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+</pre></div>
+</div>
+<p><strong>プロセス条件の指定例（BOMP・RE 共通）</strong></p>
+<p>候補表の記述子が「組成、温度、時間」の順に並んでいるとします。温度の列番号は 1、時間は 2 です。</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">process_X</span></code></p></th>
+<th class="head"><p>提案する実験条件</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">2]</span></code> または <code class="docutils literal notranslate"><span class="pre">{1:</span> <span class="pre">None,</span> <span class="pre">2:</span> <span class="pre">None}</span></code></p></td>
+<td><p>温度と時間を全試料でそろえます。両方の値を探索手法が選びます。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">{1:</span> <span class="pre">100,</span> <span class="pre">2:</span> <span class="pre">50}</span></code></p></td>
+<td><p>温度を 100、時間を 50 に固定し、組成を選びます。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">{1:</span> <span class="pre">100,</span> <span class="pre">2:</span> <span class="pre">None}</span></code></p></td>
+<td><p>温度を 100 に固定し、全試料に共通の時間と各試料の組成を選びます。</p></td>
+</tr>
+</tbody>
+</table>
+<p>例えば、<code class="docutils literal notranslate"><span class="pre">process_X</span> <span class="pre">=</span> <span class="pre">{1:</span> <span class="pre">100,</span> <span class="pre">2:</span> <span class="pre">None}</span></code> の場合、BOMP は次の手順で試料を選びます。</p>
+<ol class="arabic simple">
+<li><p>温度が 100 の候補を時間ごとに分け、提案数を満たせるグループを残します。</p></li>
+<li><p>残った候補の中から、獲得関数に基づいて PHYSBO が 1 件選びます。この候補の時間をバッチ全体で使います。</p></li>
+<li><p>温度と時間をそろえた候補の中から、PHYSBO が <code class="docutils literal notranslate"><span class="pre">num_proposals</span></code> 件の試料を選びます。</p></li>
+</ol>
+<p>RE では、最初に無作為に選んだ候補の時間をバッチ全体で使います。</p>
+<p>BOMP では、<strong>固定条件で絞り込むのは提案対象だけです。</strong>
+例えば、温度を 100 に固定しても、対象物性がすべて測定済みなら、温度が 80 や 120 のデータも学習に使います。</p>
+<p>固定値と候補表の数値の差が絶対値で <code class="docutils literal notranslate"><span class="pre">1e-10</span></code> 以下なら、一致とみなします。
+例えば、<code class="docutils literal notranslate"><span class="pre">0.1</span> <span class="pre">+</span> <span class="pre">0.2</span></code> を指定すると、候補表の <code class="docutils literal notranslate"><span class="pre">0.3</span></code> と一致します。提案には候補表の元の値を使います。</p>
+<p>指定した値や組み合わせが候補表にない場合や、
+同じ条件で提案できる候補が <code class="docutils literal notranslate"><span class="pre">num_proposals</span></code> 件に満たない場合は、<code class="docutils literal notranslate"><span class="pre">ValueError</span></code> が発生します。</p>
 </section>
-<section id="id56">
-<h3>使用例<a class="headerlink" href="#id56" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">ai_tool_rsvm</span>
-<span class="n">ai_tool_rsvm</span><span class="o">.</span><span class="n">RSVM</span><span class="p">(</span>
-    <span class="n">input_file</span> <span class="o">=</span> <span class="s2">&quot;candidates.csv&quot;</span><span class="p">,</span>
-    <span class="n">output_file</span> <span class="o">=</span> <span class="s2">&quot;proposals.csv&quot;</span><span class="p">,</span>
-    <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
-    <span class="n">other_datasets</span> <span class="o">=</span> <span class="p">[],</span>
-    <span class="n">minimization</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="n">output_res</span> <span class="o">=</span> <span class="kc">False</span>
-<span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">()</span>
+<section id="combi">
+<span id="method-combi"></span><span id="id8"></span><h2>COMBI　組成スプレッド探索<a class="headerlink" href="#combi" title="Link to this heading"></a></h2>
+<p>組成の合計を 100 として、2 元素の比率を変えた組成系列を生成します。例は 3 元系です。生成された組成の候補 ID は <code class="docutils literal notranslate"><span class="pre">-1</span></code> のため、<code class="docutils literal notranslate"><span class="pre">output_update</span></code> では登録できません。</p>
+<table class="nimo-arguments docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>引数</p></th>
+<th class="head"><p>必須・既定値</p></th>
+<th class="head"><p>指定方法</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num_proposals</span></code></p></td>
+<td><p>必須</p></td>
+<td><p>組成系列の点数です。2 以上の整数を指定します。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">combi_ranges</span></code></p></td>
+<td><p>必須</p></td>
+<td><p>元素ごとに組成の下限と上限を整数で指定します。<code class="docutils literal notranslate"><span class="pre">[[10,</span> <span class="pre">90]]</span> <span class="pre">*</span> <span class="pre">3</span></code> は 3 元素とも 10～90 の範囲です。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">spread_elements</span></code></p></td>
+<td><p>必須</p></td>
+<td><p>組成を変える元素の組を列番号のペアで指定します。<code class="docutils literal notranslate"><span class="pre">[[0,</span> <span class="pre">1]]</span></code> なら最初の 2 元素だけを変えます。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">physbo_score</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;EI&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;EI&quot;</span></code> 、<code class="docutils literal notranslate"><span class="pre">&quot;PI&quot;</span></code> 、<code class="docutils literal notranslate"><span class="pre">&quot;TS&quot;</span></code> は <a class="reference internal" href="#method-physbo"><span class="std std-ref">PHYSBO</span></a> と同じです。<code class="docutils literal notranslate"><span class="pre">&quot;RE&quot;</span></code> ではランダムに選びます。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">minimization</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>デフォルトでは，物性値を最大化します．</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;COMBI&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">combi_ranges</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">90</span><span class="p">]]</span> <span class="o">*</span> <span class="mi">3</span><span class="p">,</span>
+                       <span class="n">spread_elements</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]])</span>
+</pre></div>
+</div>
+<p>COMBI を使用した際は、以下の文献を引用してください。</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://www.nature.com/articles/s41524-025-01828-7">Autonomous closed-loop exploration of composition-spread films for the anomalous Hall effect</a>.
+Ryo Toyama, Ryo Tamura, Shoichi Matsuda, Yuma Iwasaki, and Yuya Sakuraba.
+npj Computational Materials 11, 329 (2025).</p></li>
+</ul>
+</section>
+<section id="blox">
+<span id="method-blox"></span><span id="id9"></span><h2>BLOX　物性の多様性を重視した無目的探索<a class="headerlink" href="#blox" title="Link to this heading"></a></h2>
+<p>物性空間での新規性（Stein novelty）をもとに、既存の試料と異なる性質をもつ試料を探します。比較のため、対象物性がすべてそろった行が少なくとも 1 行必要です。</p>
+<table class="nimo-arguments docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>引数</p></th>
+<th class="head"><p>必須・既定値</p></th>
+<th class="head"><p>指定方法</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">blox_batch_mode</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;fixed&quot;</span></code></p></td>
+<td><p><strong>複数の実験条件を一度に選ぶ場合</strong> （<code class="docutils literal notranslate"><span class="pre">num_proposals</span> <span class="pre">&gt;=</span> <span class="pre">2</span></code>）の学習方法を指定します。<code class="docutils literal notranslate"><span class="pre">&quot;fixed&quot;</span></code> は最初に一度だけ学習し、<code class="docutils literal notranslate"><span class="pre">&quot;refit&quot;</span></code> は 2 件目以降を選ぶ前に毎回再学習します。どちらも選んだ候補の予測値を使って新規性を更新します。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">partial_observations</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> なら、ほかの対象物性が未測定でも、その物性の測定値を学習に使います。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">repropose_partial</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>対象物性の一部だけが測定済みの候補も提案されます。<code class="docutils literal notranslate"><span class="pre">False</span></code> なら対象物性がすべて未測定の候補に限ります。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_res</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> で予測値や評価結果を <code class="docutils literal notranslate"><span class="pre">output_res.csv</span></code> に保存します。</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;BLOX&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">blox_batch_mode</span> <span class="o">=</span> <span class="s2">&quot;fixed&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>BLOX を使用した際は、以下の文献を引用してください。</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://pubs.rsc.org/en/content/articlelanding/2020/SC/d0sc00982b">Pushing property limits in materials discovery via boundless objective-free exploration</a>.
+Kei Terayama, Masato Sumita, Ryo Tamura, Daniel T. Payne, Mandeep K. Chahal, Shinsuke Ishihara, and Koji Tsuda.
+Chemical Science 11, 5959-5968 (2020).</p></li>
+</ul>
+</section>
+<section id="ptr">
+<span id="method-ptr"></span><span id="id10"></span><h2>PTR　目標範囲に入る確率による探索<a class="headerlink" href="#ptr" title="Link to this heading"></a></h2>
+<p>対象物性がすべて目標範囲に入る確率を評価します。例では 1 番目の物性は 0.3～0.8、2 番目は測定値の最小値～1.0 が目標です。各物性に学習データが必要です。部分観測の例は <a class="reference internal" href="objectives.html"><span class="doc">探索に使う物性を選ぶ</span></a> を参照してください。</p>
+<table class="nimo-arguments docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>引数</p></th>
+<th class="head"><p>必須・既定値</p></th>
+<th class="head"><p>指定方法</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ptr_ranges</span></code></p></td>
+<td><p>必須</p></td>
+<td><p>対象物性の順に <code class="docutils literal notranslate"><span class="pre">[下限,</span> <span class="pre">上限]</span></code> を並べます。<code class="docutils literal notranslate"><span class="pre">&quot;min&quot;</span></code> と <code class="docutils literal notranslate"><span class="pre">&quot;max&quot;</span></code> は各物性の学習データの最小値と最大値です。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">partial_observations</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> なら、ほかの対象物性が未測定でも、その物性の測定値を学習に使います。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">repropose_partial</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>対象物性の一部だけが測定済みの候補も提案されます。<code class="docutils literal notranslate"><span class="pre">False</span></code> なら対象物性がすべて未測定の候補に限ります。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_res</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> で予測値や評価結果を <code class="docutils literal notranslate"><span class="pre">output_res.csv</span></code> に保存します。</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;PTR&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">ptr_ranges</span> <span class="o">=</span> <span class="p">[[</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">],</span> <span class="p">[</span><span class="s2">&quot;min&quot;</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]])</span>
+</pre></div>
+</div>
+<p>PTR を使用した際は、以下の文献を引用してください。</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://www.tandfonline.com/doi/full/10.1080/27660400.2023.2261834">Fully autonomous materials screening methodology combining first-principles calculations, machine learning and high-performance computing system</a>.
+Akira Takahashi, Kei Terayama, Yu Kumagai, Ryo Tamura, and Fumiyasu Oba.
+Science and Technology of Advanced Materials: Methods 3, 1, 2261834 (2023).</p></li>
+</ul>
+</section>
+<section id="pdc">
+<span id="method-pdc"></span><span id="id11"></span><h2>PDC　相図作成<a class="headerlink" href="#pdc" title="Link to this heading"></a></h2>
+<p>数値の記述子と相ラベルから相境界を探索します。測定済みの相ラベルが 2 種類以上必要です。相ラベルには文字列も使えます。</p>
+<table class="nimo-arguments docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>引数</p></th>
+<th class="head"><p>必須・既定値</p></th>
+<th class="head"><p>指定方法</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pdc_estimation</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;LP&quot;</span></code></p></td>
+<td><p>相の推定に <code class="docutils literal notranslate"><span class="pre">&quot;LP&quot;</span></code> （Label Propagation）または <code class="docutils literal notranslate"><span class="pre">&quot;LS&quot;</span></code> （Label Spreading）を使います。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pdc_sampling</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;LC&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;LC&quot;</span></code> は最大の予測確率が低い点、<code class="docutils literal notranslate"><span class="pre">&quot;MS&quot;</span></code> は上位 2 相の確率差が小さい点、<code class="docutils literal notranslate"><span class="pre">&quot;EA&quot;</span></code> はエントロピーが大きい点を優先します。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">output_res</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> で相の予測結果を <code class="docutils literal notranslate"><span class="pre">output_res.csv</span></code> に、確率列と相ラベルの対応を <code class="docutils literal notranslate"><span class="pre">output_res_classes.csv</span></code> に保存します。</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;PDC&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">pdc_estimation</span> <span class="o">=</span> <span class="s2">&quot;LP&quot;</span><span class="p">,</span>
+                       <span class="n">pdc_sampling</span> <span class="o">=</span> <span class="s2">&quot;LC&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>PDC を使用した際は、以下の文献を引用してください。</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://journals.aps.org/prmaterials/abstract/10.1103/PhysRevMaterials.3.033802">Efficient construction method for phase diagrams using uncertainty sampling</a>.
+Kei Terayama, Ryo Tamura, Yoshitaro Nose, Hidenori Hiramatsu, Hideo Hosono, Yasushi Okuno, and Koji Tsuda.
+Physical Review Materials 3, 033802 (2019).</p></li>
+<li><p><a class="reference external" href="https://www.tandfonline.com/doi/full/10.1080/27660400.2022.2076548">Machine-learning-based phase diagram construction for high-throughput batch experiments</a>.
+Ryo Tamura, Guillaume Deffrennes, Kwangsik Han, Taichi Abe, Haruhiko Morito, Yasuyuki Nakamura, Masanobu Naito, Ryoji Katsube, Yoshitaro Nose, and Kei Terayama.
+Science and Technology of Advanced Materials: Methods 2, 153-161 (2022).</p></li>
+</ul>
+</section>
+<section id="bald">
+<span id="method-bald"></span><span id="id12"></span><h2>BALD　分類モデルの情報利得による探索<a class="headerlink" href="#bald" title="Link to this heading"></a></h2>
+<p>数値の記述子と 1 列のクラスラベルを使い、相互情報量が大きい候補から選びます。観測済みのクラスが 2 種類未満の場合はランダムに選びます。</p>
+<table class="nimo-arguments docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>引数</p></th>
+<th class="head"><p>必須・既定値</p></th>
+<th class="head"><p>指定方法</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bald_samples</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4096</span></code></p></td>
+<td><p>事後分布からのサンプル数です。2 以上の整数で指定します。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bald_lengthscale</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.25</span></code></p></td>
+<td><p>スケーリング後の記述子空間での動径基底関数（RBF）の幅です。正の数を指定します。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bald_prior_sd</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2.0</span></code></p></td>
+<td><p>モデルの重みに置く正規事前分布の標準偏差です。正の数を指定します。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bald_num_centers</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">21</span></code></p></td>
+<td><p>候補から選ぶ RBF の中心点数の上限です。正の整数で指定します。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bald_scaling</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;minmax&quot;</span></code></p></td>
+<td><p>記述子ごとに 0～1 に変換します。<code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code> で元の尺度を使います。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bald_seed</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>事後サンプリングとランダム探索に使う非負の整数です。<code class="docutils literal notranslate"><span class="pre">None</span></code> なら乱数の種を固定しません。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bald_log_file</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>診断用 JSON の保存先です。省略時は提案 CSV のパスに <code class="docutils literal notranslate"><span class="pre">.bald.json</span></code> を付けます。リスト出力では省略時に保存しません。</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;BALD&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">bald_samples</span> <span class="o">=</span> <span class="mi">4096</span><span class="p">,</span>
+                       <span class="n">bald_seed</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
+<section id="lse">
+<span id="method-lse"></span><span id="id13"></span><h2>LSE　しきい値を境にした領域推定<a class="headerlink" href="#lse" title="Link to this heading"></a></h2>
+<p>物性値がしきい値を超える領域を推定します。測定済みの行が 2 行以上必要です。例では 0.7 を中心に上下 0.05 の幅を設けます。</p>
+<table class="nimo-arguments docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>引数</p></th>
+<th class="head"><p>必須・既定値</p></th>
+<th class="head"><p>指定方法</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lse_threshold</span></code></p></td>
+<td><p>必須</p></td>
+<td><p>判定の基準値を元の物性値と同じ単位で指定します。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lse_epsilon</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>しきい値の周囲に設ける許容範囲の全幅です。正の数を指定します。省略時は自動で決まります。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">output_res</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> で予測値や評価結果を <code class="docutils literal notranslate"><span class="pre">output_res.csv</span></code> に保存します。保存先のパスも指定できます。</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;LSE&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">lse_threshold</span> <span class="o">=</span> <span class="mf">0.7</span><span class="p">,</span>
+                       <span class="n">lse_epsilon</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>LSE を使用した際は、以下の文献を引用してください。</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://arxiv.org/abs/2503.20272">An (ε,δ)-accurate level set estimation with a stopping criterion</a>.
+Hideaki Ishibashi, Kota Matsui, Kentaro Kutsukake, and Hideitsu Hino.
+arXiv:2503.20272 (2025).</p></li>
+</ul>
+</section>
+<section id="nts">
+<span id="method-nts"></span><span id="id14"></span><h2>NTS　しきい値を用いたサンプリング<a class="headerlink" href="#nts" title="Link to this heading"></a></h2>
+<p>トンプソンサンプリングで得た値がしきい値を超える頻度に応じて、次の実験条件を選びます。</p>
+<table class="nimo-arguments docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>引数</p></th>
+<th class="head"><p>必須・既定値</p></th>
+<th class="head"><p>指定方法</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sample_mode</span></code></p></td>
+<td><p>必須</p></td>
+<td><p>初期しきい値を決めます。<code class="docutils literal notranslate"><span class="pre">&quot;aggressive&quot;</span></code> 、<code class="docutils literal notranslate"><span class="pre">&quot;moderate&quot;</span></code> 、<code class="docutils literal notranslate"><span class="pre">&quot;conservative&quot;</span></code> の順に、学習値の 99、95、90 パーセンタイルを使います。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">minimization</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>デフォルトでは，物性値を最大化します．</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">output_res</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> で予測値や評価結果を <code class="docutils literal notranslate"><span class="pre">output_res.csv</span></code> に保存します。</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;NTS&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">sample_mode</span> <span class="o">=</span> <span class="s2">&quot;moderate&quot;</span><span class="p">,</span>
+                       <span class="n">minimization</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>NTS を使用した際は、以下の文献を引用してください。</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://www.nature.com/articles/s41524-026-02067-0">Collecting diverse near-optimal samples via nested Thompson sampling</a>.
+Ryosuke Shibukawa, Shoichi Matsuda, Kazuha Nakamura, Ryo Tamura, and Koji Tsuda.
+npj Computational Materials 12, 197 (2026).</p></li>
+</ul>
+</section>
+<section id="rsvm">
+<span id="rsvm-svm"></span><span id="method-rsvm"></span><h2>RSVM　ランキング学習<a class="headerlink" href="#rsvm" title="Link to this heading"></a></h2>
+<p>測定した物性値の大小関係を学習し、候補を順位付けします。手元の候補表だけで探索する場合は <code class="docutils literal notranslate"><span class="pre">other_datasets</span></code> を省略できます。
+測定値が異なる試料の組が 2 組以上必要です。例えば、物性値の異なる 3 試料があれば学習できます。</p>
+<table class="nimo-arguments docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>引数</p></th>
+<th class="head"><p>必須・既定値</p></th>
+<th class="head"><p>指定方法</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">other_datasets</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>追加学習用の CSV パスのリストです。例は <code class="docutils literal notranslate"><span class="pre">[&quot;past.csv&quot;]</span></code> です。記述子の並びをそろえ、末尾に対象物性を 1 列だけ置きます。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">minimization</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>デフォルトでは，物性値を最大化します．</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">output_res</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> で予測値や評価結果を <code class="docutils literal notranslate"><span class="pre">output_res.csv</span></code> に保存します。</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;RSVM&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">minimization</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>RSVM を使用した際は、以下の文献を引用してください。</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S2666389923002258">Revealing factors influencing polymer degradation with rank-based machine learning</a>.
+Weilin Yuan, Yusuke Hibi, Ryo Tamura, Masato Sumita, Yasuyuki Nakamura, Masanobu Naito, and Koji Tsuda.
+Patterns 4, 100846 (2023).</p></li>
+</ul>
+</section>
+<section id="slesa">
+<span id="method-slesa"></span><span id="id15"></span><h2>SLESA　逆温度を変えながら行う探索<a class="headerlink" href="#slesa" title="Link to this heading"></a></h2>
+<p>初回はランダムに選び、次回から逆温度を変えて探索します。
+初回の測定値の最大値と最小値を使って正規化するため、初回は 2 件以上を提案し、異なる測定値が必要です。
+探索中は <code class="docutils literal notranslate"><span class="pre">num_proposals</span></code> を変えずに使います。測定値を登録してから次の提案を行います。候補の行順と作業ディレクトリを保ち、探索ごとに別のディレクトリを使います。履歴は <code class="docutils literal notranslate"><span class="pre">slesa_log_index.csv</span></code> と <code class="docutils literal notranslate"><span class="pre">slesa_log_e.csv</span></code> に保存されます。</p>
+<table class="nimo-arguments docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>引数</p></th>
+<th class="head"><p>必須・既定値</p></th>
+<th class="head"><p>指定方法</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">slesa_beta_max</span></code></p></td>
+<td><p>必須</p></td>
+<td><p>逆温度の最大値です。例では <code class="docutils literal notranslate"><span class="pre">1.0</span></code> まで上げます。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">slesa_beta_num</span></code></p></td>
+<td><p>必須</p></td>
+<td><p>0 から最大値までの逆温度の段階数です。例では 5 段階に分けます。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">re_seed</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>初回のランダム探索に使う乱数の種を整数で指定します。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_res</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> で初回のランダム探索後、モデルの予測結果を <code class="docutils literal notranslate"><span class="pre">output_res.csv</span></code> に保存します。</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;SLESA&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">slesa_beta_max</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+                       <span class="n">slesa_beta_num</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span>
+                       <span class="n">re_seed</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="llmep">
+<span id="llmep-llm"></span><span id="method-llmep"></span><h2>LLMEP　言語モデルによる実験計画<a class="headerlink" href="#llmep" title="Link to this heading"></a></h2>
+<p>記述子と物性には文字列も使えます。候補表とプロンプトを Anthropic API に送信するため、送信できるデータか確認してください。ログには入力や応答が含まれます。実行ごとに新しいログ名と提案先を指定してください。</p>
+<p><strong>プロンプトとモデル</strong></p>
+<table class="nimo-arguments docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>引数</p></th>
+<th class="head"><p>必須・既定値</p></th>
+<th class="head"><p>指定方法</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">prompt_file</span></code></p></td>
+<td><p>必須</p></td>
+<td><p>探索目的と制約を書いたテキストファイルのパスです。候補表は自動で追加されます。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">system_prompt_file</span></code></p></td>
+<td><p>必須</p></td>
+<td><p>モデルの役割や回答方針を書いたファイルのパスです。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">llm_model</span></code></p></td>
+<td><p>必須</p></td>
+<td><p>使用する Anthropic のモデル ID です。例では環境変数 <code class="docutils literal notranslate"><span class="pre">NIMO_MODEL</span></code> から読み込みます。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">api_key</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>省略時は環境変数 <code class="docutils literal notranslate"><span class="pre">ANTHROPIC_API_KEY</span></code> を使います。</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>提案の集約と記録</strong></p>
+<table class="nimo-arguments docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>引数</p></th>
+<th class="head"><p>必須・既定値</p></th>
+<th class="head"><p>指定方法</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num_runs</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10</span></code></p></td>
+<td><p>1 回の応答で求める実験計画案の数です。各案に <code class="docutils literal notranslate"><span class="pre">num_proposals</span></code> 件を含め、複数案を投票で集約します。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">llmep_tie_seed</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>投票が同数になった場合に使う乱数の種です。非負の整数で指定します。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_tokens</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8192</span></code></p></td>
+<td><p>1 回の応答で生成するトークン数の上限です。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">log_file</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;log&quot;</span></code></p></td>
+<td><p>ログの保存先です。指定した名前に <code class="docutils literal notranslate"><span class="pre">.json</span></code> や <code class="docutils literal notranslate"><span class="pre">.attempt_1.json</span></code> を付けたファイルも作成します。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">repropose_partial</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>対象物性の一部だけが測定済みの候補も提案されます。<code class="docutils literal notranslate"><span class="pre">False</span></code> なら対象物性がすべて未測定の候補に限ります。</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Web 検索</strong></p>
+<table class="nimo-arguments docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>引数</p></th>
+<th class="head"><p>必須・既定値</p></th>
+<th class="head"><p>指定方法</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">use_web_search</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> にするとモデルが Web 検索を利用できます。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">web_search_tool_version</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;web_search_20250305&quot;</span></code></p></td>
+<td><p>Web 検索を有効にしたときに API に渡す検索ツールの識別子です。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_web_searches</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5</span></code></p></td>
+<td><p>Web 検索を有効にしたときの 1 リクエストあたりの検索回数の上限です。</p></td>
+</tr>
+</tbody>
+</table>
+<p>環境変数 <code class="docutils literal notranslate"><span class="pre">ANTHROPIC_API_KEY</span></code> と <code class="docutils literal notranslate"><span class="pre">NIMO_MODEL</span></code> を設定し、次の 2 ファイルを用意します。例では 2 件ずつの実験計画を 3 案生成し、投票で最終的な 2 件を選びます。</p>
+<div class="literal-block-wrapper docutils container" id="id16">
+<div class="code-block-caption"><span class="caption-text">prompt.md</span><a class="headerlink" href="#id16" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Select two samples to clarify the phase boundary at 900 degrees Celsius.
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id17">
+<div class="code-block-caption"><span class="caption-text">system.md</span><a class="headerlink" href="#id17" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>You are a materials scientist planning alloy phase diagram experiments.
+</pre></div>
+</div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">os</span>
+<span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;LLMEP&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">prompt_file</span> <span class="o">=</span> <span class="s2">&quot;prompt.md&quot;</span><span class="p">,</span>
+                       <span class="n">system_prompt_file</span> <span class="o">=</span> <span class="s2">&quot;system.md&quot;</span><span class="p">,</span>
+                       <span class="n">llm_model</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;NIMO_MODEL&quot;</span><span class="p">],</span>
+                       <span class="n">num_runs</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
+                       <span class="n">log_file</span> <span class="o">=</span> <span class="s2">&quot;plan.md&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>LLMEP を使用した際は、以下の文献を引用してください。</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://arxiv.org/abs/2604.20304">LLM-guided phase diagram construction through high-throughput experimentation</a>.
+Ryo Tamura, Haruhiko Morito, Yuna Oikawa, Guillaume Deffrennes, Shoichi Matsuda, Naruki Yoshikawa, Tomoaki Takayama, Taichi Abe, Koji Tsuda, and Kei Terayama.
+arXiv:2604.20304 (2026).</p></li>
+</ul>
 </section>
 </section>
 
@@ -1145,20 +1147,20 @@ Available from <a class="reference external" href="https://linkinghub.elsevier.c
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="ivoryos.html" class="btn btn-neutral float-left" title="IvoryOSインターフェース" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="api.html" class="btn btn-neutral float-right" title="API Reference" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="objectives.html" class="btn btn-neutral float-left" title="探索に使う物性を選ぶ" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="main_sample.html" class="btn btn-neutral float-right" title="実行例とサンプルコード" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024-, NIMO developers.</p>
+    <p>&#169; Copyright 2024–2026, NIMO developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
     provided by <a href="https://readthedocs.org">Read the Docs</a>.
-   
+
 
 </footer>
         </div>
@@ -1167,20 +1169,9 @@ Available from <a class="reference external" href="https://linkinghub.elsevier.c
   </div>
   <script>
       jQuery(function () {
-          SphinxRtdTheme.Navigation.enable(false);
+          SphinxRtdTheme.Navigation.enable(true);
       });
   </script>
-    <!-- Theme Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-XXXXXXX-1"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'UA-XXXXXXX-1', {
-          'anonymize_ip': false,
-      });
-    </script> 
 
 </body>
 </html>

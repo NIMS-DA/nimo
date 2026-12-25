@@ -1,0 +1,382 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recording measurements &mdash; NIMO 3.0.0</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/nimo.css?v=139c2d1c" />
+
+
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=acc74ff5"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Choosing which properties to optimize" href="objectives.html" />
+    <link rel="prev" title="Basic usage" href="basic_usage.html" />
+</head>
+
+<body class="wy-body-for-nav">
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+
+
+
+          <a href="index.html">
+
+              <img src="_static/NIMO.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+
+
+  <div class="nimo-edition">
+    <span>v3.0.0</span>
+    <a hreflang="ja" lang="ja" href="../ja/measurements.html">日本語</a>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Install and Uninstall</a></li>
+<li class="toctree-l1"><a class="reference internal" href="basic_usage.html">Basic usage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Planning experiments</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Recording measurements</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#record-a-single-objective">1. Record a single objective</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#record-multiple-objectives">2. Record multiple objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#choose-whether-to-overwrite-a-measurement">3. Choose whether to overwrite a measurement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#match-results-without-candidate-ids">4. Match results without candidate IDs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#input-and-output-conventions">Input and output conventions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#matching-and-validation">Matching and validation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="objectives.html">Choosing which properties to optimize</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ai_tools_manual_en.html">Selection methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="main_sample.html">Runnable examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integration.html">Instruments, history and visualization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ivoryos.html">IvoryOS Interface</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">NIMO</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Recording measurements</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+
+  <section id="recording-measurements">
+<h1>Recording measurements<a class="headerlink" href="#recording-measurements" title="Link to this heading"></a></h1>
+<p>After running the proposed experiments, use <code class="docutils literal notranslate"><span class="pre">nimo.output_update</span></code> to record the measurements.
+<strong>Pass only the new results, in proposal order.</strong> Measurements for other candidates stay intact.</p>
+<p>We use the first three rows of the candidate table from <a class="reference internal" href="basic_usage.html"><span class="doc">Basic usage</span></a>.
+Candidate 1 has already been measured. Suppose NIMO proposes candidates 0 and 2, in that order.
+The first column of <code class="docutils literal notranslate"><span class="pre">proposals</span></code>, named <code class="docutils literal notranslate"><span class="pre">actions</span></code>, lists the candidate IDs.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">proposals</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span><span class="s2">&quot;actions&quot;</span><span class="p">,</span> <span class="s2">&quot;x1&quot;</span><span class="p">,</span> <span class="s2">&quot;x2&quot;</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+<span class="p">]</span>
+
+</pre></div>
+</div>
+<p>Run the examples in order or download <a class="reference download internal" download="" href="_downloads/546fc71d05da0856ea7d7d54e9f471d2/register.py"><code class="xref download docutils literal notranslate"><span class="pre">register.py</span></code></a>.</p>
+<section id="record-a-single-objective">
+<h2>1. Record a single objective<a class="headerlink" href="#record-a-single-objective" title="Link to this heading"></a></h2>
+<p>Set <code class="docutils literal notranslate"><span class="pre">num_objectives</span></code> to the total number of property columns at the right of the candidate table.
+Here there is only one, <code class="docutils literal notranslate"><span class="pre">y1</span></code>. If candidate 0 yields 10 and candidate 2 yields 18,
+pass <code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">18]</span></code> to <code class="docutils literal notranslate"><span class="pre">objective_values</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">candidates</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span><span class="s2">&quot;x1&quot;</span><span class="p">,</span> <span class="s2">&quot;x2&quot;</span><span class="p">,</span> <span class="s2">&quot;y1&quot;</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span>   <span class="kc">None</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">12</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span>   <span class="kc">None</span><span class="p">],</span>
+<span class="p">]</span>
+
+<span class="n">nimo</span><span class="o">.</span><span class="n">output_update</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals</span><span class="p">,</span>
+                   <span class="n">output_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                   <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                   <span class="n">objective_values</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">18</span><span class="p">])</span>
+
+</pre></div>
+</div>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Candidate table before and after registration</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Candidate ID</p></th>
+<th class="head"><p>x1</p></th>
+<th class="head"><p>x2</p></th>
+<th class="head"><p>y1 before</p></th>
+<th class="head"><p>y1 after</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>1</p></td>
+<td><p>0</p></td>
+<td><p>Missing</p></td>
+<td><p>10</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>0.5</p></td>
+<td><p>12</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>Missing</p></td>
+<td><p>18</p></td>
+</tr>
+</tbody>
+</table>
+<p>Leave the previous measurement of 12 for candidate 1 out of <code class="docutils literal notranslate"><span class="pre">objective_values</span></code>.</p>
+</section>
+<section id="record-multiple-objectives">
+<h2>2. Record multiple objectives<a class="headerlink" href="#record-multiple-objectives" title="Link to this heading"></a></h2>
+<p>Now measure two properties, <code class="docutils literal notranslate"><span class="pre">y1</span></code> and <code class="docutils literal notranslate"><span class="pre">y2</span></code>, for the same two experiments.
+You can record the available results together just before requesting the next proposals.</p>
+<p>Group the measurements for each experiment in candidate column order, <code class="docutils literal notranslate"><span class="pre">[y1,</span> <span class="pre">y2]</span></code>.
+If candidate 0 yields <code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">15]</span></code> and candidate 2 yields <code class="docutils literal notranslate"><span class="pre">[18,</span> <span class="pre">9]</span></code>, pass these two lists in proposal order.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">candidates</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span><span class="s2">&quot;x1&quot;</span><span class="p">,</span> <span class="s2">&quot;x2&quot;</span><span class="p">,</span> <span class="s2">&quot;y1&quot;</span><span class="p">,</span> <span class="s2">&quot;y2&quot;</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span>   <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span>   <span class="mi">20</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span>   <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span>
+<span class="p">]</span>
+
+<span class="n">values</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">15</span><span class="p">],</span>
+          <span class="p">[</span><span class="mi">18</span><span class="p">,</span>  <span class="mi">9</span><span class="p">]]</span>
+
+<span class="n">nimo</span><span class="o">.</span><span class="n">output_update</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals</span><span class="p">,</span>
+                   <span class="n">output_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                   <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                   <span class="n">objective_values</span> <span class="o">=</span> <span class="n">values</span><span class="p">)</span>
+
+</pre></div>
+</div>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-text">Updated candidate table</span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Candidate ID</p></th>
+<th class="head"><p>x1</p></th>
+<th class="head"><p>x2</p></th>
+<th class="head"><p>y1</p></th>
+<th class="head"><p>y2</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>1</p></td>
+<td><p>0</p></td>
+<td><p>10</p></td>
+<td><p>15</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>0.5</p></td>
+<td><p>12</p></td>
+<td><p>20</p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>18</p></td>
+<td><p>9</p></td>
+</tr>
+</tbody>
+</table>
+<p>Candidate 1 retains its original values of 12 and 20.</p>
+<p><strong>If only one measurement is available</strong>, you can still record it.
+For example, if candidate 0 has no result for <code class="docutils literal notranslate"><span class="pre">y1</span></code> and a value of 10 for <code class="docutils literal notranslate"><span class="pre">y2</span></code>, use <code class="docutils literal notranslate"><span class="pre">[&quot;&quot;,</span> <span class="pre">10]</span></code>.
+Setting <code class="docutils literal notranslate"><span class="pre">values</span> <span class="pre">=</span> <span class="pre">[[&quot;&quot;,</span> <span class="pre">10],</span> <span class="pre">[18,</span> <span class="pre">9]]</span></code> in the example above leaves <code class="docutils literal notranslate"><span class="pre">y1</span></code> blank for candidate 0 and records 10 for <code class="docutils literal notranslate"><span class="pre">y2</span></code>.
+You can also use <code class="docutils literal notranslate"><span class="pre">None</span></code> in place of <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>.</p>
+<p>See <a class="reference internal" href="objectives.html"><span class="doc">Choosing which properties to optimize</span></a> for an example of updating a subset of the property columns.</p>
+</section>
+<section id="choose-whether-to-overwrite-a-measurement">
+<h2>3. Choose whether to overwrite a measurement<a class="headerlink" href="#choose-whether-to-overwrite-a-measurement" title="Link to this heading"></a></h2>
+<p>A sample has <code class="docutils literal notranslate"><span class="pre">y1</span> <span class="pre">=</span> <span class="pre">10</span></code> and no measurement for <code class="docutils literal notranslate"><span class="pre">y2</span></code>. The new measurements are
+<code class="docutils literal notranslate"><span class="pre">y1</span> <span class="pre">=</span> <span class="pre">11</span></code> and <code class="docutils literal notranslate"><span class="pre">y2</span> <span class="pre">=</span> <span class="pre">15</span></code>. Use <code class="docutils literal notranslate"><span class="pre">overwrite</span></code> to replace the original 10 with 11 or keep it.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Final y1</p></th>
+<th class="head"><p>Final y2</p></th>
+<th class="head"><p>Effect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">overwrite</span> <span class="pre">=</span> <span class="pre">True</span></code> (default)</p></td>
+<td><p>11</p></td>
+<td><p>15</p></td>
+<td><p>Use the new measurements</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">overwrite</span> <span class="pre">=</span> <span class="pre">False</span></code></p></td>
+<td><p>10</p></td>
+<td><p>15</p></td>
+<td><p>Fill only missing cells</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Replace the existing value</strong> by setting <code class="docutils literal notranslate"><span class="pre">overwrite</span> <span class="pre">=</span> <span class="pre">True</span></code> or omitting the argument.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">proposals</span> <span class="o">=</span> <span class="p">[[</span><span class="s2">&quot;actions&quot;</span><span class="p">,</span> <span class="s2">&quot;x1&quot;</span><span class="p">,</span> <span class="s2">&quot;x2&quot;</span><span class="p">],</span>
+             <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]]</span>
+
+<span class="n">candidates</span> <span class="o">=</span> <span class="p">[[</span><span class="s2">&quot;x1&quot;</span><span class="p">,</span> <span class="s2">&quot;x2&quot;</span><span class="p">,</span> <span class="s2">&quot;y1&quot;</span><span class="p">,</span> <span class="s2">&quot;y2&quot;</span><span class="p">],</span>
+              <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="kc">None</span><span class="p">]]</span>
+
+<span class="n">nimo</span><span class="o">.</span><span class="n">output_update</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals</span><span class="p">,</span>
+                   <span class="n">output_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                   <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                   <span class="n">objective_values</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">11</span><span class="p">,</span> <span class="mi">15</span><span class="p">]],</span>
+                   <span class="n">overwrite</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">candidates</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>  <span class="c1"># [1, 0, 11, 15]</span>
+
+</pre></div>
+</div>
+<p><strong>Keep the existing value</strong> by setting <code class="docutils literal notranslate"><span class="pre">overwrite</span> <span class="pre">=</span> <span class="pre">False</span></code>.
+For comparison, start with the same original candidate table.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">candidates</span> <span class="o">=</span> <span class="p">[[</span><span class="s2">&quot;x1&quot;</span><span class="p">,</span> <span class="s2">&quot;x2&quot;</span><span class="p">,</span> <span class="s2">&quot;y1&quot;</span><span class="p">,</span> <span class="s2">&quot;y2&quot;</span><span class="p">],</span>
+              <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="kc">None</span><span class="p">]]</span>
+
+<span class="n">nimo</span><span class="o">.</span><span class="n">output_update</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals</span><span class="p">,</span>
+                   <span class="n">output_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                   <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                   <span class="n">objective_values</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">11</span><span class="p">,</span> <span class="mi">15</span><span class="p">]],</span>
+                   <span class="n">overwrite</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">candidates</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>  <span class="c1"># [1, 0, 10, 15]</span>
+
+</pre></div>
+</div>
+<p>With either setting, <code class="docutils literal notranslate"><span class="pre">None</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">np.nan</span></code> preserve existing values.
+For example, <code class="docutils literal notranslate"><span class="pre">[[None,</span> <span class="pre">15]]</span></code> leaves <code class="docutils literal notranslate"><span class="pre">y1</span></code> unchanged. Zero counts as a measurement.</p>
+</section>
+<section id="match-results-without-candidate-ids">
+<span id="match-by-conditions"></span><h2>4. Match results without candidate IDs<a class="headerlink" href="#match-results-without-candidate-ids" title="Link to this heading"></a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">nimo.insert_objectives</span></code> to import results such as historical measurements
+when you have experimental conditions and measurements but no candidate IDs.</p>
+<p>Suppose the results in the table in section 2 are in reverse proposal order.
+In <code class="docutils literal notranslate"><span class="pre">results</span></code>, put all descriptors in candidate column order, followed by the measurements.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">candidates</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span><span class="s2">&quot;x1&quot;</span><span class="p">,</span> <span class="s2">&quot;x2&quot;</span><span class="p">,</span> <span class="s2">&quot;y1&quot;</span><span class="p">,</span> <span class="s2">&quot;y2&quot;</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span>   <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span>   <span class="mi">20</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span>   <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span>
+<span class="p">]</span>
+
+<span class="n">results</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span><span class="s2">&quot;x1&quot;</span><span class="p">,</span> <span class="s2">&quot;x2&quot;</span><span class="p">,</span> <span class="s2">&quot;y1&quot;</span><span class="p">,</span> <span class="s2">&quot;y2&quot;</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span>  <span class="mi">9</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">15</span><span class="p">],</span>
+<span class="p">]</span>
+
+<span class="n">nimo</span><span class="o">.</span><span class="n">insert_objectives</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">results</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">2</span><span class="p">)</span>
+
+</pre></div>
+</div>
+<p>Matching by <code class="docutils literal notranslate"><span class="pre">x1</span></code> and <code class="docutils literal notranslate"><span class="pre">x2</span></code> produces the same table as in section 2 regardless of result order.
+The same <code class="docutils literal notranslate"><span class="pre">overwrite</span></code> rules apply to <code class="docutils literal notranslate"><span class="pre">insert_objectives</span></code>.</p>
+</section>
+<section id="input-and-output-conventions">
+<h2>Input and output conventions<a class="headerlink" href="#input-and-output-conventions" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code> is the proposal or results table. <code class="docutils literal notranslate"><span class="pre">output_file</span></code> is the
+<strong>existing candidate table to update</strong>. Either argument accepts a CSV path
+or a list with a header. The two formats can be mixed.</p></li>
+<li><p>The function updates a destination list in place and returns that same list.
+Use <code class="docutils literal notranslate"><span class="pre">copy.deepcopy</span></code> first to keep a separate copy. A CSV destination is
+updated on disk and the call returns a class instance. Both registration
+functions need a destination, so <code class="docutils literal notranslate"><span class="pre">None</span></code> is invalid here.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code> counts all property columns. Pass measurements in the
+order specified by <code class="docutils literal notranslate"><span class="pre">objective_indices</span></code>. Column names do not reorder values.
+Omit the indices when supplying every property in candidate column order.</p></li>
+<li><p>The usual shape of <code class="docutils literal notranslate"><span class="pre">objective_values</span></code> is one row per experiment and one
+column per registered property. A flat list works for one property across
+experiments or multiple properties from a single experiment.</p></li>
+</ul>
+<section id="matching-and-validation">
+<h3>Matching and validation<a class="headerlink" href="#matching-and-validation" title="Link to this heading"></a></h3>
+<p>Keep candidate rows in the same order from proposal to registration because <code class="docutils literal notranslate"><span class="pre">output_update</span></code> uses candidate IDs.</p>
+<p>To account for numerical errors, <code class="docutils literal notranslate"><span class="pre">insert_objectives</span></code> rounds descriptors to five decimal places before matching.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="basic_usage.html" class="btn btn-neutral float-left" title="Basic usage" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="objectives.html" class="btn btn-neutral float-right" title="Choosing which properties to optimize" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024–2026, NIMO developers.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+</body>
+</html>

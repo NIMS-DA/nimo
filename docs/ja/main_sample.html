@@ -1,38 +1,41 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="./">
+<html class="writer-html5" lang="ja" data-content_root="./">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>メインスクリプト例 &mdash; NIMO 2.0.0 documentation</title>
+  <title>実行例とサンプルコード &mdash; NIMO 3.0.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/nimo.css?v=139c2d1c" />
 
-  
+
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=51b770b3"></script>
+      <script src="_static/documentation_options.js?v=35ddf45b"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
     <script src="_static/js/theme.js"></script>
-    <link rel="index" title="Index" href="genindex.html" />
-    <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="IvoryOSインターフェース" href="ivoryos.html" />
-    <link rel="prev" title="基本的な使い方" href="basic_usage.html" /> 
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="装置連携・履歴・可視化" href="integration.html" />
+    <link rel="prev" title="探索アルゴリズム一覧" href="ai_tools_manual.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
-        <div class="wy-side-nav-search"  style="background: #2980B9" >
+        <div class="wy-side-nav-search" >
 
-          
-          
+
+
+
           <a href="index.html">
-            
+
               <img src="_static/NIMO.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
@@ -42,30 +45,46 @@
     <input type="hidden" name="area" value="default" />
   </form>
 </div>
+
+
+
+  <div class="nimo-edition">
+    <span>v3.0.0</span>
+    <a hreflang="en" lang="en" href="../en/main_sample.html">English</a>
+  </div>
+
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">はじめに</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="introduction.html">はじめに</a></li>
 <li class="toctree-l1"><a class="reference internal" href="install.html">インストール</a></li>
 <li class="toctree-l1"><a class="reference internal" href="basic_usage.html">基本的な使い方</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">メインスクリプト例</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#id2">ベイズ最適化の場合</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#id3">無目的探索の場合</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#id4">相図作成の場合</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#id5">自作モジュールを利用する場合</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">実験計画とデータ管理</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="measurements.html">実験結果の登録</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objectives.html">探索に使う物性を選ぶ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ai_tools_manual.html">探索アルゴリズム一覧</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">実行例とサンプルコード</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">初期実験からベイズ最適化へ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">二つの物性を使った無目的探索</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">相ラベルを使った相図作成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">他の実行例</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="integration.html">装置連携・履歴・可視化</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ivoryos.html">IvoryOSインターフェース</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ai_tools_manual.html">AI ツールモジュール</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api.html">API Reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">リファレンス</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API リファレンス</a></li>
 </ul>
 
         </div>
       </div>
     </nav>
 
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
           <a href="index.html">NIMO</a>
       </nav>
@@ -75,7 +94,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">メインスクリプト例</li>
+      <li class="breadcrumb-item active">実行例とサンプルコード</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -83,294 +102,103 @@
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
+
   <section id="id1">
-<h1>メインスクリプト例<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<h1>実行例とサンプルコード<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>各例はインストール後に単独で実行できます。数値とラベルは説明用の模擬データです。</p>
 <section id="id2">
-<h2>ベイズ最適化の場合<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<h2>初期実験からベイズ最適化へ<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>30 通りの候補から RE で最初の 5 条件を選び、その後は PHYSBO で 2 条件ずつ提案します。
+各サイクルで測定済みの最大値を表示し、最後に 9 条件の登録を確認します。
+自分の実験に合わせるには <code class="docutils literal notranslate"><span class="pre">evaluate</span></code> を置き換え、提案順に結果を返します。</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
 
-<span class="c1">#目的関数の数を指定します．</span>
-<span class="n">n_objectives</span> <span class="o">=</span> <span class="mi">2</span>
-
-<span class="c1">#一度のサイクルで探索アルゴリズムが提案する条件数を指定します．</span>
-<span class="n">n_proposals</span> <span class="o">=</span> <span class="mi">2</span>
-
-<span class="c1">#サイクル数を指定します．</span>
-<span class="n">n_cycles</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">candidates</span> <span class="o">=</span> <span class="p">[[</span><span class="s2">&quot;x1&quot;</span><span class="p">,</span> <span class="s2">&quot;x2&quot;</span><span class="p">,</span> <span class="s2">&quot;y&quot;</span><span class="p">]]</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+        <span class="n">candidates</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">i</span> <span class="o">/</span> <span class="mi">10</span><span class="p">,</span> <span class="n">j</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="kc">None</span><span class="p">])</span>
 
 
-<span class="c1">#実験条件をリスト化したファイルを指定</span>
-<span class="n">candidates_file</span> <span class="o">=</span> <span class="s2">&quot;./candidates.csv&quot;</span>
-
-<span class="c1">#探索アルゴリズムが提案する条件を記載するファイルを指定</span>
-<span class="n">proposals_file</span> <span class="o">=</span> <span class="s2">&quot;./proposals.csv&quot;</span>
+<span class="k">def</span> <span class="nf">evaluate</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">):</span>
+    <span class="k">return</span> <span class="mi">1</span> <span class="o">-</span> <span class="p">(</span><span class="n">x1</span> <span class="o">-</span> <span class="mf">0.3</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="p">(</span><span class="n">x2</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
 
 
-<span class="c1">#履歴を格納するリストを作成</span>
-<span class="n">res_history</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">history</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                             <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">cycle</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+    <span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;RE&quot;</span> <span class="k">if</span> <span class="n">cycle</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">&quot;PHYSBO&quot;</span><span class="p">,</span>
+                           <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                           <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                           <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                           <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">5</span> <span class="k">if</span> <span class="n">cycle</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">2</span><span class="p">,</span>
+                           <span class="n">re_seed</span> <span class="o">=</span> <span class="mi">7</span><span class="p">)</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="p">[</span><span class="n">evaluate</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">)</span> <span class="k">for</span> <span class="n">action</span><span class="p">,</span> <span class="n">x1</span><span class="p">,</span> <span class="n">x2</span> <span class="ow">in</span> <span class="n">batch</span><span class="p">[</span><span class="mi">1</span><span class="p">:]]</span>
+    <span class="n">nimo</span><span class="o">.</span><span class="n">output_update</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">batch</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                       <span class="n">objective_values</span> <span class="o">=</span> <span class="n">values</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">cycle</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">candidates</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">))</span>
 
-<span class="k">for</span> <span class="n">K</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_cycles</span><span class="p">):</span>
-
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Start cycle&quot;</span><span class="p">,</span> <span class="n">K</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span>
-
-    <span class="c1">#最初のサイクルは実験データがないため，ランダム探索を実施</span>
-    <span class="c1">#初めから実験データがいくつかある場合は，最初からPHYSBOを実行可能であり，分岐の必要は無し</span>
-    <span class="k">if</span> <span class="n">K</span><span class="o">==</span><span class="mi">0</span><span class="p">:</span>
-        <span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;RE&quot;</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;PHYSBO&quot;</span>
-
-    <span class="c1">#探索アルゴリズムの実行</span>
-    <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="n">method</span><span class="p">,</span>
-                     <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                     <span class="n">output_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                     <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span>
-                     <span class="n">num_proposals</span> <span class="o">=</span> <span class="n">n_proposals</span><span class="p">)</span>
-
-
-    <span class="c1">#ロボット実験用インプットファイルの作成およびロボット実験の実行</span>
-    <span class="n">nimo</span><span class="o">.</span><span class="n">preparation_input</span><span class="p">(</span><span class="n">machine</span> <span class="o">=</span> <span class="s2">&quot;STAN&quot;</span><span class="p">,</span>
-                             <span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                             <span class="n">input_folder</span> <span class="o">=</span> <span class="s2">&quot;./EXPInput&quot;</span><span class="p">)</span>
-
-    <span class="c1">#ロボット実験結果の解析と実験条件ファイルの更新</span>
-    <span class="n">nimo</span><span class="o">.</span><span class="n">analysis_output</span><span class="p">(</span><span class="n">machine</span> <span class="o">=</span> <span class="s2">&quot;STAN&quot;</span><span class="p">,</span>
-                           <span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                           <span class="n">output_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                           <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span>
-                           <span class="n">output_folder</span> <span class="o">=</span> <span class="s2">&quot;./EXPOutput&quot;</span><span class="p">)</span>
-
-    <span class="c1">#履歴を格納するリストを更新</span>
-    <span class="n">res_history</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">history</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                                 <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span>
-                                 <span class="n">itt</span> <span class="o">=</span> <span class="n">K</span><span class="p">,</span>
-                                 <span class="n">history_file</span> <span class="o">=</span> <span class="n">res_history</span><span class="p">)</span>
-
-    <span class="c1">#各サイクルの目的関数のデータ分布を出力</span>
-    <span class="n">nimo</span><span class="o">.</span><span class="n">visualization</span><span class="o">.</span><span class="n">plot_distribution</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                                                <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">)</span>
-
-
-<span class="c1">#目的関数のサイクル依存性をプロット</span>
-<span class="n">nimo</span><span class="o">.</span><span class="n">visualization</span><span class="o">.</span><span class="n">plot_history</span><span class="o">.</span><span class="n">cycle</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">res_history</span><span class="p">,</span>
-                                        <span class="n">num_cycles</span> <span class="o">=</span> <span class="n">n_cycles</span><span class="p">)</span>
-
-<span class="c1">#目的関数の最大値のサイクル依存性をプロット</span>
-<span class="n">nimo</span><span class="o">.</span><span class="n">visualization</span><span class="o">.</span><span class="n">plot_history</span><span class="o">.</span><span class="n">best</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">res_history</span><span class="p">,</span>
-                                       <span class="n">num_cycles</span> <span class="o">=</span> <span class="n">n_cycles</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">sum</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">candidates</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="o">==</span> <span class="mi">9</span>
 </pre></div>
 </div>
+<p><a class="reference download internal" download="" href="_downloads/6d7dd66a8a9738f2392374e833eca159/loop.py"><code class="xref download docutils literal notranslate"><span class="pre">loop.py</span></code></a></p>
 </section>
 <section id="id3">
-<h2>無目的探索の場合<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<h2>二つの物性を使った無目的探索<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>BLOX で物性空間を探索します。<code class="docutils literal notranslate"><span class="pre">values</span></code> は提案 2 件に対して各 2 物性のリストです。</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
 
-<span class="c1">#目的関数の数を指定します．</span>
-<span class="n">n_objectives</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="n">pool</span> <span class="o">=</span> <span class="p">[[</span><span class="s2">&quot;x&quot;</span><span class="p">,</span> <span class="s2">&quot;y0&quot;</span><span class="p">,</span> <span class="s2">&quot;y1&quot;</span><span class="p">]]</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">15</span><span class="p">):</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="o">/</span> <span class="mi">10</span><span class="p">,</span> <span class="p">(</span><span class="n">i</span> <span class="o">-</span> <span class="mi">4</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">]</span> <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="mi">8</span> <span class="k">else</span> <span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span>
+    <span class="n">pool</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">y</span><span class="p">)</span>
 
-<span class="c1">#一度のサイクルで探索アルゴリズムが提案する条件数を指定します．</span>
-<span class="n">n_proposals</span> <span class="o">=</span> <span class="mi">2</span>
-
-<span class="c1">#サイクル数を指定します．</span>
-<span class="n">n_cycles</span> <span class="o">=</span> <span class="mi">3</span>
-
-
-<span class="c1">#実験条件をリスト化したファイルを指定</span>
-<span class="n">candidates_file</span> <span class="o">=</span> <span class="s2">&quot;./candidates.csv&quot;</span>
-
-<span class="c1">#探索アルゴリズムが提案する条件を記載するファイルを指定</span>
-<span class="n">proposals_file</span> <span class="o">=</span> <span class="s2">&quot;./proposals.csv&quot;</span>
-
-
-<span class="c1">#履歴を格納するリストを作成</span>
-<span class="n">res_history</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">history</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                             <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">)</span>
-
-<span class="k">for</span> <span class="n">K</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_cycles</span><span class="p">):</span>
-
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Start cycle&quot;</span><span class="p">,</span> <span class="n">K</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span>
-
-    <span class="c1">#最初のサイクルは実験データがないため，ランダム探索を実施</span>
-    <span class="c1">#初めから実験データがいくつかある場合は，最初からBLOXを実行可能であり，分岐の必要は無し</span>
-    <span class="k">if</span> <span class="n">K</span><span class="o">==</span><span class="mi">0</span><span class="p">:</span>
-        <span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;RE&quot;</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;BLOX&quot;</span>
-
-    <span class="c1">#探索アルゴリズムの実行</span>
-    <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="n">method</span><span class="p">,</span>
-                     <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                     <span class="n">output_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                     <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span>
-                     <span class="n">num_proposals</span> <span class="o">=</span> <span class="n">n_proposals</span><span class="p">)</span>
-
-    <span class="c1">#ロボット実験用インプットファイルの作成およびロボット実験の実行</span>
-    <span class="n">nimo</span><span class="o">.</span><span class="n">preparation_input</span><span class="p">(</span><span class="n">machine</span> <span class="o">=</span> <span class="s2">&quot;STAN&quot;</span><span class="p">,</span>
-                             <span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                             <span class="n">input_folder</span> <span class="o">=</span> <span class="s2">&quot;./EXPInput&quot;</span><span class="p">)</span>
-
-    <span class="c1">#ロボット実験結果の解析と実験条件ファイルの更新</span>
-    <span class="n">nimo</span><span class="o">.</span><span class="n">analysis_output</span><span class="p">(</span><span class="n">machine</span> <span class="o">=</span> <span class="s2">&quot;STAN&quot;</span><span class="p">,</span>
-                           <span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                           <span class="n">output_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                           <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span>
-                           <span class="n">output_folder</span> <span class="o">=</span> <span class="s2">&quot;./EXPOutput&quot;</span><span class="p">)</span>
-
-    <span class="c1">#履歴を格納するリストを更新</span>
-    <span class="n">res_history</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">history</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                                 <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span>
-                                 <span class="n">itt</span> <span class="o">=</span> <span class="n">K</span><span class="p">,</span>
-                                 <span class="n">history_file</span> <span class="o">=</span> <span class="n">res_history</span><span class="p">)</span>
-
-    <span class="c1">#各サイクルの目的関数のデータ分布を出力</span>
-    <span class="n">nimo</span><span class="o">.</span><span class="n">visualization</span><span class="o">.</span><span class="n">plot_distribution</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                                                <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">)</span>
-
-
-<span class="c1">#目的関数のサイクル依存性をプロット</span>
-<span class="n">nimo</span><span class="o">.</span><span class="n">visualization</span><span class="o">.</span><span class="n">plot_history</span><span class="o">.</span><span class="n">cycle</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">res_history</span><span class="p">,</span>
-                                        <span class="n">num_cycles</span> <span class="o">=</span> <span class="n">n_cycles</span><span class="p">)</span>
-
-<span class="c1">#目的関数の最大値のサイクル依存性をプロット</span>
-<span class="n">nimo</span><span class="o">.</span><span class="n">visualization</span><span class="o">.</span><span class="n">plot_history</span><span class="o">.</span><span class="n">best</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">res_history</span><span class="p">,</span>
-                                       <span class="n">num_cycles</span> <span class="o">=</span> <span class="n">n_cycles</span><span class="p">)</span>
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;BLOX&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">pool</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">blox_batch_mode</span> <span class="o">=</span> <span class="s2">&quot;fixed&quot;</span><span class="p">)</span>
+<span class="n">values</span> <span class="o">=</span> <span class="p">[[</span><span class="n">x</span> <span class="o">/</span> <span class="mi">10</span><span class="p">,</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="mi">4</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">action</span><span class="p">,</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">batch</span><span class="p">[</span><span class="mi">1</span><span class="p">:]]</span>
+<span class="n">nimo</span><span class="o">.</span><span class="n">output_update</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">batch</span><span class="p">,</span>
+                   <span class="n">output_file</span> <span class="o">=</span> <span class="n">pool</span><span class="p">,</span>
+                   <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                   <span class="n">objective_values</span> <span class="o">=</span> <span class="n">values</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="n">pool</span><span class="p">[</span><span class="n">action</span> <span class="o">+</span> <span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">:]</span> <span class="o">==</span> <span class="n">y</span> <span class="k">for</span> <span class="p">(</span><span class="n">action</span><span class="p">,</span> <span class="n">x</span><span class="p">),</span> <span class="n">y</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">batch</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">values</span><span class="p">))</span>
 </pre></div>
 </div>
+<p><a class="reference download internal" download="" href="_downloads/daaa52f423dd88e15abaa9a5278a2c28/diversity.py"><code class="xref download docutils literal notranslate"><span class="pre">diversity.py</span></code></a></p>
 </section>
 <section id="id4">
-<h2>相図作成の場合<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<h2>相ラベルを使った相図作成<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>PDC に文字列のラベルを渡します。この例では温度 0 の 3 条件だけが未測定です。
+数値ラベルを使って図を描く例は <a class="reference internal" href="basic_usage.html"><span class="doc">基本的な使い方</span></a> のチュートリアルにあります。</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
 
-<span class="c1">#目的関数の数を指定します．</span>
-<span class="n">n_objectives</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="n">pool</span> <span class="o">=</span> <span class="p">[[</span><span class="s2">&quot;temperature&quot;</span><span class="p">,</span> <span class="s2">&quot;pressure&quot;</span><span class="p">,</span> <span class="s2">&quot;phase&quot;</span><span class="p">]]</span>
+<span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="p">(</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">):</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="s2">&quot;solid&quot;</span> <span class="k">if</span> <span class="n">t</span> <span class="o">==</span> <span class="o">-</span><span class="mi">10</span> <span class="k">else</span> <span class="s2">&quot;liquid&quot;</span> <span class="k">if</span> <span class="n">t</span> <span class="o">==</span> <span class="mi">10</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">pool</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">t</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">label</span><span class="p">])</span>
 
-<span class="c1">#一度のサイクルで探索アルゴリズムが提案する条件数を指定します．</span>
-<span class="n">n_proposals</span> <span class="o">=</span> <span class="mi">2</span>
-
-<span class="c1">#サイクル数を指定します．</span>
-<span class="n">n_cycles</span> <span class="o">=</span> <span class="mi">3</span>
-
-
-<span class="c1">#実験条件をリスト化したファイルを指定</span>
-<span class="n">candidates_file</span> <span class="o">=</span> <span class="s2">&quot;./candidates.csv&quot;</span>
-
-<span class="c1">#探索アルゴリズムが提案する条件を記載するファイルを指定</span>
-<span class="n">proposals_file</span> <span class="o">=</span> <span class="s2">&quot;./proposals.csv&quot;</span>
-
-
-
-<span class="c1">#履歴を格納するリストを作成</span>
-<span class="n">res_history</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">history</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                             <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">)</span>
-
-<span class="k">for</span> <span class="n">K</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_cycles</span><span class="p">):</span>
-
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Start cycle&quot;</span><span class="p">,</span> <span class="n">K</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span>
-
-    <span class="c1">#最初のサイクルは実験データがないため，ランダム探索を実施</span>
-    <span class="c1">#初めから実験データがいくつかある場合は，最初からPDCを実行可能であり，分岐の必要は無し</span>
-    <span class="k">if</span> <span class="n">K</span><span class="o">==</span><span class="mi">0</span><span class="p">:</span>
-        <span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;RE&quot;</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;PDC&quot;</span>
-
-    <span class="c1">#探索アルゴリズムの実行</span>
-    <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="n">method</span><span class="p">,</span>
-                     <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                     <span class="n">output_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                     <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span>
-                     <span class="n">num_proposals</span> <span class="o">=</span> <span class="n">n_proposals</span><span class="p">)</span>
-
-    <span class="c1">#ロボット実験用インプットファイルの作成およびロボット実験の実行</span>
-    <span class="n">nimo</span><span class="o">.</span><span class="n">preparation_input</span><span class="p">(</span><span class="n">machine</span> <span class="o">=</span> <span class="s2">&quot;STAN&quot;</span><span class="p">,</span>
-                             <span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                             <span class="n">input_folder</span> <span class="o">=</span> <span class="s2">&quot;./EXPInput&quot;</span><span class="p">)</span>
-
-    <span class="c1">#ロボット実験結果の解析と実験条件ファイルの更新</span>
-    <span class="n">nimo</span><span class="o">.</span><span class="n">analysis_output</span><span class="p">(</span><span class="n">machine</span> <span class="o">=</span> <span class="s2">&quot;STAN&quot;</span><span class="p">,</span>
-                           <span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                           <span class="n">output_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                           <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span>
-                           <span class="n">output_folder</span> <span class="o">=</span> <span class="s2">&quot;./EXPOutput&quot;</span><span class="p">)</span>
-
-    <span class="c1">#履歴を格納するリストを更新</span>
-    <span class="n">res_history</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">history</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                                 <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span>
-                                 <span class="n">itt</span> <span class="o">=</span> <span class="n">K</span><span class="p">,</span>
-                                 <span class="n">history_file</span> <span class="o">=</span> <span class="n">res_history</span><span class="p">)</span>
-
-    <span class="c1">#各サイクルの相図を出力</span>
-    <span class="n">nimo</span><span class="o">.</span><span class="n">visualization</span><span class="o">.</span><span class="n">plot_phase_diagram</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">)</span>
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;PDC&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">pool</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">batch</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span>
 </pre></div>
 </div>
+<p><a class="reference download internal" download="" href="_downloads/47595e1c5b01dab67bb07cc850dfdb38/phases.py"><code class="xref download docutils literal notranslate"><span class="pre">phases.py</span></code></a></p>
 </section>
 <section id="id5">
-<h2>自作モジュールを利用する場合<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
-
-<span class="c1">#目的関数の数を指定します．</span>
-<span class="n">n_objectives</span> <span class="o">=</span> <span class="mi">2</span>
-
-<span class="c1">#一度のサイクルで探索アルゴリズムが提案する条件数を指定します．</span>
-<span class="n">n_proposals</span> <span class="o">=</span> <span class="mi">2</span>
-
-<span class="c1">#サイクル数を指定します．</span>
-<span class="n">n_cycles</span> <span class="o">=</span> <span class="mi">3</span>
-
-
-<span class="c1">#実験条件をリスト化したファイルを指定</span>
-<span class="n">candidates_file</span> <span class="o">=</span> <span class="s2">&quot;./candidates.csv&quot;</span>
-
-<span class="c1">#探索アルゴリズムが提案する条件を記載するファイルを指定</span>
-<span class="n">proposals_file</span> <span class="o">=</span> <span class="s2">&quot;./proposals.csv&quot;</span>
-
-
-
-<span class="c1">#履歴を格納するリストを作成</span>
-<span class="n">res_history</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">history</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span> <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">)</span>
-
-<span class="k">for</span> <span class="n">K</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_cycles</span><span class="p">):</span>
-
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Start cycle&quot;</span><span class="p">,</span> <span class="n">K</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span>
-
-
-    <span class="c1">#探索アルゴリズムの実行</span>
-    <span class="kn">import</span> <span class="nn">ai_tool_original</span>
-    <span class="n">ai_tool_original</span><span class="o">.</span><span class="n">ORIGINAL</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                              <span class="n">output_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                              <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span>
-                              <span class="n">num_proposals</span> <span class="o">=</span> <span class="n">n_proposals</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">()</span>
-
-
-    <span class="c1">#ロボット実験用インプットファイルの作成およびロボット実験の実行</span>
-    <span class="kn">import</span> <span class="nn">preparation_input_original</span>
-    <span class="n">preparation_input_original</span><span class="o">.</span><span class="n">ORIGINAL</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                                        <span class="n">input_folder</span> <span class="o">=</span> <span class="s2">&quot;./EXPInput&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">perform</span><span class="p">()</span>
-
-
-    <span class="c1">#ロボット実験結果の解析と実験条件ファイルの更新</span>
-    <span class="kn">import</span> <span class="nn">analysis_output_original</span>
-    <span class="n">analysis_output_original</span><span class="o">.</span><span class="n">ORIGINAL</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                                      <span class="n">output_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                                      <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span>
-                                      <span class="n">output_folder</span> <span class="o">=</span> <span class="s2">&quot;./EXPOutput&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">perform</span><span class="p">()</span>
-
-    <span class="c1">#履歴を格納するリストを更新</span>
-    <span class="n">res_history</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">history</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span> <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span> <span class="n">itt</span> <span class="o">=</span> <span class="n">K</span><span class="p">,</span> <span class="n">history_file</span> <span class="o">=</span> <span class="n">res_history</span><span class="p">)</span>
-
-    <span class="c1">#各サイクルの目的関数のデータ分布を出力</span>
-    <span class="n">nimo</span><span class="o">.</span><span class="n">visualization</span><span class="o">.</span><span class="n">plot_distribution</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span> <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">)</span>
-
-
-<span class="c1">#目的関数のサイクル依存性をプロット</span>
-<span class="n">nimo</span><span class="o">.</span><span class="n">visualization</span><span class="o">.</span><span class="n">plot_history</span><span class="o">.</span><span class="n">cycle</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">res_history</span><span class="p">,</span> <span class="n">num_cycles</span> <span class="o">=</span> <span class="n">n_cycles</span><span class="p">)</span>
-
-<span class="c1">#目的関数の最大値のサイクル依存性をプロット</span>
-<span class="n">nimo</span><span class="o">.</span><span class="n">visualization</span><span class="o">.</span><span class="n">plot_history</span><span class="o">.</span><span class="n">best</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">res_history</span><span class="p">,</span> <span class="n">num_cycles</span> <span class="o">=</span> <span class="n">n_cycles</span><span class="p">)</span>
-</pre></div>
-</div>
+<h2>他の実行例<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference download internal" download="" href="_downloads/8f98db155fbe5e2ae2a8e21d09ae644e/csv_loop.py"><code class="xref download docutils literal notranslate"><span class="pre">CSV</span> <span class="pre">を使った実験サイクル</span></code></a> と <a class="reference download internal" download="" href="_downloads/df7172f3aac664ae6de11e078d185b0d/candidates.csv"><code class="xref download docutils literal notranslate"><span class="pre">candidates.csv</span></code></a></p></li>
+<li><p><a class="reference download internal" download="" href="_downloads/546fc71d05da0856ea7d7d54e9f471d2/register.py"><code class="xref download docutils literal notranslate"><span class="pre">単目的・多目的の結果登録と再測定時の上書き</span></code></a></p></li>
+<li><p><a class="reference download internal" download="" href="_downloads/56251301262189ad66067a7e35b3ec13/properties.py"><code class="xref download docutils literal notranslate"><span class="pre">5</span> <span class="pre">物性のうち</span> <span class="pre">2</span> <span class="pre">物性を使った最適化と結果登録</span></code></a></p></li>
+<li><p><a class="reference download internal" download="" href="_downloads/1e37005088a9c7cf1398ff98b0523b64/partial.py"><code class="xref download docutils literal notranslate"><span class="pre">部分観測を利用した</span> <span class="pre">PTR</span></code></a></p></li>
+</ul>
 </section>
 </section>
 
@@ -378,20 +206,20 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="basic_usage.html" class="btn btn-neutral float-left" title="基本的な使い方" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="ivoryos.html" class="btn btn-neutral float-right" title="IvoryOSインターフェース" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="ai_tools_manual.html" class="btn btn-neutral float-left" title="探索アルゴリズム一覧" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="integration.html" class="btn btn-neutral float-right" title="装置連携・履歴・可視化" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024-, NIMO developers.</p>
+    <p>&#169; Copyright 2024–2026, NIMO developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
     provided by <a href="https://readthedocs.org">Read the Docs</a>.
-   
+
 
 </footer>
         </div>
@@ -400,20 +228,9 @@
   </div>
   <script>
       jQuery(function () {
-          SphinxRtdTheme.Navigation.enable(false);
+          SphinxRtdTheme.Navigation.enable(true);
       });
   </script>
-    <!-- Theme Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-XXXXXXX-1"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'UA-XXXXXXX-1', {
-          'anonymize_ip': false,
-      });
-    </script> 
 
 </body>
 </html>

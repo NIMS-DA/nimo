@@ -1,0 +1,68 @@
+# Python bytecode, test caches and coverage
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Virtual environments, local configuration and secrets
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Python distribution artifacts
+/build/
+/dist/
+*.egg-info/
+.eggs/
+*.whl
+
+# Editors, notebooks and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.ipynb_checkpoints/
+*.swp
+
+# Keep the published GitHub Pages site and the manual sources in Git.
+# Ignore only temporary Sphinx build files.
+/docsrc/_build/
+.doctrees/
+.buildinfo
+
+# Local copies of guide examples and data in the repository root.
+# Example scripts and candidate CSVs under docs/, docsrc/ and examples/ stay tracked.
+/first_batch.py
+/first_csv.py
+/candidates.csv
+
+# NIMO working files produced by scripts and notebooks
+proposals.csv
+output_res.csv
+output_res_classes.csv
+training_res.csv
+slesa_log_index.csv
+slesa_log_e.csv
+res_slesa_WAM.csv
+*.bald.json
+fig/
+
+# Default LLMEP logs and local instrument exchange directories
+/log
+/log.json
+/log.attempt_*.json
+/plan.md
+/plan.md.json
+/plan.md.attempt_*.json
+/input/
+/output/

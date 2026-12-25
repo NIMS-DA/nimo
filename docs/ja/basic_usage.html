@@ -1,39 +1,41 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="./">
+<html class="writer-html5" lang="ja" data-content_root="./">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>基本的な使い方 &mdash; NIMO 2.0.0 documentation</title>
+  <title>基本的な使い方 &mdash; NIMO 3.0.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/nimo.css?v=139c2d1c" />
 
-  
+
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=51b770b3"></script>
+      <script src="_static/documentation_options.js?v=35ddf45b"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
-      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
     <script src="_static/js/theme.js"></script>
-    <link rel="index" title="Index" href="genindex.html" />
-    <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="メインスクリプト例" href="main_sample.html" />
-    <link rel="prev" title="インストール" href="install.html" /> 
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="実験結果の登録" href="measurements.html" />
+    <link rel="prev" title="インストール" href="install.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
-        <div class="wy-side-nav-search"  style="background: #2980B9" >
+        <div class="wy-side-nav-search" >
 
-          
-          
+
+
+
           <a href="index.html">
-            
+
               <img src="_static/NIMO.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
@@ -43,76 +45,54 @@
     <input type="hidden" name="area" value="default" />
   </form>
 </div>
+
+
+
+  <div class="nimo-edition">
+    <span>v3.0.0</span>
+    <a hreflang="en" lang="en" href="../en/basic_usage.html">English</a>
+  </div>
+
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+              <p class="caption" role="heading"><span class="caption-text">はじめに</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="introduction.html">はじめに</a></li>
 <li class="toctree-l1"><a class="reference internal" href="install.html">インストール</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">基本的な使い方</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#id2">チュートリアル</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#id3">インポート</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#id4">各種パラメータを定義</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#id5">実験条件ファイルを指定</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#id6">探索アルゴリズムによる提案ファイルを指定</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#id7">探索アルゴリズムの実行</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id8">引数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">実験条件の候補表を用意する</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#csv">CSV ファイルで用意する場合</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#python">Python のリストで用意する場合</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#candidate-constraints">制約条件を候補表に反映する</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#id9">ロボット実験用インプットファイルの作成およびロボット実験の実行</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id10">引数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">最初の提案から結果登録まで</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">CSV とリストを使い分ける</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id6">CSV を使って同じ実験を行う</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#id11">ロボット実験結果の解析と実験条件ファイルの更新</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id12">引数</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#id13">結果履歴の格納・更新</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id14">引数</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#id15">結果の可視化</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id16">履歴の可視化</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#id17">引数</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#id18">目的関数の分布の可視化</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#id19">引数</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#id20">相図の可視化</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#id21">引数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">相図作成チュートリアル</a></li>
 </ul>
 </li>
 </ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#id22">自作モジュールを利用する場合</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#ai-tool-original-py"><code class="docutils literal notranslate"><span class="pre">ai_tool_original.py</span></code> の作成</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#preparation-input-original-py"><code class="docutils literal notranslate"><span class="pre">preparation_input_original.py</span></code> の作成</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#analysis-output-original-py"><code class="docutils literal notranslate"><span class="pre">analysis_output_original.py</span></code> の作成</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#id23">目的関数を実験条件ファイルに書き込む</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id24">引数</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#python">提案された実験条件をPythonのリストとして格納する</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id25">引数</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="main_sample.html">メインスクリプト例</a></li>
+<p class="caption" role="heading"><span class="caption-text">実験計画とデータ管理</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="measurements.html">実験結果の登録</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objectives.html">探索に使う物性を選ぶ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ai_tools_manual.html">探索アルゴリズム一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="main_sample.html">実行例とサンプルコード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integration.html">装置連携・履歴・可視化</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ivoryos.html">IvoryOSインターフェース</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ai_tools_manual.html">AI ツールモジュール</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api.html">API Reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">リファレンス</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API リファレンス</a></li>
 </ul>
 
         </div>
       </div>
     </nav>
 
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
           <a href="index.html">NIMO</a>
       </nav>
@@ -130,489 +110,263 @@
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
+
   <section id="id1">
 <h1>基本的な使い方<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <section id="id2">
-<h2>チュートリアル<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p>NIMOの実行例をGoogle Colaboratoryのノートブックで試すことができます．
-実際のコードを動かしながら使い方を確認したい場合は，以下のリンクからご利用ください．</p>
-<a class="reference external image-reference" href="https://colab.research.google.com/github/NIMS-DA/nimo/blob/main/docs/ja/tutorial/tutorial_jp.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" />
-</a>
-</section>
-<section id="id3">
-<h2>インポート<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>はじめに，NIMOをインポートします．</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
-</pre></div>
-</div>
-</section>
-<section id="id4">
-<h2>各種パラメータを定義<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">n_objectives</span></code>: 目的関数の個数を指定します．</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">n_proposals</span></code>: 一度のサイクルで探索アルゴリズムが提案する実験条件数を指定します．これはロボット実験における並列実験数に対応します．</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">n_cycles</span></code>: サイクル数を指定します．</p></li>
-</ul>
-<p>例えば，目的関数の個数が２つであり，並列実験数を２とする場合，
-３回サイクルを回し最適化を実施する場合は，
-以下のように設定する．</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">n_objectives</span> <span class="o">=</span> <span class="mi">2</span>
-<span class="n">n_proposals</span> <span class="o">=</span> <span class="mi">2</span>
-<span class="n">n_cycles</span> <span class="o">=</span> <span class="mi">3</span>
-</pre></div>
-</div>
-</section>
-<section id="id5">
-<h2>実験条件ファイルを指定<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">candidates_file</span></code> に実験条件をリスト化したファイルを指定します．</p>
-<p>実験条件ファイルは，以下のようにあらかじめ用意します．
-<span class="math notranslate nohighlight">\(d\)</span> 次元のdescriptorがあり，<span class="math notranslate nohighlight">\(l\)</span> 個の目的関数を考える場合を例としています．
-初めの <span class="math notranslate nohighlight">\(d\)</span> 列にdescriptorの候補を全て入力します．
-これが材料の探索空間となり，この部分には空欄が無いようにします．
-続く <span class="math notranslate nohighlight">\(l\)</span> 列は，目的関数の値を入力します．
-初期段階で実験データが全くない場合，目的関数の部分は空欄となります．</p>
+<h2>実験条件の候補表を用意する<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>NIMO では、実験する可能性のある条件を 1 行に 1 件ずつ並べた候補表を用意します。
+CSV ファイルと Python のリストのどちらでも、表の構成は同じです。
+Claude や ChatGPT などの大規模言語モデル（LLM）に、実験条件や制約を自然言語のプロンプトで伝えると、候補表を簡単に作成できます。</p>
+<p>ここでは、二つの実験条件 <code class="docutils literal notranslate"><span class="pre">x1</span></code> 、<code class="docutils literal notranslate"><span class="pre">x2</span></code> をそれぞれ 0、0.5、1 の 3 通りに変え、
+計 9 通りの候補について、二つの物性 <code class="docutils literal notranslate"><span class="pre">y1</span></code> 、<code class="docutils literal notranslate"><span class="pre">y2</span></code> を測定する例を考えます。</p>
+<section id="csv">
+<h3>CSV ファイルで用意する場合<a class="headerlink" href="#csv" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>表計算ソフトなどで、1 行目に列名を入力します。</p></li>
+<li><p>左側の列に記述子（組成や温度などの実験条件）を空欄がないように入力します。</p></li>
+<li><p>右端に測定する物性の列を用意します。予備実験の結果があれば該当するセルに入力し、<strong>未測定のセルは空欄</strong> にします。</p></li>
+<li><p>CSV 形式で <code class="docutils literal notranslate"><span class="pre">candidates.csv</span></code> という名前で保存します。</p></li>
+</ol>
+<p>次の表は 3 件の予備実験の結果を入力した例です。まだ実験を行っていない場合は、
+列名を残したまま <code class="docutils literal notranslate"><span class="pre">y1</span></code> と <code class="docutils literal notranslate"><span class="pre">y2</span></code> の値をすべて空欄にします。</p>
 <table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+</colgroup>
 <thead>
-<tr class="row-odd"><th class="head"><p>descriptor 1</p></th>
-<th class="head"><p>…</p></th>
-<th class="head"><p>descriptor <span class="math notranslate nohighlight">\(d\)</span></p></th>
-<th class="head"><p>objective 1</p></th>
-<th class="head"><p>…</p></th>
-<th class="head"><p>objective <span class="math notranslate nohighlight">\(l\)</span></p></th>
+<tr class="row-odd"><th class="head"><p>x1</p></th>
+<th class="head"><p>x2</p></th>
+<th class="head"><p>y1</p></th>
+<th class="head"><p>y2</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>1</p></td>
-<td><p>…</p></td>
 <td><p>0</p></td>
-<td></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>1</p></td>
-<td><p>…</p></td>
-<td><p>0.5</p></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p>1</p></td>
-<td><p>…</p></td>
-<td><p>1</p></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>0.5</p></td>
-<td><p>…</p></td>
-<td><p>0</p></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p>0.5</p></td>
-<td><p>…</p></td>
-<td><p>0.5</p></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>0.5</p></td>
-<td><p>…</p></td>
-<td><p>1</p></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p>0</p></td>
-<td><p>…</p></td>
-<td><p>0</p></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>0</p></td>
-<td><p>…</p></td>
-<td><p>0.5</p></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p>0</p></td>
-<td><p>…</p></td>
-<td><p>1</p></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<p>例えば，実験条件ファイルの名前をcandidates.csvとし，
-メインスクリプトと同じフォルダに格納する場合は，以下のように設定します．</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">candidates_file</span> <span class="o">=</span> <span class="s2">&quot;./candidates.csv&quot;</span>
-</pre></div>
-</div>
-<p>もし，実験データがいくつか得られている場合は，以下のように <span class="math notranslate nohighlight">\(l\)</span> 個の全ての目的関数を入力します．</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>descriptor 1</p></th>
-<th class="head"><p>…</p></th>
-<th class="head"><p>descriptor <span class="math notranslate nohighlight">\(d\)</span></p></th>
-<th class="head"><p>objective 1</p></th>
-<th class="head"><p>…</p></th>
-<th class="head"><p>objective <span class="math notranslate nohighlight">\(l\)</span></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>1</p></td>
-<td><p>…</p></td>
-<td><p>0</p></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>1</p></td>
-<td><p>…</p></td>
 <td><p>0.5</p></td>
 <td><p>12</p></td>
-<td><p>…</p></td>
 <td><p>20</p></td>
 </tr>
 <tr class="row-even"><td><p>1</p></td>
-<td><p>…</p></td>
 <td><p>1</p></td>
-<td></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>0.5</p></td>
-<td><p>…</p></td>
 <td><p>0</p></td>
-<td></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p>0.5</p></td>
-<td><p>…</p></td>
 <td><p>0.5</p></td>
-<td></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>0.5</p></td>
-<td><p>…</p></td>
 <td><p>1</p></td>
 <td><p>5</p></td>
-<td><p>…</p></td>
 <td><p>8</p></td>
 </tr>
 <tr class="row-even"><td><p>0</p></td>
-<td><p>…</p></td>
 <td><p>0</p></td>
-<td></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>0</p></td>
-<td><p>…</p></td>
 <td><p>0.5</p></td>
-<td></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p>0</p></td>
-<td><p>…</p></td>
 <td><p>1</p></td>
 <td><p>23</p></td>
-<td><p>…</p></td>
 <td><p>2</p></td>
 </tr>
 </tbody>
 </table>
-<p><strong>注意：目的関数のセルに，数字以外が記載された場合，そのセルは空欄としてNIMOでは扱われます．そのため，探索アルゴリズムによって，数字以外が記載されたセルの実験条件が提案される場合があります．</strong></p>
-</section>
-<section id="id6">
-<h2>探索アルゴリズムによる提案ファイルを指定<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">proposals_file</span></code>  に探索アルゴリズムが提案する条件を記載するファイルを指定します．
-このファイルは，NIMOにより作成されるため，ファイルをあらかじめ作成する必要はなく，
-名前を指定するだけになります．</p>
-<p>例えば，メインスクリプトと同じフォルダにproposals.csvという名前で格納する場合は，以下のように設定します．</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">proposals_file</span> <span class="o">=</span> <span class="s2">&quot;./proposals.csv&quot;</span>
+<p>同じ表をテキストエディターで開くと、次のようになります。
+例えば <code class="docutils literal notranslate"><span class="pre">1,0,,</span></code> の末尾の二つのカンマは、<code class="docutils literal notranslate"><span class="pre">y1</span></code> と <code class="docutils literal notranslate"><span class="pre">y2</span></code> がどちらも空欄であることを表します。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>x1,x2,y1,y2
+1,0,,
+1,0.5,12,20
+1,1,,
+0.5,0,,
+0.5,0.5,,
+0.5,1,5,8
+0,0,,
+0,0.5,,
+0,1,23,2
 </pre></div>
 </div>
-</section>
-<section id="id7">
-<h2>探索アルゴリズムの実行<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">nimo.selection</span></code> を利用し，探索アルゴリズムによる実験条件の提案を計算します．
-結果は，”proposals_file”に出力されます．
-このとき，”proposals_file”の最初の列には，”candidates_file”の順番で各実験条件のIDが記載されます．
-実験を実施する際には必要ない情報なため，最初の列は無視してください．</p>
-<section id="id8">
-<h3>引数<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">method</span></code>: 探索アルゴリズムの手法を指定します．指定できる手法は以下の通りです．</p>
-<ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;BLOX&quot;</span></code>: BLOXによる無目的探索（<a class="reference internal" href="ai_tools_manual.html#blox"><span class="std std-ref">詳細</span></a>）</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;BOMP&quot;</span></code>: プロセス制約付きベイズ最適化（<a class="reference internal" href="ai_tools_manual.html#bomp"><span class="std std-ref">詳細</span></a>）</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;COMBI&quot;</span></code>: 組成スプレッド探索（<a class="reference internal" href="ai_tools_manual.html#combi"><span class="std std-ref">詳細</span></a>）</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;DOE&quot;</span></code>: 実験計画法（<a class="reference internal" href="ai_tools_manual.html#doe"><span class="std std-ref">詳細</span></a>）</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;ES&quot;</span></code>: 網羅的探索（<a class="reference internal" href="ai_tools_manual.html#es"><span class="std std-ref">詳細</span></a>）</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;NTS&quot;</span></code>: Nested Thompson Sampling（<a class="reference internal" href="ai_tools_manual.html#nts"><span class="std std-ref">詳細</span></a>）</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;PDC&quot;</span></code>: PDCによる相図作成（<a class="reference internal" href="ai_tools_manual.html#pdc"><span class="std std-ref">詳細</span></a>）</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;PHYSBO&quot;</span></code>: PHYSBOによるベイズ最適化（<a class="reference internal" href="ai_tools_manual.html#physbo"><span class="std std-ref">詳細</span></a>）</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;PTR&quot;</span></code>: 目標範囲確率最大化（<a class="reference internal" href="ai_tools_manual.html#ptr"><span class="std std-ref">詳細</span></a>）</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;RE&quot;</span></code>: ランダム探索（<a class="reference internal" href="ai_tools_manual.html#re"><span class="std std-ref">詳細</span></a>）</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&quot;RSVM&quot;</span></code>: ランクSVM（<a class="reference internal" href="ai_tools_manual.html#rsvm"><span class="std std-ref">詳細</span></a>）</p></li>
-</ul>
-</li>
-<li><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code>: 実験条件ファイル”candidates_file”を指定します．</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code>: 探索アルゴリズムからの提案ファイル”proposals_file”を指定します．</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code>: 目的関数の個数”n_objectives”を指定します．もちろん，直接，値を指定することもできます．</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">num_proposals</span></code>: 一度のサイクルで探索アルゴリズムが提案する条件数”n_proposals”を指定します．もちろん，直接，値を指定することもできます．</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">output_res</span></code>: “True”を指定することで，”RE”以外の探索アルゴリズムを利用する場合，目的関数の予測値および獲得関数が格納されたoutput_res.csvを得ることができます．デフォルトでは”False”になっています．</p></li>
-</ul>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>アルゴリズムに応じて，追加で引数が必要な場合があります．
-各アルゴリズムの詳細な引数については，上記リンク先の <a class="reference internal" href="ai_tools_manual.html"><span class="doc">AI ツールモジュール</span></a> を参照してください．</p>
-</div>
-<p>例えば，ベイズ最適化による提案を計算する場合は以下のように指定します．</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;PHYSBO&quot;</span><span class="p">,</span>
-                 <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                 <span class="n">output_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                 <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span>
-                 <span class="n">num_proposals</span> <span class="o">=</span> <span class="n">n_proposals</span><span class="p">)</span>
-</pre></div>
-</div>
-</section>
-</section>
-<section id="id9">
-<h2>ロボット実験用インプットファイルの作成およびロボット実験の実行<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">nimo.preparation_input</span></code> を利用し，ロボット実験用インプットファイルを作成し，ロボット実験を実行します．</p>
-<p>この部分は， <strong>扱うロボットに依存して書き換える必要</strong> があります．</p>
-<section id="id10">
-<h3>引数<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">machine</span></code>: 使用するロボットを指定します．”STAN”: 標準形式のモジュール，”NAREE”: NIMS電気化学自動実験ロボット用のモジュールが指定できます．</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code>: 探索アルゴリズムからの提案ファイル”proposals_file”を指定します．</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">input_folder</span></code>: ロボット実験における入力ファイルを格納するフォルダ”input_folder”を指定します．</p></li>
-</ul>
-<p>例えば，標準形式のモジュールを使用する場合は以下のように指定します．</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">nimo</span><span class="o">.</span><span class="n">preparation_input</span><span class="p">(</span><span class="n">machine</span> <span class="o">=</span> <span class="s2">&quot;STAN&quot;</span><span class="p">,</span>
-                         <span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                         <span class="n">input_folder</span> <span class="o">=</span> <span class="n">input_folder</span><span class="p">)</span>
-</pre></div>
-</div>
-</section>
-</section>
-<section id="id11">
-<h2>ロボット実験結果の解析と実験条件ファイルの更新<a class="headerlink" href="#id11" title="Link to this heading"></a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">nimo.analysis_output</span></code> を利用し，ロボット実験の結果を解析し，実験条件ファイルを更新します．</p>
-<p>この部分は， <strong>扱うロボットに依存して書き換える必要</strong> があります．</p>
-<section id="id12">
-<h3>引数<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">machine</span></code>: 使用するロボットを指定します．（”STAN”: 標準形式のモジュール，”NAREE”: NIMS電気化学自動実験ロボット用のモジュール）</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code>: 探索アルゴリズムからの提案ファイル”proposals_file”を指定します．</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code>: 実験条件ファイル”candidates_file”を指定します．</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code>: 目的関数の個数”n_objectives”を指定します．もちろん，直接，値を指定することもできます．</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">output_folder</span></code>: ロボット実験からの出力ファイルを格納するフォルダ”output_folder”を指定します．</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">objectives_info</span></code>: “NAREE”を指定した場合に，実験結果のうちどの特性を目的関数として利用するかを指定します．辞書形式で指定する必要があります．</p></li>
-</ul>
-<p>例えば，標準形式のモジュールを使用する場合は以下のように指定します．</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">nimo</span><span class="o">.</span><span class="n">analysis_output</span><span class="p">(</span><span class="n">machine</span> <span class="o">=</span> <span class="s2">&quot;STAN&quot;</span><span class="p">,</span>
-                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                       <span class="n">output_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span>
-                       <span class="n">output_folder</span> <span class="o">=</span> <span class="n">output_folder</span><span class="p">)</span>
-</pre></div>
-</div>
-</section>
-</section>
-<section id="id13">
-<h2>結果履歴の格納・更新<a class="headerlink" href="#id13" title="Link to this heading"></a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">nimo.history</span></code> を利用することで，最適化結果の履歴を保存できます．</p>
-<section id="id14">
-<h3>引数<a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code>: 実験条件ファイル”candidates_file”を指定します．</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code>: 目的関数の個数”n_objectives”を指定します．もちろん，直接，値を指定することもできます．</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">itt</span></code>: 現在のサイクル数を入力します．指定しない場合，新しく履歴を保存するリストが作成されます．</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">history_file</span></code>: すでに <code class="docutils literal notranslate"><span class="pre">history_file</span></code> を作成済みな場合，ここで指定することで，ファイルが更新されます．指定しない場合，新しく履歴を保存するリストが作成されます．</p></li>
-</ul>
-<p>具体的には，初めて最適化結果を格納する場合以下のように実行します．</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">res_history</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">history</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                             <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">)</span>
-</pre></div>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">res_history</span></code> を更新する場合，</p>
-<p>Kサイクル目に <code class="docutils literal notranslate"><span class="pre">res_history</span></code> を更新する場合，
-以下のように実行します．</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">res_history</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">history</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                             <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span>
-                             <span class="n">itt</span> <span class="o">=</span> <span class="n">K</span><span class="p">,</span>
-                             <span class="n">history_file</span> <span class="o">=</span> <span class="n">res_history</span><span class="p">)</span>
-</pre></div>
-</div>
-</section>
-</section>
-<section id="id15">
-<h2>結果の可視化<a class="headerlink" href="#id15" title="Link to this heading"></a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">nimo.visualization</span></code> を利用することで，結果を可視化することができます．</p>
-<section id="id16">
-<h3>履歴の可視化<a class="headerlink" href="#id16" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">nimo.visualization.plot_history</span></code> を利用することで，履歴を可視化することができます．</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">nimo.visualization.plot_history.cycle</span></code>: 全データのサイクル依存性をプロットすることができます．</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">nimo.visualization.plot_history.best</span></code>: 各サイクルにおける最大値をプロットすることができます．</p></li>
-</ul>
-<section id="id17">
-<h4>引数<a class="headerlink" href="#id17" title="Link to this heading"></a></h4>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code>: 履歴を格納したファイル”res_history”を指定します．</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">num_cycles</span></code>: サイクル数”n_cycles”を指定します．</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">fig_folder</span></code>: 図を出力するフォルダを指定します．指定しない場合， メインスクリプトと同じフォルダに <code class="docutils literal notranslate"><span class="pre">fig</span></code> という名前のフォルダを作成してください．その中に図が保存されます．</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">dpi</span></code>: 図の解像度を指定します．指定しない場合， dpi=72となります．</p></li>
-</ul>
-<p>具体的には，以下のように実行します．</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">nimo</span><span class="o">.</span><span class="n">visualization</span><span class="o">.</span><span class="n">plot_history</span><span class="o">.</span><span class="n">cycle</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">res_history</span><span class="p">,</span>
-                                        <span class="n">num_cycles</span> <span class="o">=</span> <span class="n">n_cycles</span><span class="p">)</span>
-
-<span class="n">nimo</span><span class="o">.</span><span class="n">visualization</span><span class="o">.</span><span class="n">plot_history</span><span class="o">.</span><span class="n">best</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">res_history</span><span class="p">,</span>
-                                       <span class="n">num_cycles</span> <span class="o">=</span> <span class="n">n_cycles</span><span class="p">)</span>
-</pre></div>
-</div>
-</section>
-</section>
-<section id="id18">
-<h3>目的関数の分布の可視化<a class="headerlink" href="#id18" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">nimo.visualization.plot_distribution.plot</span></code> を利用することで，目的関数値の分布を可視化することができます．
-目的関数が１次元の場合は，ヒストグラムとして，２次元，３次元の場合はscatter plotとして出力されます．
-４次元以上は指定しても図は出力されません．</p>
-<section id="id19">
-<h4>引数<a class="headerlink" href="#id19" title="Link to this heading"></a></h4>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code>: 実験条件ファイル”candidates_file”を指定します．</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code>: 目的関数の個数”n_objectives”を指定します．</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">fig_folder</span></code>: 図を出力するフォルダを指定します．指定しない場合， メインスクリプトと同じフォルダに <code class="docutils literal notranslate"><span class="pre">fig</span></code> という名前のフォルダを作成してください．その中に図が保存されます．</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">dpi</span></code>: 図の解像度を指定します．指定しない場合， dpi=72となります．</p></li>
-</ul>
-<p>具体的には，以下のように実行します．</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">nimo</span><span class="o">.</span><span class="n">visualization</span><span class="o">.</span><span class="n">plot_distribution</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                                            <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">)</span>
-</pre></div>
-</div>
-</section>
-</section>
-<section id="id20">
-<h3>相図の可視化<a class="headerlink" href="#id20" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">nimo.visualization.plot_phase_diagram.plot</span></code> を利用することで，予測相図を出力することができます．
-探索アルゴリズムの方法としてPDCを利用する場合に利用できます．
-descriptorの次元が１次元の場合，４次元以上の場合は出力されません．</p>
-<section id="id21">
-<h4>引数<a class="headerlink" href="#id21" title="Link to this heading"></a></h4>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code>: 実験条件ファイル”candidates_file”を指定します．</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">fig_folder</span></code>: 図を出力するフォルダを指定します．指定しない場合， メインスクリプトと同じフォルダに <code class="docutils literal notranslate"><span class="pre">fig</span></code> という名前のフォルダを作成してください．その中に図が保存されます．</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">pdc_estimation</span></code>: 使用するアルゴリズムを選択します．”LC”，”LS”が指定できます．指定しない場合，”LC”が選択されます．</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">dpi</span></code>: 図の解像度を指定します．指定しない場合， dpi=72となります．</p></li>
-</ul>
-<p>具体的には，以下のように実行します．</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">nimo</span><span class="o">.</span><span class="n">visualization</span><span class="o">.</span><span class="n">plot_phase_diagram</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">)</span>
-</pre></div>
-</div>
-</section>
-</section>
-</section>
-<section id="id22">
-<h2>自作モジュールを利用する場合<a class="headerlink" href="#id22" title="Link to this heading"></a></h2>
-<section id="ai-tool-original-py">
-<h3><code class="docutils literal notranslate"><span class="pre">ai_tool_original.py</span></code> の作成<a class="headerlink" href="#ai-tool-original-py" title="Link to this heading"></a></h3>
-<p>自作のAIを利用する場合， <code class="docutils literal notranslate"><span class="pre">ai_tool_original.py</span></code> を作成しメインスクリプトと同じフォルダに格納してください．
-最も基本的な <code class="docutils literal notranslate"><span class="pre">ai_tool_re.py</span></code> を適切に書き換えて作成してください．
-クラス名は以下のように <code class="docutils literal notranslate"><span class="pre">ORIGINAL</span></code> とすることで，GUI版でも使用することができます．</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">ORIGINAL</span><span class="p">():</span>
-</pre></div>
-</div>
-<p>以下のように実行します．</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">ai_tool_original</span>
-<span class="n">ai_tool_original</span><span class="o">.</span><span class="n">ORIGINAL</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                          <span class="n">output_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                          <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span>
-                          <span class="n">num_proposals</span> <span class="o">=</span> <span class="n">n_proposals</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">()</span>
-</pre></div>
-</div>
-</section>
-<section id="preparation-input-original-py">
-<h3><code class="docutils literal notranslate"><span class="pre">preparation_input_original.py</span></code> の作成<a class="headerlink" href="#preparation-input-original-py" title="Link to this heading"></a></h3>
-<p>自作のロボット実験装置を利用する場合， <code class="docutils literal notranslate"><span class="pre">preparation_input_original.py</span></code> を作成しメインスクリプトと同じフォルダに格納してください．
-最も基本的な <code class="docutils literal notranslate"><span class="pre">preparation_input_standard.py</span></code> を適切に書き換えて作成してください．
-クラス名は以下のように <code class="docutils literal notranslate"><span class="pre">ORIGINAL</span></code> とすることで，GUI版でも使用することができます．</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">ORIGINAL</span><span class="p">():</span>
-</pre></div>
-</div>
-<p>以下のように実行します．</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">preparation_input_original</span>
-<span class="n">preparation_input_original</span><span class="o">.</span><span class="n">ORIGINAL</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                                    <span class="n">input_folder</span> <span class="o">=</span> <span class="n">input_folder</span><span class="p">)</span><span class="o">.</span><span class="n">perform</span><span class="p">()</span>
-</pre></div>
-</div>
-</section>
-<section id="analysis-output-original-py">
-<h3><code class="docutils literal notranslate"><span class="pre">analysis_output_original.py</span></code> の作成<a class="headerlink" href="#analysis-output-original-py" title="Link to this heading"></a></h3>
-<p>自作のロボット実験装置を利用する場合， <code class="docutils literal notranslate"><span class="pre">analysis_output_original.py</span></code> を作成しメインスクリプトと同じフォルダに格納してください．
-最も基本的な <code class="docutils literal notranslate"><span class="pre">analysis_output_standard.py</span></code> を適切に書き換えて作成してください．
-クラス名は以下のように <code class="docutils literal notranslate"><span class="pre">ORIGINAL</span></code> とすることで，GUI版でも使用することができます．</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">ORIGINAL</span><span class="p">():</span>
-</pre></div>
-</div>
-<p>以下のように実行します．</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">analysis_output_original</span>
-<span class="n">analysis_output_original</span><span class="o">.</span><span class="n">ORIGINAL</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                                  <span class="n">output_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                                  <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span>
-                                  <span class="n">output_folder</span> <span class="o">=</span> <span class="n">output_folder</span><span class="p">)</span><span class="o">.</span><span class="n">perform</span><span class="p">()</span>
-</pre></div>
-</div>
-</section>
-</section>
-<section id="id23">
-<h2>目的関数を実験条件ファイルに書き込む<a class="headerlink" href="#id23" title="Link to this heading"></a></h2>
-<p>上記 <code class="docutils literal notranslate"><span class="pre">nimo.analysis_output</span></code> 関数では，実験条件ファイルの更新も関数内で実行するようになっています．
-一方で，実験操作を異なるプログラムで実施し，探索アルゴリズムだけを使用したい場合も想定し，
-実験により得られた目的関数を実験ファイルに書き込む関数 <code class="docutils literal notranslate"><span class="pre">nimo.output_update</span></code> を用意しています．</p>
-<section id="id24">
-<h3>引数<a class="headerlink" href="#id24" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code>: 探索アルゴリズムからの提案ファイル”proposals_file”を指定します．</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code>: 実験条件ファイル”candidates_file”を指定します．</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code>: 目的関数の個数”n_objectives”を指定します．もちろん，直接，値を指定することもできます．</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">objective_values</span></code>: 書き込む目的関数をリストとして指定します．順番は”proposals_file”に書かれた順番にしてください．例えば，単目的の場合，objs = [0.5, 1.0, …]，多目的の場合，objs = [[1.1, 3.2], [5, 8.2]…]とリストを準備してください．</p></li>
-</ul>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">nimo</span><span class="o">.</span><span class="n">output_update</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals_file</span><span class="p">,</span>
-                     <span class="n">output_file</span> <span class="o">=</span> <span class="n">candidates_file</span><span class="p">,</span>
-                     <span class="n">num_objectives</span> <span class="o">=</span> <span class="n">n_objectives</span><span class="p">,</span>
-                     <span class="n">objective_values</span> <span class="o">=</span> <span class="n">objs</span><span class="p">)</span>
-</pre></div>
-</div>
-</section>
+<p><a class="reference download internal" download="" href="_downloads/df7172f3aac664ae6de11e078d185b0d/candidates.csv"><code class="xref download docutils literal notranslate"><span class="pre">candidates.csv</span></code></a> をダウンロードして使うこともできます。
+Python の作業ディレクトリに保存した場合は、<code class="docutils literal notranslate"><span class="pre">nimo.selection</span></code> に <code class="docutils literal notranslate"><span class="pre">input_file</span> <span class="pre">=</span> <span class="pre">&quot;candidates.csv&quot;</span></code> と指定します。</p>
 </section>
 <section id="python">
-<h2>提案された実験条件をPythonのリストとして格納する<a class="headerlink" href="#python" title="Link to this heading"></a></h2>
-<p>上記 <code class="docutils literal notranslate"><span class="pre">nimo.selection</span></code> 関数では，proposals_fileとして指定したファイルに実験条件が記載されます．
-これをPython上でリストとして読み込む関数 <code class="docutils literal notranslate"><span class="pre">nimo.proposed_conditions</span></code> を用意しています．
-Python経由でロボット実験装置に実験条件を指定する場合に，実験条件をリストとして得ることができます．
-以下のように指定することで，”proposals.csv”の提案をconditionsというリストで読み込むことができます．</p>
-<section id="id25">
-<h3>引数<a class="headerlink" href="#id25" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code>: 探索アルゴリズムからの提案ファイル”proposals_file”を指定します．</p></li>
-</ul>
+<h3>Python のリストで用意する場合<a class="headerlink" href="#python" title="Link to this heading"></a></h3>
+<p>先頭に列名のリストを置き、続けて実験条件ごとのリストを並べます。
+<strong>未測定の物性値には</strong> <code class="docutils literal notranslate"><span class="pre">None</span></code> <strong>と</strong> <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> <strong>のどちらも使えます。</strong>
+以下では、1 件目は <code class="docutils literal notranslate"><span class="pre">None</span></code> 、3 件目は <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> で表しています。どちらも上の CSV の空欄と同じ扱いです。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">candidates</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span><span class="s2">&quot;x1&quot;</span><span class="p">,</span> <span class="s2">&quot;x2&quot;</span><span class="p">,</span> <span class="s2">&quot;y1&quot;</span><span class="p">,</span> <span class="s2">&quot;y2&quot;</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">1</span><span class="p">,</span>   <span class="mi">0</span><span class="p">,</span>   <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">1</span><span class="p">,</span>   <span class="mf">0.5</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span>   <span class="mi">20</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">1</span><span class="p">,</span>   <span class="mi">1</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">,</span>   <span class="s2">&quot;&quot;</span><span class="p">],</span>
+    <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span>   <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span>
+    <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span>
+    <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span>   <span class="mi">5</span><span class="p">,</span>    <span class="mi">8</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">0</span><span class="p">,</span>   <span class="mi">0</span><span class="p">,</span>   <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">0</span><span class="p">,</span>   <span class="mf">0.5</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">0</span><span class="p">,</span>   <span class="mi">1</span><span class="p">,</span>   <span class="mi">23</span><span class="p">,</span>   <span class="mi">2</span><span class="p">],</span>
+<span class="p">]</span>
+
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>NumPy の <code class="docutils literal notranslate"><span class="pre">np.nan</span></code> も使えます。数値の <code class="docutils literal notranslate"><span class="pre">0</span></code> は測定値として扱います。
+CSV では <code class="docutils literal notranslate"><span class="pre">None</span></code> という文字列を書き込まず、セルを空欄にしてください。
+数値を使う手法では記述子を有限の数値で埋めます。分類用ラベルは <a class="reference internal" href="ai_tools_manual.html"><span class="doc">探索アルゴリズム一覧</span></a> を参照してください。</p>
+</div>
+</section>
+<section id="candidate-constraints">
+<span id="id3"></span><h3>制約条件を候補表に反映する<a class="headerlink" href="#candidate-constraints" title="Link to this heading"></a></h3>
+<p>例えば、上の表の <code class="docutils literal notranslate"><span class="pre">x1</span></code> と <code class="docutils literal notranslate"><span class="pre">x2</span></code> が 2 種類の添加剤の質量（g）で、合計を 1.5 g 以下にする必要があるとします。
+9 通りのうち、両方を 1 g ずつ加える条件だけがこの制約を満たしません。
+CSV では、探索を始める前にこの行を除き、残りの 8 通りを候補表にします。
+物性値を空欄にするだけでは、未測定の候補として提案される可能性があります。</p>
+<p>Python では、次のようにヘッダーを残し、制約を満たす行だけを選びます。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">limited_candidates</span> <span class="o">=</span> <span class="p">[</span><span class="n">candidates</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">candidates</span><span class="p">[</span><span class="mi">1</span><span class="p">:]:</span>
+    <span class="n">x1</span><span class="p">,</span> <span class="n">x2</span> <span class="o">=</span> <span class="n">row</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">x1</span> <span class="o">+</span> <span class="n">x2</span> <span class="o">&lt;=</span> <span class="mf">1.5</span><span class="p">:</span>
+        <span class="n">limited_candidates</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">nimo.selection</span></code> に <code class="docutils literal notranslate"><span class="pre">input_file</span> <span class="pre">=</span> <span class="pre">limited_candidates</span></code> と指定すると、例えば PHYSBO や RE はこの 8 通りの中から次の実験条件を選びます。
+結果を候補 ID で登録する際も、同じ候補表を <code class="docutils literal notranslate"><span class="pre">output_file</span> <span class="pre">=</span> <span class="pre">limited_candidates</span></code> と指定してください。</p>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>COMBI は候補表にない組成も生成します。組成範囲を <code class="docutils literal notranslate"><span class="pre">combi_ranges</span></code> で指定し、生成された組成が実験上の制約を満たすか確認してください。</p>
+</div>
+</section>
+</section>
+<section id="id4">
+<h2>最初の提案から結果登録まで<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>ここでは元の 9 通りの候補表 <code class="docutils literal notranslate"><span class="pre">candidates</span></code> を使い、未測定の条件を上から順に選ぶ <code class="docutils literal notranslate"><span class="pre">ES</span></code> で 2 件を提案します。
+<code class="docutils literal notranslate"><span class="pre">num_objectives</span></code> は候補表の右端にある物性列の総数、<code class="docutils literal notranslate"><span class="pre">num_proposals</span></code> は 1 回に提案する実験数です。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">proposals</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;ES&quot;</span><span class="p">,</span>
+                           <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                           <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                           <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                           <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">proposals</span><span class="p">)</span>  <span class="c1"># [[&#39;actions&#39;, &#39;x1&#39;, &#39;x2&#39;], [0, 1.0, 0.0], [2, 1.0, 1.0]]</span>
+
+<span class="n">nimo</span><span class="o">.</span><span class="n">output_update</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals</span><span class="p">,</span>
+                   <span class="n">output_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                   <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                   <span class="n">objective_values</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">15</span><span class="p">],</span> <span class="p">[</span><span class="mi">18</span><span class="p">,</span> <span class="mi">9</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">candidates</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>  <span class="c1"># [1, 0, 10, 15]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">candidates</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>  <span class="c1"># [1, 1, 18, 9]</span>
+</pre></div>
+</div>
+<p>提案表の先頭列 <code class="docutils literal notranslate"><span class="pre">actions</span></code> はヘッダーを除き 0 から数えた候補 ID です。
+この例では ID 0 と 2 が選ばれ、測定結果が <code class="docutils literal notranslate"><span class="pre">candidates[1]</span></code> と <code class="docutils literal notranslate"><span class="pre">candidates[3]</span></code> に登録されます。
+結果を登録するまで候補表の行の順序は変えないでください。</p>
+<p><a class="reference download internal" download="" href="_downloads/98c20fa65948537497b5253e82048544/first_batch.py"><code class="xref download docutils literal notranslate"><span class="pre">first_batch.py</span></code></a> で候補表の作成から結果登録までをまとめて実行できます。</p>
+</section>
+<section id="id5">
+<h2>CSV とリストを使い分ける<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">nimo.selection</span></code> は候補表を変更しません。入力と出力の形式は独立して選びます。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code></p></th>
+<th class="head"><p>提案の取得先</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CSV パスまたはリスト</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>戻り値のリスト（ヘッダーあり）</p></td>
+</tr>
+<tr class="row-odd"><td><p>CSV パスまたはリスト</p></td>
+<td><p>提案 CSV のパス</p></td>
+<td><p>指定した CSV（戻り値は <code class="docutils literal notranslate"><span class="pre">selection</span></code> インスタンス）</p></td>
+</tr>
+</tbody>
+</table>
+<section id="id6">
+<h3>CSV を使って同じ実験を行う<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>先ほどのリストの例と同じ 2 件を、今度は CSV で提案・登録します。
+<a class="reference download internal" download="" href="_downloads/df7172f3aac664ae6de11e078d185b0d/candidates.csv"><code class="xref download docutils literal notranslate"><span class="pre">candidates.csv</span></code></a> と <a class="reference download internal" download="" href="_downloads/8f98db155fbe5e2ae2a8e21d09ae644e/csv_loop.py"><code class="xref download docutils literal notranslate"><span class="pre">csv_loop.py</span></code></a>
+を新しいフォルダに保存し、そのフォルダで実行してください。最後の手順で候補 CSV を更新します。</p>
+<p><strong>1. 次の実験条件を 2 件提案する</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">nimo.selection</span></code> が <code class="docutils literal notranslate"><span class="pre">candidates.csv</span></code> を読み、提案を <code class="docutils literal notranslate"><span class="pre">proposals.csv</span></code> に書き出します。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;ES&quot;</span><span class="p">,</span>
+               <span class="n">input_file</span> <span class="o">=</span> <span class="s2">&quot;candidates.csv&quot;</span><span class="p">,</span>
+               <span class="n">output_file</span> <span class="o">=</span> <span class="s2">&quot;proposals.csv&quot;</span><span class="p">,</span>
+               <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+               <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">)</span>
+
+</pre></div>
+</div>
+<p><strong>2. 提案された条件で実験する</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">nimo.proposed_conditions</span></code> を使うと、提案 CSV から候補 ID を除いた実験条件だけを取得できます。</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">conditions</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">proposed_conditions</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="s2">&quot;proposals.csv&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">conditions</span><span class="p">)</span>  <span class="c1"># [[1.0, 0.0], [1.0, 1.0]]</span>
+
+</pre></div>
+</div>
+<p>例えば、二つの条件で次の測定値が得られたとします。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>提案順</p></th>
+<th class="head"><p>実験条件 <code class="docutils literal notranslate"><span class="pre">[x1,</span> <span class="pre">x2]</span></code></p></th>
+<th class="head"><p>測定値 <code class="docutils literal notranslate"><span class="pre">[y1,</span> <span class="pre">y2]</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1 件目</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">0]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">15]</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>2 件目</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">1]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[18,</span> <span class="pre">9]</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>3. 測定値を候補表に登録する</strong></p>
+<p>測定値を提案順に並べて <code class="docutils literal notranslate"><span class="pre">nimo.output_update</span></code> に渡します。
+今度は <code class="docutils literal notranslate"><span class="pre">proposals.csv</span></code> が入力です。提案 CSV の候補 ID を使い、<code class="docutils literal notranslate"><span class="pre">candidates.csv</span></code> の該当する行に測定値を書き込みます。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">values</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">15</span><span class="p">],</span>
+          <span class="p">[</span><span class="mi">18</span><span class="p">,</span>  <span class="mi">9</span><span class="p">]]</span>
+
+<span class="n">nimo</span><span class="o">.</span><span class="n">output_update</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="s2">&quot;proposals.csv&quot;</span><span class="p">,</span>
+                   <span class="n">output_file</span> <span class="o">=</span> <span class="s2">&quot;candidates.csv&quot;</span><span class="p">,</span>
+                   <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                   <span class="n">objective_values</span> <span class="o">=</span> <span class="n">values</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
+</section>
+<section id="id7">
+<h2>相図作成チュートリアル<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<p>温度と圧力から相を決める模擬装置を使い、PDC による提案と測定を繰り返します。
+<a class="reference external" href="tutorial/tutorial_jp.ipynb">ノートブック</a> と <a class="reference external" href="tutorial/candidates.csv">候補 CSV</a> をダウンロードするか、
+<a class="reference external" href="https://colab.research.google.com/github/NIMS-DA/nimo/blob/main/docs/ja/tutorial/tutorial_jp.ipynb">Google Colab で公開版を開く</a> ことができます。</p>
 </section>
 </section>
 
@@ -621,19 +375,19 @@ Python経由でロボット実験装置に実験条件を指定する場合に�
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="install.html" class="btn btn-neutral float-left" title="インストール" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="main_sample.html" class="btn btn-neutral float-right" title="メインスクリプト例" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="measurements.html" class="btn btn-neutral float-right" title="実験結果の登録" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024-, NIMO developers.</p>
+    <p>&#169; Copyright 2024–2026, NIMO developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
     provided by <a href="https://readthedocs.org">Read the Docs</a>.
-   
+
 
 </footer>
         </div>
@@ -642,20 +396,9 @@ Python経由でロボット実験装置に実験条件を指定する場合に�
   </div>
   <script>
       jQuery(function () {
-          SphinxRtdTheme.Navigation.enable(false);
+          SphinxRtdTheme.Navigation.enable(true);
       });
   </script>
-    <!-- Theme Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-XXXXXXX-1"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'UA-XXXXXXX-1', {
-          'anonymize_ip': false,
-      });
-    </script> 
 
 </body>
 </html>

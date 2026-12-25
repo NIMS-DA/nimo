@@ -1,21 +1,14 @@
-import sys
-import os
 
+from ._selection_io import candidate_header, numeric_candidates, require_candidates, write_proposals
 import numpy as np
 import random
-import copy
-import csv
 
 import physbo
 import itertools 
 
 
 class COMBI():
-    """Class of BOCOMBI
-
-    This class can select the next candidates by Bayesian optimization based on PHYSBO package.
-
-    """
+    """Generate a composition spread by varying selected element pairs."""
 
     def __init__(self, input_file, output_file, num_objectives, num_proposals, physbo_score, minimization, combi_ranges, spread_elements):
         """Constructor
@@ -70,7 +63,7 @@ class COMBI():
 
         """
 
-        arr = np.genfromtxt(self.input_file, skip_header=1, delimiter=',')
+        arr = numeric_candidates(self.input_file, self.num_objectives)
 
         arr_train = arr[~np.isnan(arr[:, - 1]), :]
         arr_test = arr[np.isnan(arr[:, - 1]), :]
@@ -154,21 +147,9 @@ class COMBI():
 
 
         # Create candidates data space
-        inclination_elements = self.spread_elements
-        
-        del_list = []
-        for ii in range(len(best)):
-            if best[ii] == 0:
-
-                for jj in range(len(inclination_elements)):
-                    if ii in inclination_elements[jj]:
-                        del_list.append(jj)
-
-
-        remain_list = np.sort(list(set([ii for ii in range(len(best))]) - set(del_list)))
-
-        inclination_elements = np.array(inclination_elements)[remain_list].tolist()
-
+        # There may be more or fewer spread pairs than elements.
+        inclination_elements = [pair for pair in self.spread_elements
+                                if best[pair[0]] != 0 and best[pair[1]] != 0]
 
         cand_processes = []
         red_inclination_elements = []
@@ -211,11 +192,7 @@ class COMBI():
                     cand_processes.append(process)
 
         if len(red_inclination_elements) == 0:
-            print("!!!!Impossible to perform composition-spread!!!!")
-        
-            import sys
-            sys.exit()
-
+            raise ValueError("No feasible composition spread for the selected element pairs.")
 
         if self.score == "RE":
 
@@ -235,9 +212,7 @@ class COMBI():
             inclination_index = np.argmax(av_acquisitions)
         
 
-        f = open(self.input_file, 'r')
-        reader = csv.reader(f)
-        header = next(reader)
+        header = candidate_header(self.input_file)
 
         elements = []
         for ii in range(len(header) - self.num_objectives):
@@ -247,22 +222,17 @@ class COMBI():
         print(elements[red_inclination_elements[inclination_index][0]], elements[red_inclination_elements[inclination_index][1]])
 
 
-        f = open(self.input_file, 'r')
-        reader = csv.reader(f)
-        header = next(reader)
-
         proposal_data = [['actions'] + elements]
 
         for ii in range(self.num_proposals):
 
-            proposal_data.append([-1] + list(cand_processes[inclination_index * self.num_proposals + ii]))
+            values = cand_processes[inclination_index * self.num_proposals + ii]
+            if self.output_file is None:
+                values = [float(v) for v in values]
+            proposal_data.append([-1] + list(values))
 
 
-        with open(self.output_file, 'w') as f:
-            writer = csv.writer(f)
-            writer.writerows(proposal_data)
-
-
+        self.proposal_result = write_proposals(self.output_file, proposal_data)
         return best_action
 
 
@@ -274,18 +244,24 @@ class COMBI():
         This function do not depend on robot.
 
         Returns:
-            True (str) for success.
+            Proposal rows for output_file=None, otherwise 'True'.
 
         """
 
+        if self.num_proposals < 2:
+            raise ValueError("COMBI requires at least two proposals for a composition spread.")
         print("Start selection of proposals by COMBI!")
 
         t_train, X_all, train_actions, test_actions = self.load_data()
 
-        actions = self.calc_ai(t_train = t_train, X_all = X_all, 
-        train_actions = train_actions, test_actions = test_actions)
+        # One unmeasured anchor generates the entire composition spread.
+        require_candidates(test_actions, 1)
+        if not len(train_actions) and self.score != "RE":
+            raise ValueError("COMBI requires measured data or physbo_score='RE'.")
+        self.calc_ai(t_train=t_train, X_all=X_all, train_actions=train_actions,
+                     test_actions=test_actions)
 
         
         print("Finish selection of proposals!")
 
-        return 'True'
+        return self.proposal_result

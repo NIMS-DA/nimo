@@ -1,38 +1,41 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="./">
+<html class="writer-html5" lang="ja" data-content_root="./">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>nimo.output_tools package &mdash; NIMO 2.0.0 documentation</title>
+  <title>nimo.output_tools &mdash; NIMO 3.0.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/nimo.css?v=139c2d1c" />
 
-  
+
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=51b770b3"></script>
+      <script src="_static/documentation_options.js?v=35ddf45b"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
     <script src="_static/js/theme.js"></script>
-    <link rel="index" title="Index" href="genindex.html" />
-    <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="nimo.visualization package" href="nimo.visualization.html" />
-    <link rel="prev" title="nimo.input_tools package" href="nimo.input_tools.html" /> 
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="nimo.visualization" href="nimo.visualization.html" />
+    <link rel="prev" title="nimo.input_tools" href="nimo.input_tools.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
-        <div class="wy-side-nav-search"  style="background: #2980B9" >
+        <div class="wy-side-nav-search" >
 
-          
-          
+
+
+
           <a href="index.html">
-            
+
               <img src="_static/NIMO.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
@@ -42,53 +45,52 @@
     <input type="hidden" name="area" value="default" />
   </form>
 </div>
+
+
+
+  <div class="nimo-edition">
+    <span>v3.0.0</span>
+    <a hreflang="en" lang="en" href="../en/nimo.output_tools.html">English</a>
+  </div>
+
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">はじめに</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="introduction.html">はじめに</a></li>
 <li class="toctree-l1"><a class="reference internal" href="install.html">インストール</a></li>
 <li class="toctree-l1"><a class="reference internal" href="basic_usage.html">基本的な使い方</a></li>
-<li class="toctree-l1"><a class="reference internal" href="main_sample.html">メインスクリプト例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">実験計画とデータ管理</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="measurements.html">実験結果の登録</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objectives.html">探索に使う物性を選ぶ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ai_tools_manual.html">探索アルゴリズム一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="main_sample.html">実行例とサンプルコード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integration.html">装置連携・履歴・可視化</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ivoryos.html">IvoryOSインターフェース</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ai_tools_manual.html">AI ツールモジュール</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="api.html">API Reference</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="nimo.html">nimo package</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.ai_tools.html">nimo.ai_tools package</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.input_tools.html">nimo.input_tools package</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">nimo.output_tools package</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#module-nimo.output_tools.analysis_output_combat">nimo.output_tools.analysis_output_combat module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#nimo.output_tools.analysis_output_combat.COMBAT"><code class="docutils literal notranslate"><span class="pre">COMBAT</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">リファレンス</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="api.html">API リファレンス</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="nimo.html">公開 API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nimo.ai_tools.html">nimo.ai_tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nimo.input_tools.html">nimo.input_tools</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">nimo.output_tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#module-nimo.output_tools.analysis_output_insert">nimo.output_tools.analysis_output_insert</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-nimo.output_tools.analysis_output_standard">nimo.output_tools.analysis_output_standard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-nimo.output_tools.analysis_output_update">nimo.output_tools.analysis_output_update</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#module-nimo.output_tools.analysis_output_naree">nimo.output_tools.analysis_output_naree module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#nimo.output_tools.analysis_output_naree.NAREE"><code class="docutils literal notranslate"><span class="pre">NAREE</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="nimo.visualization.html">nimo.visualization</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#module-nimo.output_tools.analysis_output_sd8">nimo.output_tools.analysis_output_sd8 module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#nimo.output_tools.analysis_output_sd8.SD8"><code class="docutils literal notranslate"><span class="pre">SD8</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#module-nimo.output_tools.analysis_output_standard">nimo.output_tools.analysis_output_standard module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#nimo.output_tools.analysis_output_standard.Standard"><code class="docutils literal notranslate"><span class="pre">Standard</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#module-nimo.output_tools.analysis_output_update">nimo.output_tools.analysis_output_update module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#nimo.output_tools.analysis_output_update.Update"><code class="docutils literal notranslate"><span class="pre">Update</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.visualization.html">nimo.visualization package</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
 </ul>
 
         </div>
       </div>
     </nav>
 
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
           <a href="index.html">NIMO</a>
       </nav>
@@ -98,8 +100,8 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="api.html">API Reference</a></li>
-      <li class="breadcrumb-item active">nimo.output_tools package</li>
+          <li class="breadcrumb-item"><a href="api.html">API リファレンス</a></li>
+      <li class="breadcrumb-item active">nimo.output_tools</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -107,456 +109,36 @@
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
-  <section id="nimo-output-tools-package">
-<h1>nimo.output_tools package<a class="headerlink" href="#nimo-output-tools-package" title="Link to this heading"></a></h1>
-<section id="module-nimo.output_tools.analysis_output_combat">
-<span id="nimo-output-tools-analysis-output-combat-module"></span><h2>nimo.output_tools.analysis_output_combat module<a class="headerlink" href="#module-nimo.output_tools.analysis_output_combat" title="Link to this heading"></a></h2>
+
+  <section id="nimo-output-tools">
+<h1>nimo.output_tools<a class="headerlink" href="#nimo-output-tools" title="Link to this heading"></a></h1>
+<section id="module-nimo.output_tools.analysis_output_insert">
+<span id="nimo-output-tools-analysis-output-insert"></span><h2>nimo.output_tools.analysis_output_insert<a class="headerlink" href="#module-nimo.output_tools.analysis_output_insert" title="Link to this heading"></a></h2>
+<p>Insert measured properties by matching the descriptors of existing candidates.</p>
 <dl class="py class">
-<dt class="sig sig-object py" id="nimo.output_tools.analysis_output_combat.COMBAT">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.output_tools.analysis_output_combat.</span></span><span class="sig-name descname"><span class="pre">COMBAT</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_folder</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_combat.COMBAT" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Class of COMBAT</p>
-<p>This class can perform analysis of outputs from robot.</p>
+<dt class="sig sig-object py" id="nimo.output_tools.analysis_output_insert.Insert">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.output_tools.analysis_output_insert.</span></span><span class="sig-name descname"><span class="pre">Insert</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ndigits</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">objective_indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overwrite</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_insert.Insert" title="Link to this definition"></a></dt>
+<dd><p>Match measurements to existing candidates by rounded numeric descriptors.</p>
 <dl class="py method">
-<dt class="sig sig-object py" id="nimo.output_tools.analysis_output_combat.COMBAT.extract_objectives">
-<span class="sig-name descname"><span class="pre">extract_objectives</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_folder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p_List</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_combat.COMBAT.extract_objectives" title="Link to this definition"></a></dt>
-<dd><p>Extracting objective values from output files by robot</p>
-<p>This function DEPENDS on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>num_objectives</strong> (<em>int</em>) – the number of objectives</p></li>
-<li><p><strong>output_folder</strong> (<em>str</em>) – the folder where the results by machine are stored</p></li>
-<li><p><strong>p_List</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list of proposals</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True for success, False otherwise.
-o_List (list[float]): the list of objectives</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>res (bool)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.output_tools.analysis_output_combat.COMBAT.load_data">
-<span class="sig-name descname"><span class="pre">load_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_combat.COMBAT.load_data" title="Link to this definition"></a></dt>
-<dd><p>Loading proposals</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>input_file</strong> (<em>str</em>) – the file for proposals from MI algorithm</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True for success, False otherwise.
-p_List (list[float]): list of proposals</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>res (bool)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.output_tools.analysis_output_combat.COMBAT.perform">
-<span class="sig-name descname"><span class="pre">perform</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_combat.COMBAT.perform" title="Link to this definition"></a></dt>
-<dd><p>perfroming analysis of output from robots</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True for success, False otherwise.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>res (str)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.output_tools.analysis_output_combat.COMBAT.recieve_exit_message">
-<span class="sig-name descname"><span class="pre">recieve_exit_message</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">output_folder</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_combat.COMBAT.recieve_exit_message" title="Link to this definition"></a></dt>
-<dd><p>Recieving exit message from machine</p>
-<p>This function DEPENDS on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>output_folder</strong> (<em>str</em>) – the folder where the results by machine are stored</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True for success, False otherwise.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>res (bool)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.output_tools.analysis_output_combat.COMBAT.update_candidate_file">
-<span class="sig-name descname"><span class="pre">update_candidate_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p_List</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">o_List</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_combat.COMBAT.update_candidate_file" title="Link to this definition"></a></dt>
-<dd><p>Updating candidates</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>num_objectives</strong> (<em>int</em>) – the number of objectives</p></li>
-<li><p><strong>output_file</strong> (<em>str</em>) – the file for candidates</p></li>
-<li><p><strong>o_List</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list of objectives</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True for success, False otherwise.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>res (bool)</p>
-</dd>
-</dl>
-</dd></dl>
-
-</dd></dl>
-
-</section>
-<section id="module-nimo.output_tools.analysis_output_naree">
-<span id="nimo-output-tools-analysis-output-naree-module"></span><h2>nimo.output_tools.analysis_output_naree module<a class="headerlink" href="#module-nimo.output_tools.analysis_output_naree" title="Link to this heading"></a></h2>
-<dl class="py class">
-<dt class="sig sig-object py" id="nimo.output_tools.analysis_output_naree.NAREE">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.output_tools.analysis_output_naree.</span></span><span class="sig-name descname"><span class="pre">NAREE</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_folder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">objectives_info</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_naree.NAREE" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Class of NAREE</p>
-<p>This class can create input file for robot experiments and start the robot experiments.</p>
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.output_tools.analysis_output_naree.NAREE.extract_objectives">
-<span class="sig-name descname"><span class="pre">extract_objectives</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_folder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p_List</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_naree.NAREE.extract_objectives" title="Link to this definition"></a></dt>
-<dd><p>Extracting objective values from output files by robot</p>
-<p>This function DEPENDS on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>num_objectives</strong> (<em>int</em>) – the number of objectives</p></li>
-<li><p><strong>output_folder</strong> (<em>str</em>) – the folder where the results by machine are stored</p></li>
-<li><p><strong>p_List</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list of proposals</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True for success, False otherwise.
-o_List (list[float]): the list of objectives</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>res (bool)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.output_tools.analysis_output_naree.NAREE.load_data">
-<span class="sig-name descname"><span class="pre">load_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_naree.NAREE.load_data" title="Link to this definition"></a></dt>
-<dd><p>Loading proposals</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>input_file</strong> (<em>str</em>) – the file for proposals from MI algorithm</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True for success, False otherwise.
-p_List (list[float]): list of proposals</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>res (bool)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.output_tools.analysis_output_naree.NAREE.objectives_create_SD8">
-<span class="sig-name descname"><span class="pre">objectives_create_SD8</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">result_folder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_folder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p_List</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_naree.NAREE.objectives_create_SD8" title="Link to this definition"></a></dt>
-<dd><dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>num_objectives</strong> (<em>int</em>) – the number of objectives</p></li>
-<li><p><strong>result_folder</strong> (<em>str</em>) – the folder where the results of measurement SD8 stored</p></li>
-<li><p><strong>output_folder</strong> (<em>str</em>) – the folder where the results by machine are stored</p></li>
-<li><p><strong>p_List</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list of proposals</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True for success, False otherwise.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>res (bool)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.output_tools.analysis_output_naree.NAREE.objects_retrieval">
-<span class="sig-name descname"><span class="pre">objects_retrieval</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chno</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">measPath</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_naree.NAREE.objects_retrieval" title="Link to this definition"></a></dt>
-<dd><dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>chno</strong> (<em>int</em>) – Measurement channel number (1 to 96)</p></li>
-<li><p><strong>measPath</strong> (<em>str</em>) – Folder containing measurement results</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True for success, False otherwise.
-objData(list): Measurement results</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>res (bool)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.output_tools.analysis_output_naree.NAREE.perform">
-<span class="sig-name descname"><span class="pre">perform</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_naree.NAREE.perform" title="Link to this definition"></a></dt>
-<dd><p>perfroming analysis of output from robots</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True for success, False otherwise.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>res (str)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.output_tools.analysis_output_naree.NAREE.recieve_exit_message">
-<span class="sig-name descname"><span class="pre">recieve_exit_message</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_naree.NAREE.recieve_exit_message" title="Link to this definition"></a></dt>
-<dd><p>Recieving exit message from machine</p>
-<p>This function DEPENDS on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True for success, False otherwise.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>res (bool)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.output_tools.analysis_output_naree.NAREE.resultInput">
-<span class="sig-name descname"><span class="pre">resultInput</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">finalVoltage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">onecyclesteptime</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cou_data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">op_data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">op_diff_data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxmin_data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_naree.NAREE.resultInput" title="Link to this definition"></a></dt>
-<dd><dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>num</strong> (<em>int</em>) – the number of cycle of SD8 measurements</p></li>
-<li><p><strong>finalVoltage</strong> (<em>str</em>) – the final voltage</p></li>
-<li><p><strong>onecyclesteptime</strong> (<em>str</em>) – the step time of final discharge mode at 1st cycle</p></li>
-<li><p><strong>cou_data</strong> (<em>list</em>) – the Coulombic efficiency for each cycle</p></li>
-<li><p><strong>op_data</strong> (<em>list</em>) – the over potential for each cycle</p></li>
-<li><p><strong>op_diff_data</strong> (<em>list</em>) – the difference of over potential for each cycle</p></li>
-<li><p><strong>maxmin_data</strong> (<em>list</em>) – the maximum/minimum of voltage for each cycle</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>the list of objectives shown in Note</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>objData(list)</p>
-</dd>
-</dl>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>FinalVoltage: Final Voltage</p>
-<p>StepCycle: 1cycle steptime</p>
-<p>CE1: Cycle1 Coulombic efficiency</p>
-<p>CE2: Cycle2 Coulombic efficiency</p>
-<p>CE3: Cycle3 Coulombic efficiency</p>
-<p>CEVE: Cycle2 Cycle3 Coulombic efficiency average</p>
-<p>Cha12mv2, Cha13mv2, Cha23mv2: Cycle2 Charge Voltage</p>
-<p>Dis12mv2, Dis13mv2, Dis23mv2: Cycle2 Discharge Voltage</p>
-<p>OP1_2mv2, OP1_3mv2, OP2_3mv2: Cycle2 over potentiol</p>
-<p>Cha12mv3, Cha13mv3, Cha23mv3: Cycle3 Charge Voltage</p>
-<p>Dis12mv3, Dis13mv3, Dis23mv3: Cycle3 Discharge Voltage</p>
-<p>OP1_2mv3, OP1_3mv3, OP2_3mv3: Cycle3 over potentiol</p>
-<p>DiFF12, DiFF13, DiFF23: Cycle voltage differrence</p>
-<p>minMaxchdiff2, minMaxdisdiff2, minMaxchdiff3, minMaxdisdiff3: min and max for charge and discharge in Cycle2 and Cycle3</p>
-</div>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.output_tools.analysis_output_naree.NAREE.udp_Receive">
-<span class="sig-name descname"><span class="pre">udp_Receive</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_naree.NAREE.udp_Receive" title="Link to this definition"></a></dt>
-<dd><p>Receiving messages using UDP</p>
-<p>This function DEPEND on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True for success, False otherwise.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>res (bool)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.output_tools.analysis_output_naree.NAREE.update_candidate_file">
-<span class="sig-name descname"><span class="pre">update_candidate_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">o_List</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_naree.NAREE.update_candidate_file" title="Link to this definition"></a></dt>
-<dd><p>Updating candidates</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>num_objectives</strong> (<em>int</em>) – the number of objectives</p></li>
-<li><p><strong>output_file</strong> (<em>str</em>) – the file for candidates</p></li>
-<li><p><strong>o_List</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list of objectives</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True for success, False otherwise.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>res (bool)</p>
-</dd>
-</dl>
-</dd></dl>
-
-</dd></dl>
-
-</section>
-<section id="module-nimo.output_tools.analysis_output_sd8">
-<span id="nimo-output-tools-analysis-output-sd8-module"></span><h2>nimo.output_tools.analysis_output_sd8 module<a class="headerlink" href="#module-nimo.output_tools.analysis_output_sd8" title="Link to this heading"></a></h2>
-<dl class="py class">
-<dt class="sig sig-object py" id="nimo.output_tools.analysis_output_sd8.SD8">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.output_tools.analysis_output_sd8.</span></span><span class="sig-name descname"><span class="pre">SD8</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_folder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_n</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_sd8.SD8" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Class of Standard</p>
-<p>This class can perform analysis of outputs from robot.</p>
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.output_tools.analysis_output_sd8.SD8.extract_objectives">
-<span class="sig-name descname"><span class="pre">extract_objectives</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p_List</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_sd8.SD8.extract_objectives" title="Link to this definition"></a></dt>
-<dd><p>Extracting objective values from output files by robot</p>
-<p>This function DEPENDS on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>num_objectives</strong> (<em>int</em>) – the number of objectives</p></li>
-<li><p><strong>output_folder</strong> (<em>str</em>) – the folder where the results by machine are stored</p></li>
-<li><p><strong>p_List</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list of proposals</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True for success, False otherwise.
-o_List (list[float]): the list of objectives</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>res (bool)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.output_tools.analysis_output_sd8.SD8.load_data">
-<span class="sig-name descname"><span class="pre">load_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_sd8.SD8.load_data" title="Link to this definition"></a></dt>
-<dd><p>Loading proposals</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>input_file</strong> (<em>str</em>) – the file for proposals from MI algorithm</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True for success, False otherwise.
-p_List (list[float]): list of proposals</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>res (bool)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.output_tools.analysis_output_sd8.SD8.perform">
-<span class="sig-name descname"><span class="pre">perform</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_sd8.SD8.perform" title="Link to this definition"></a></dt>
-<dd><p>perfroming analysis of output from robots</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True for success, False otherwise.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>res (str)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.output_tools.analysis_output_sd8.SD8.recieve_exit_message">
-<span class="sig-name descname"><span class="pre">recieve_exit_message</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_sd8.SD8.recieve_exit_message" title="Link to this definition"></a></dt>
-<dd><p>Recieving exit message from machine</p>
-<p>This function DEPENDS on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>output_folder</strong> (<em>str</em>) – the folder where the results by machine are stored</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True for success, False otherwise.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>res (bool)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.output_tools.analysis_output_sd8.SD8.update_candidate_file">
-<span class="sig-name descname"><span class="pre">update_candidate_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">o_List</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_sd8.SD8.update_candidate_file" title="Link to this definition"></a></dt>
-<dd><p>Updating candidates</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>num_objectives</strong> (<em>int</em>) – the number of objectives</p></li>
-<li><p><strong>output_file</strong> (<em>str</em>) – the file for candidates</p></li>
-<li><p><strong>o_List</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list of objectives</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True for success, False otherwise.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>res (bool)</p>
-</dd>
-</dl>
+<dt class="sig sig-object py" id="nimo.output_tools.analysis_output_insert.Insert.measurements">
+<span class="sig-name descname"><span class="pre">measurements</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">candidates</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_insert.Insert.measurements" title="Link to this definition"></a></dt>
+<dd><p>Use rounding for lookup only, preserving original descriptor precision.</p>
 </dd></dl>
 
 </dd></dl>
 
 </section>
 <section id="module-nimo.output_tools.analysis_output_standard">
-<span id="nimo-output-tools-analysis-output-standard-module"></span><h2>nimo.output_tools.analysis_output_standard module<a class="headerlink" href="#module-nimo.output_tools.analysis_output_standard" title="Link to this heading"></a></h2>
+<span id="nimo-output-tools-analysis-output-standard"></span><h2>nimo.output_tools.analysis_output_standard<a class="headerlink" href="#module-nimo.output_tools.analysis_output_standard" title="Link to this heading"></a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="nimo.output_tools.analysis_output_standard.Standard">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.output_tools.analysis_output_standard.</span></span><span class="sig-name descname"><span class="pre">Standard</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_folder</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_standard.Standard" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Class of Standard</p>
+<dd><p>Class of Standard</p>
 <p>This class can perform analysis of outputs from robot.</p>
 <dl class="py method">
-<dt class="sig sig-object py" id="nimo.output_tools.analysis_output_standard.Standard.extract_objectives">
-<span class="sig-name descname"><span class="pre">extract_objectives</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_folder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p_List</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_standard.Standard.extract_objectives" title="Link to this definition"></a></dt>
-<dd><p>Extracting objective values from output files by robot</p>
-<p>This function DEPENDS on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>num_objectives</strong> (<em>int</em>) – the number of objectives</p></li>
-<li><p><strong>output_folder</strong> (<em>str</em>) – the folder where the results by machine are stored</p></li>
-<li><p><strong>p_List</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list of proposals</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True for success, False otherwise.
-o_List (list[float]): the list of objectives</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>res (bool)</p>
-</dd>
-</dl>
+<dt class="sig sig-object py" id="nimo.output_tools.analysis_output_standard.Standard.perform">
+<span class="sig-name descname"><span class="pre">perform</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_standard.Standard.perform" title="Link to this definition"></a></dt>
+<dd><p>Wait for the completion marker and register the results in proposal order.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -565,30 +147,15 @@ o_List (list[float]): the list of objectives</p>
 <dd><p>Loading proposals</p>
 <p>This function do not depend on robot.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>input_file</strong> (<em>str</em>) – the file for proposals from MI algorithm</p>
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>input_file</strong> (<em>str</em>) -- the file for proposals from MI algorithm</p>
 </dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
 <dd class="field-even"><p>True for success, False otherwise.
 p_List (list[float]): list of proposals</p>
 </dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
 <dd class="field-odd"><p>res (bool)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.output_tools.analysis_output_standard.Standard.perform">
-<span class="sig-name descname"><span class="pre">perform</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_standard.Standard.perform" title="Link to this definition"></a></dt>
-<dd><p>perfroming analysis of output from robots</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True for success, False otherwise.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>res (str)</p>
 </dd>
 </dl>
 </dd></dl>
@@ -599,105 +166,44 @@ p_List (list[float]): list of proposals</p>
 <dd><p>Recieving exit message from machine</p>
 <p>This function DEPENDS on robot.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>output_folder</strong> (<em>str</em>) – the folder where the results by machine are stored</p>
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>output_folder</strong> (<em>str</em>) -- the folder where the results by machine are stored</p>
 </dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
 <dd class="field-even"><p>True for success, False otherwise.</p>
 </dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
 <dd class="field-odd"><p>res (bool)</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="nimo.output_tools.analysis_output_standard.Standard.extract_objectives">
+<span class="sig-name descname"><span class="pre">extract_objectives</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_folder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p_List</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_standard.Standard.extract_objectives" title="Link to this definition"></a></dt>
+<dd><p>Read the first num_objectives columns of each headerless result row.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="nimo.output_tools.analysis_output_standard.Standard.update_candidate_file">
 <span class="sig-name descname"><span class="pre">update_candidate_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">o_List</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_standard.Standard.update_candidate_file" title="Link to this definition"></a></dt>
-<dd><p>Updating candidates</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>num_objectives</strong> (<em>int</em>) – the number of objectives</p></li>
-<li><p><strong>output_file</strong> (<em>str</em>) – the file for candidates</p></li>
-<li><p><strong>o_List</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list of objectives</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True for success, False otherwise.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>res (bool)</p>
-</dd>
-</dl>
+<dd><p>Validate the entire batch and preserve measured values for blank cells.</p>
 </dd></dl>
 
 </dd></dl>
 
 </section>
 <section id="module-nimo.output_tools.analysis_output_update">
-<span id="nimo-output-tools-analysis-output-update-module"></span><h2>nimo.output_tools.analysis_output_update module<a class="headerlink" href="#module-nimo.output_tools.analysis_output_update" title="Link to this heading"></a></h2>
+<span id="nimo-output-tools-analysis-output-update"></span><h2>nimo.output_tools.analysis_output_update<a class="headerlink" href="#module-nimo.output_tools.analysis_output_update" title="Link to this heading"></a></h2>
+<p>Update candidate properties by the action IDs returned by selection.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="nimo.output_tools.analysis_output_update.Update">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.output_tools.analysis_output_update.</span></span><span class="sig-name descname"><span class="pre">Update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">objective_values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_update.Update" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Class of Standard</p>
-<p>This class can perform analysis of outputs from robot.</p>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.output_tools.analysis_output_update.</span></span><span class="sig-name descname"><span class="pre">Update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">objective_values</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">objective_indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overwrite</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_update.Update" title="Link to this definition"></a></dt>
+<dd><p>Match measurements to existing candidates by zero-based action ID.</p>
 <dl class="py method">
-<dt class="sig sig-object py" id="nimo.output_tools.analysis_output_update.Update.load_data">
-<span class="sig-name descname"><span class="pre">load_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_update.Update.load_data" title="Link to this definition"></a></dt>
-<dd><p>Loading proposals</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>input_file</strong> (<em>str</em>) – the file for proposals from MI algorithm</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True for success, False otherwise.
-p_List (list[float]): list of proposals</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>res (bool)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.output_tools.analysis_output_update.Update.perform">
-<span class="sig-name descname"><span class="pre">perform</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_update.Update.perform" title="Link to this definition"></a></dt>
-<dd><p>perfroming analysis of output from robots</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True for success, False otherwise.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>res (str)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.output_tools.analysis_output_update.Update.update_candidate_file">
-<span class="sig-name descname"><span class="pre">update_candidate_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">o_List</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_update.Update.update_candidate_file" title="Link to this definition"></a></dt>
-<dd><p>Updating candidates</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>num_objectives</strong> (<em>int</em>) – the number of objectives</p></li>
-<li><p><strong>output_file</strong> (<em>str</em>) – the file for candidates</p></li>
-<li><p><strong>o_List</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the list of objectives</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True for success, False otherwise.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>res (bool)</p>
-</dd>
-</dl>
+<dt class="sig sig-object py" id="nimo.output_tools.analysis_output_update.Update.measurements">
+<span class="sig-name descname"><span class="pre">measurements</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">candidates</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.output_tools.analysis_output_update.Update.measurements" title="Link to this definition"></a></dt>
+<dd><p>Match one measurement row to each proposal, in proposal order.</p>
 </dd></dl>
 
 </dd></dl>
@@ -709,20 +215,20 @@ p_List (list[float]): list of proposals</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="nimo.input_tools.html" class="btn btn-neutral float-left" title="nimo.input_tools package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="nimo.visualization.html" class="btn btn-neutral float-right" title="nimo.visualization package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="nimo.input_tools.html" class="btn btn-neutral float-left" title="nimo.input_tools" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="nimo.visualization.html" class="btn btn-neutral float-right" title="nimo.visualization" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024-, NIMO developers.</p>
+    <p>&#169; Copyright 2024–2026, NIMO developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
     provided by <a href="https://readthedocs.org">Read the Docs</a>.
-   
+
 
 </footer>
         </div>
@@ -731,20 +237,9 @@ p_List (list[float]): list of proposals</p>
   </div>
   <script>
       jQuery(function () {
-          SphinxRtdTheme.Navigation.enable(false);
+          SphinxRtdTheme.Navigation.enable(true);
       });
   </script>
-    <!-- Theme Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-XXXXXXX-1"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'UA-XXXXXXX-1', {
-          'anonymize_ip': false,
-      });
-    </script> 
 
 </body>
 </html>

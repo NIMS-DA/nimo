@@ -1,38 +1,41 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="./">
+<html class="writer-html5" lang="ja" data-content_root="./">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>API Reference &mdash; NIMO 2.0.0 documentation</title>
+  <title>API リファレンス &mdash; NIMO 3.0.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/nimo.css?v=139c2d1c" />
 
-  
+
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=51b770b3"></script>
+      <script src="_static/documentation_options.js?v=35ddf45b"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
     <script src="_static/js/theme.js"></script>
-    <link rel="index" title="Index" href="genindex.html" />
-    <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="nimo package" href="nimo.html" />
-    <link rel="prev" title="AI ツールモジュール" href="ai_tools_manual.html" /> 
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="公開 API" href="nimo.html" />
+    <link rel="prev" title="IvoryOSインターフェース" href="ivoryos.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
-        <div class="wy-side-nav-search"  style="background: #2980B9" >
+        <div class="wy-side-nav-search" >
 
-          
-          
+
+
+
           <a href="index.html">
-            
+
               <img src="_static/NIMO.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
@@ -42,31 +45,47 @@
     <input type="hidden" name="area" value="default" />
   </form>
 </div>
+
+
+
+  <div class="nimo-edition">
+    <span>v3.0.0</span>
+    <a hreflang="en" lang="en" href="../en/api.html">English</a>
+  </div>
+
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">はじめに</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="introduction.html">はじめに</a></li>
 <li class="toctree-l1"><a class="reference internal" href="install.html">インストール</a></li>
 <li class="toctree-l1"><a class="reference internal" href="basic_usage.html">基本的な使い方</a></li>
-<li class="toctree-l1"><a class="reference internal" href="main_sample.html">メインスクリプト例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">実験計画とデータ管理</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="measurements.html">実験結果の登録</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objectives.html">探索に使う物性を選ぶ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ai_tools_manual.html">探索アルゴリズム一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="main_sample.html">実行例とサンプルコード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integration.html">装置連携・履歴・可視化</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ivoryos.html">IvoryOSインターフェース</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ai_tools_manual.html">AI ツールモジュール</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">API Reference</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="nimo.html">nimo package</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.ai_tools.html">nimo.ai_tools package</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.input_tools.html">nimo.input_tools package</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.output_tools.html">nimo.output_tools package</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.visualization.html">nimo.visualization package</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">リファレンス</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">API リファレンス</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="nimo.html">公開 API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nimo.ai_tools.html">nimo.ai_tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nimo.input_tools.html">nimo.input_tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nimo.output_tools.html">nimo.output_tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nimo.visualization.html">nimo.visualization</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
 </ul>
 
         </div>
       </div>
     </nav>
 
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
           <a href="index.html">NIMO</a>
       </nav>
@@ -76,7 +95,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">API Reference</li>
+      <li class="breadcrumb-item active">API リファレンス</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -84,53 +103,17 @@
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
-  <section id="api-reference">
-<h1>API Reference<a class="headerlink" href="#api-reference" title="Link to this heading"></a></h1>
+
+  <section id="api">
+<h1>API リファレンス<a class="headerlink" href="#api" title="Link to this heading"></a></h1>
+<p>通常は nimo の公開 API を利用します。下位モジュールの引数は公開 API と異なる場合があります。</p>
 <div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="nimo.html">nimo package</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="nimo.html#module-nimo.nimo_modules">nimo.nimo_modules module</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="nimo.ai_tools.html">nimo.ai_tools package</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="nimo.ai_tools.html#module-nimo.ai_tools.ai_tool_blox">nimo.ai_tools.ai_tool_blox module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.ai_tools.html#module-nimo.ai_tools.ai_tool_bomp">nimo.ai_tools.ai_tool_bomp module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.ai_tools.html#module-nimo.ai_tools.ai_tool_doe">nimo.ai_tools.ai_tool_combi module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.ai_tools.html#module-nimo.ai_tools.ai_tool_combi">nimo.ai_tools.ai_tool_doe module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.ai_tools.html#module-nimo.ai_tools.ai_tool_es">nimo.ai_tools.ai_tool_es module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.ai_tools.html#module-nimo.ai_tools.ai_tool_pdc">nimo.ai_tools.ai_tool_pdc module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.ai_tools.html#module-nimo.ai_tools.ai_tool_physbo">nimo.ai_tools.ai_tool_physbo module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.ai_tools.html#module-nimo.ai_tools.ai_tool_ptr">nimo.ai_tools.ai_tool_ptr module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.ai_tools.html#module-nimo.ai_tools.ai_tool_re">nimo.ai_tools.ai_tool_re module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.ai_tools.html#module-nimo.ai_tools.ai_tool_rsvm">nimo.ai_tools.ai_tool_rsvm module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.ai_tools.html#module-nimo.ai_tools.ai_tool_slesa_WAM">nimo.ai_tools.ai_tool_slesa_WAM module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.ai_tools.html#module-nimo.ai_tools.ai_tool_slesa">nimo.ai_tools.ai_tool_slesa module</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="nimo.input_tools.html">nimo.input_tools package</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="nimo.input_tools.html#module-nimo.input_tools.preparation_input_certus_sc">nimo.input_tools.preparation_input_certus_sc module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.input_tools.html#module-nimo.input_tools.preparation_input_certus">nimo.input_tools.preparation_input_certus module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.input_tools.html#module-nimo.input_tools.preparation_input_combat">nimo.input_tools.preparation_input_combat module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.input_tools.html#module-nimo.input_tools.preparation_input_naree">nimo.input_tools.preparation_input_naree module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.input_tools.html#module-nimo.input_tools.preparation_input_standard">nimo.input_tools.preparation_input_standard module</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="nimo.output_tools.html">nimo.output_tools package</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="nimo.output_tools.html#module-nimo.output_tools.analysis_output_combat">nimo.output_tools.analysis_output_combat module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.output_tools.html#module-nimo.output_tools.analysis_output_naree">nimo.output_tools.analysis_output_naree module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.output_tools.html#module-nimo.output_tools.analysis_output_sd8">nimo.output_tools.analysis_output_sd8 module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.output_tools.html#module-nimo.output_tools.analysis_output_standard">nimo.output_tools.analysis_output_standard module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.output_tools.html#module-nimo.output_tools.analysis_output_update">nimo.output_tools.analysis_output_update module</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="nimo.visualization.html">nimo.visualization package</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="nimo.visualization.html#module-nimo.visualization.plot_history">nimo.visualization.plot_history module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.visualization.html#module-nimo.visualization.plot_distribution">nimo.visualization.plot_distribution module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.visualization.html#module-nimo.visualization.plot_phase_diagram">nimo.visualization.plot_phase_diagram module</a></li>
-</ul>
-</li>
+<li class="toctree-l1"><a class="reference internal" href="nimo.html">公開 API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nimo.ai_tools.html">nimo.ai_tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nimo.input_tools.html">nimo.input_tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nimo.output_tools.html">nimo.output_tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nimo.visualization.html">nimo.visualization</a></li>
 </ul>
 </div>
 </section>
@@ -139,20 +122,20 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="ai_tools_manual.html" class="btn btn-neutral float-left" title="AI ツールモジュール" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="nimo.html" class="btn btn-neutral float-right" title="nimo package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="ivoryos.html" class="btn btn-neutral float-left" title="IvoryOSインターフェース" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="nimo.html" class="btn btn-neutral float-right" title="公開 API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024-, NIMO developers.</p>
+    <p>&#169; Copyright 2024–2026, NIMO developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
     provided by <a href="https://readthedocs.org">Read the Docs</a>.
-   
+
 
 </footer>
         </div>
@@ -161,20 +144,9 @@
   </div>
   <script>
       jQuery(function () {
-          SphinxRtdTheme.Navigation.enable(false);
+          SphinxRtdTheme.Navigation.enable(true);
       });
   </script>
-    <!-- Theme Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-XXXXXXX-1"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'UA-XXXXXXX-1', {
-          'anonymize_ip': false,
-      });
-    </script> 
 
 </body>
 </html>

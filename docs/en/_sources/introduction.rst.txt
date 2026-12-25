@@ -1,69 +1,79 @@
-******************************
 Introduction
-******************************
+=============
 
-What is NIMO?
-===================
+What NIMO does
+---------------
 
-NIMO is a Python library to realize a closed loop of robotic experiments and artificial intelligence for exploration algorithm without human intervention for automated materials exploration.
-We started development as NIMS-OS (NIMS Orchestration System) (https://github.com/nimsos-dev/nimsos) and decided to adopt NIMO as a nickname to promote it as open source software.
-NIMO can perform automated materials exploration in various combinations by considering exploration algorithm and robotic experiments as modules (see the figure below).
-As artificial intelligence technique for materials science, Bayesian optimization method (PHYSBO), boundLess objective-free exploration method (BLOX), phase diagram construction method (PDC), 
-Probability that properties within the Target Range(PTR), Bayesian optimization for materials and process parameters(BOMP), Bayesian optimization for combinatorial materials(COMBI),and random exploration (RE) can be used.
-Visualization tools for the results are also included, allowing users to check optimization results in real time.
-Newly created modules for exploration algorithm and robotic experiments can be added and used.
-More modules will be added in the future.
-In addition, the GUI application to control NIMS-OS is developed and opened.
+NIMO plans the next experiments using a table of candidate materials,
+process conditions and observed properties. Choose an algorithm to maximize
+a property, find diverse materials or locate a phase boundary.
+A single interface, ``nimo.selection``, lets you switch between algorithms
+designed for different exploration goals.
 
+Another key feature is the **discrete candidate table**. You define the search
+space by listing possible experimental conditions. Most NIMO methods select
+the next experiments directly from this table. By accounting for equipment
+limits or available quantities of materials when preparing the table, you can
+exclude infeasible conditions from consideration. See :ref:`candidate-constraints`.
 
-|
+The project started as `NIMS-OS <https://github.com/nimsos-dev/nimsos>`_.
 
-.. image:: ../img/modules.png
+.. image:: ../figures/modules.png
+   :alt: Examples of planning algorithms and experiment modules
    :align: center
+   :width: 640px
 
+Planning and running an experiment
+-----------------------------------
 
-|
+1. **Select.** ``nimo.selection`` reads the candidate table and proposes conditions.
+2. **Evaluate.** A researcher, instrument or simulation measures the properties.
+3. **Update.** ``nimo.output_update`` or ``nimo.insert_objectives`` records the measurements in the table.
 
+Use lists within Python or CSV files to exchange data with another program.
+The diagram illustrates a robotic workflow. See :doc:`integration` and
+:doc:`ivoryos` for examples of instrument control and data collection.
 
-In NIMO, three types of Python scripts form a closed loop, as shown in the figure below.
-
-* ``ai_tool.py`` : From the ``candidates file``, which lists candidate experimental conditions, the AI selects the preferred experimental conditions and outputs them to the ``proposal file``.
-* ``preparation_input.py`` : This script creates input files for the robotics experiment from ``proposal file`` and starts the robotics experiments. Some parts of this Python script will need to be revised depending on the robotics device to be used.
-* ``analysis_output.py`` : This script receives a signal from the robotic experiments when it is finished, extracts the objective functions from the results of the experiment, and updates the ``candidadates file``. Some parts of this Python script will need to be revised depending on the robotics device to be used.
-
-
-.. image:: ../img/cycle.png
+.. image:: ../figures/cycle.png
+   :alt: Experimental planning, instrument operation and feedback of results
    :align: center
+   :width: 640px
 
-
-|
-
+Alongside NIMO for experiment planning, we are developing `NIMO Controller <https://github.com/NIMS-DA/nimo-controller>`_
+to orchestrate the operation of multiple laboratory instruments through the Model Context Protocol (MCP).
 
 Citation
-==============
+--------
 
-When using NIMO, please cite the following reference:
+If you use NIMO, please cite both papers below.
 
-Ryo Tamura, Koji Tsuda, and Shoichi Matsuda,
-NIMS-OS: An automation software to implement a closed loop between artificial intelligence and robotic experiments in materials science,
-Science and Technology of Advanced Materials: Methods 3, 1, 2232297 (2023).
+1. Ryo Tamura, Naruki Yoshikawa, Koji Tsuda, and Shoichi Matsuda,
+   NIMO: a software platform for closed-loop materials exploration with diverse AI algorithms,
+   *Digital Discovery* **5** (12), 5343–5355 (2026).
+   `DOI: 10.1039/D6DD00371K <https://pubs.rsc.org/DD/article-lookup/doi/10.1039/D6DD00371K>`_.
 
-Available from `https://www.tandfonline.com/doi/full/10.1080/27660400.2023.2232297 <https://www.tandfonline.com/doi/full/10.1080/27660400.2023.2232297>`_.
-
-
-
-
-
+2. Ryo Tamura, Koji Tsuda, and Shoichi Matsuda,
+   NIMS-OS: An automation software to implement a closed loop between artificial intelligence and robotic experiments in materials science,
+   *Science and Technology of Advanced Materials: Methods* **3** (1), 2232297 (2023).
+   `DOI: 10.1080/27660400.2023.2232297 <https://www.tandfonline.com/doi/full/10.1080/27660400.2023.2232297>`_.
 
 Main developers
-===================
+---------------
 
-* Ryo Tamura (NIMS, U. Tokyo)
-* Shoichi Matsuda（NIMS）
-* Koji Tsuda（U. Tokyo, NIMS）
+- Ryo Tamura (NIMS, U. Tokyo)
 
+- Shoichi Matsuda（NIMS）
+
+- Koji Tsuda（U. Tokyo, NIMS）
+
+- Naruki Yoshikawa (Science Tokyo)
+
+Additional contributors
+------------------------
+
+- Shun Muroga (AIST)
 
 License
-===========
+-------
 
 The program package and the complete source code of this software are distributed under the MIT License.

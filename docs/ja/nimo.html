@@ -1,38 +1,41 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="./">
+<html class="writer-html5" lang="ja" data-content_root="./">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>nimo package &mdash; NIMO 2.0.0 documentation</title>
+  <title>公開 API &mdash; NIMO 3.0.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/nimo.css?v=139c2d1c" />
 
-  
+
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=51b770b3"></script>
+      <script src="_static/documentation_options.js?v=35ddf45b"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
     <script src="_static/js/theme.js"></script>
-    <link rel="index" title="Index" href="genindex.html" />
-    <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="nimo.ai_tools package" href="nimo.ai_tools.html" />
-    <link rel="prev" title="API Reference" href="api.html" /> 
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="nimo.ai_tools" href="nimo.ai_tools.html" />
+    <link rel="prev" title="API リファレンス" href="api.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
-        <div class="wy-side-nav-search"  style="background: #2980B9" >
+        <div class="wy-side-nav-search" >
 
-          
-          
+
+
+
           <a href="index.html">
-            
+
               <img src="_static/NIMO.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
@@ -42,44 +45,57 @@
     <input type="hidden" name="area" value="default" />
   </form>
 </div>
+
+
+
+  <div class="nimo-edition">
+    <span>v3.0.0</span>
+    <a hreflang="en" lang="en" href="../en/nimo.html">English</a>
+  </div>
+
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">はじめに</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="introduction.html">はじめに</a></li>
 <li class="toctree-l1"><a class="reference internal" href="install.html">インストール</a></li>
 <li class="toctree-l1"><a class="reference internal" href="basic_usage.html">基本的な使い方</a></li>
-<li class="toctree-l1"><a class="reference internal" href="main_sample.html">メインスクリプト例</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">実験計画とデータ管理</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="measurements.html">実験結果の登録</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objectives.html">探索に使う物性を選ぶ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ai_tools_manual.html">探索アルゴリズム一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="main_sample.html">実行例とサンプルコード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integration.html">装置連携・履歴・可視化</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ivoryos.html">IvoryOSインターフェース</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ai_tools_manual.html">AI ツールモジュール</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="api.html">API Reference</a><ul class="current">
-<li class="toctree-l2 current"><a class="current reference internal" href="#">nimo package</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#module-nimo.nimo_modules">nimo.nimo_modules module</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#nimo.nimo_modules.analysis"><code class="docutils literal notranslate"><span class="pre">analysis</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#nimo.nimo_modules.analysis_output"><code class="docutils literal notranslate"><span class="pre">analysis_output</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#nimo.nimo_modules.history"><code class="docutils literal notranslate"><span class="pre">history()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#nimo.nimo_modules.insert_objectives"><code class="docutils literal notranslate"><span class="pre">insert_objectives</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#nimo.nimo_modules.output_update"><code class="docutils literal notranslate"><span class="pre">output_update</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#nimo.nimo_modules.preparation_input"><code class="docutils literal notranslate"><span class="pre">preparation_input</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#nimo.nimo_modules.proposed_conditions"><code class="docutils literal notranslate"><span class="pre">proposed_conditions()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#nimo.nimo_modules.selection"><code class="docutils literal notranslate"><span class="pre">selection</span></code></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">リファレンス</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="api.html">API リファレンス</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">公開 API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#nimo.nimo_modules.selection"><code class="docutils literal notranslate"><span class="pre">selection</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#nimo.nimo_modules.preparation_input"><code class="docutils literal notranslate"><span class="pre">preparation_input</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#nimo.nimo_modules.analysis_output"><code class="docutils literal notranslate"><span class="pre">analysis_output</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#nimo.nimo_modules.output_update"><code class="docutils literal notranslate"><span class="pre">output_update</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#nimo.nimo_modules.insert_objectives"><code class="docutils literal notranslate"><span class="pre">insert_objectives</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#nimo.nimo_modules.proposed_conditions"><code class="docutils literal notranslate"><span class="pre">proposed_conditions()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#nimo.nimo_modules.history"><code class="docutils literal notranslate"><span class="pre">history()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#nimo.nimo_modules.analysis"><code class="docutils literal notranslate"><span class="pre">analysis</span></code></a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="nimo.ai_tools.html">nimo.ai_tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nimo.input_tools.html">nimo.input_tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nimo.output_tools.html">nimo.output_tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nimo.visualization.html">nimo.visualization</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.ai_tools.html">nimo.ai_tools package</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.input_tools.html">nimo.input_tools package</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.output_tools.html">nimo.output_tools package</a></li>
-<li class="toctree-l2"><a class="reference internal" href="nimo.visualization.html">nimo.visualization package</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
 </ul>
 
         </div>
       </div>
     </nav>
 
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
           <a href="index.html">NIMO</a>
       </nav>
@@ -89,8 +105,8 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="api.html">API Reference</a></li>
-      <li class="breadcrumb-item active">nimo package</li>
+          <li class="breadcrumb-item"><a href="api.html">API リファレンス</a></li>
+      <li class="breadcrumb-item active">公開 API</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -98,30 +114,49 @@
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
-  <section id="nimo-package">
-<h1>nimo package<a class="headerlink" href="#nimo-package" title="Link to this heading"></a></h1>
-<section id="module-nimo.nimo_modules">
-<span id="nimo-nimo-modules-module"></span><h2>nimo.nimo_modules module<a class="headerlink" href="#module-nimo.nimo_modules" title="Link to this heading"></a></h2>
-<dl class="py class">
-<dt class="sig sig-object py" id="nimo.nimo_modules.analysis">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.nimo_modules.</span></span><span class="sig-name descname"><span class="pre">analysis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">method</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_discretize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_plot_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.nimo_modules.analysis" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Class of analysis</p>
-<p>This class can perform analyses.</p>
+
+  <section id="api">
+<h1>公開 API<a class="headerlink" href="#api" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">nimo</span></code> の後は <code class="docutils literal notranslate"><span class="pre">nimo.selection</span></code> など短い名前で呼び出せます。引数の指定例は <a class="reference internal" href="basic_usage.html"><span class="doc">基本的な使い方</span></a> 、<a class="reference internal" href="measurements.html"><span class="doc">実験結果の登録</span></a> 、<a class="reference internal" href="objectives.html"><span class="doc">探索に使う物性を選ぶ</span></a> にあります。</p>
+<dl class="py class" id="module-nimo.nimo_modules">
+<dt class="sig sig-object py" id="nimo.nimo_modules.selection">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.nimo_modules.</span></span><span class="sig-name descname"><span class="pre">selection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">method</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_proposals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">re_seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ptr_ranges</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slesa_beta_max</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slesa_beta_num</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">physbo_score</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minimization</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pdc_estimation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pdc_sampling</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">process_X</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">combi_ranges</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spread_elements</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">other_datasets</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_iter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_res</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">training_res</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prompt_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">system_prompt_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">llm_model</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_runs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_tokens</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lse_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lse_epsilon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bald_samples</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4096</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bald_lengthscale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.25</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bald_prior_sd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bald_num_centers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">21</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bald_scaling</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bald_seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bald_log_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_web_search</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">web_search_tool_version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'web_search_20250305'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_web_searches</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">llmep_tie_seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blox_batch_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'fixed'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">objective_indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partial_observations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">repropose_partial</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.nimo_modules.selection" title="Link to this definition"></a></dt>
+<dd><p>Class of selection</p>
+<p>Select proposals from a candidate CSV or a list of rows including headers.
+Use objective_indices to select zero-based positions within the last
+num_objectives columns. By default all objective columns are used.
+Pass output_file=None to receive a list starting with ['actions', ...].
+With a CSV destination, the call still returns a selection instance.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nimo.nimo_modules.selection.available_methods">
+<span class="sig-name descname"><span class="pre">available_methods</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['RE',</span> <span class="pre">'PHYSBO',</span> <span class="pre">'PDC',</span> <span class="pre">'BLOX',</span> <span class="pre">'PTR',</span> <span class="pre">'SLESA',</span> <span class="pre">'BOMP',</span> <span class="pre">'ES',</span> <span class="pre">'COMBI',</span> <span class="pre">'NTS',</span> <span class="pre">'RSVM',</span> <span class="pre">'DOE',</span> <span class="pre">'LLMEP',</span> <span class="pre">'LSE',</span> <span class="pre">'BALD']</span></em><a class="headerlink" href="#nimo.nimo_modules.selection.available_methods" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
 <dl class="py method">
-<dt class="sig sig-object py" id="nimo.nimo_modules.analysis.module_selection">
-<span class="sig-name descname"><span class="pre">module_selection</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.nimo_modules.analysis.module_selection" title="Link to this definition"></a></dt>
-<dd><p>module selection of preparation input</p>
-<p>This function do not depend on robot.</p>
+<dt class="sig sig-object py" id="nimo.nimo_modules.selection.module_selection">
+<span class="sig-name descname"><span class="pre">module_selection</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.nimo_modules.selection.module_selection" title="Link to this definition"></a></dt>
+<dd><p>Run the method with descriptors and the active objective columns.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="nimo.nimo_modules.preparation_input">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.nimo_modules.</span></span><span class="sig-name descname"><span class="pre">preparation_input</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">machine</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_folder</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.nimo_modules.preparation_input" title="Link to this definition"></a></dt>
+<dd><p>Prepare one experiment from a proposal CSV using the STAN example.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True for success, False otherwise.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>res (str)</p>
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>machine</strong> (<em>str</em>) -- &quot;STAN&quot;.</p></li>
+<li><p><strong>input_file</strong> (<em>str</em>) -- Proposal CSV.</p></li>
+<li><p><strong>input_folder</strong> (<em>str</em>) -- Directory for the input CSV and inputend.txt.</p></li>
+</ul>
 </dd>
 </dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="nimo.nimo_modules.preparation_input.module_selection">
+<span class="sig-name descname"><span class="pre">module_selection</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.nimo_modules.preparation_input.module_selection" title="Link to this definition"></a></dt>
+<dd><p>Write the STAN input and notify the instrument.</p>
 </dd></dl>
 
 </dd></dl>
@@ -129,150 +164,127 @@
 <dl class="py class">
 <dt class="sig sig-object py" id="nimo.nimo_modules.analysis_output">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.nimo_modules.</span></span><span class="sig-name descname"><span class="pre">analysis_output</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">machine</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_folder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">objectives_info</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.nimo_modules.analysis_output" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Class of analysis output</p>
-<p>This class can analyze output.</p>
+<dd><p>Read STAN results and update the candidate CSV.</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>machine</strong> (<em>str</em>) -- &quot;STAN&quot;.</p></li>
+<li><p><strong>input_file</strong> (<em>str</em>) -- Proposal CSV.</p></li>
+<li><p><strong>output_file</strong> (<em>str</em>) -- Candidate CSV to update.</p></li>
+<li><p><strong>num_objectives</strong> (<em>int</em>) -- Number of property columns in the candidate CSV.</p></li>
+<li><p><strong>output_folder</strong> (<em>str</em>) -- Directory containing results.csv and outputend.txt.</p></li>
+<li><p><strong>objectives_info</strong> -- Retained for compatibility. STAN ignores this argument.</p></li>
+</ul>
+</dd>
+</dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="nimo.nimo_modules.analysis_output.module_selection">
 <span class="sig-name descname"><span class="pre">module_selection</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.nimo_modules.analysis_output.module_selection" title="Link to this definition"></a></dt>
-<dd><p>module selection of analysis input</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True for success, False otherwise.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>res (str)</p>
-</dd>
-</dl>
+<dd><p>Wait for the STAN completion signal and register the results.</p>
 </dd></dl>
 
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="nimo.nimo_modules.history">
-<span class="sig-prename descclassname"><span class="pre">nimo.nimo_modules.</span></span><span class="sig-name descname"><span class="pre">history</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">itt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">history_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.nimo_modules.history" title="Link to this definition"></a></dt>
-<dd><p>Containing history results</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>input_file</strong> (<em>str</em>) – the file for candidates</p></li>
-<li><p><strong>num_objectives</strong> (<em>int</em>) – the number of objectives</p></li>
-<li><p><strong>itt</strong> (<em>int</em>) – the number of step</p></li>
-<li><p><strong>history_file</strong> (<em>list</em><em>[</em><em>float</em><em>]</em>) – the file for history results</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>the file for history results (updated)</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>history_file (list[float])</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="nimo.nimo_modules.insert_objectives">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.nimo_modules.</span></span><span class="sig-name descname"><span class="pre">insert_objectives</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ndigits</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.nimo_modules.insert_objectives" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Class of insert objectives</p>
-<p>This class can update output to candidate file.</p>
 </dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="nimo.nimo_modules.output_update">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.nimo_modules.</span></span><span class="sig-name descname"><span class="pre">output_update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">objective_values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.nimo_modules.output_update" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Class of output update</p>
-<p>This class can update output to candidate file.</p>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.nimo_modules.</span></span><span class="sig-name descname"><span class="pre">output_update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">objective_values</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">objective_indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overwrite</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.nimo_modules.output_update" title="Link to this definition"></a></dt>
+<dd><p>Register measurements in proposal order using zero-based action IDs.</p>
+<p>input_file is a proposal CSV path or list with a header. output_file is
+the existing candidate CSV path or list with a header. A candidate list
+is updated in place and returned. CSV calls return an output_update instance.</p>
+<p>num_objectives counts all trailing property columns. Supply one row of
+objective_values per proposal in objective_indices order (default all).
+Missing values preserve existing cells. Set overwrite=False to fill gaps only.</p>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="nimo.nimo_modules.preparation_input">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.nimo_modules.</span></span><span class="sig-name descname"><span class="pre">preparation_input</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">machine</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_folder</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.nimo_modules.preparation_input" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Class of preparation input</p>
-<p>This class can create input for robot experiments and star robot experiments.</p>
-<dl class="py method">
-<dt class="sig sig-object py" id="nimo.nimo_modules.preparation_input.module_selection">
-<span class="sig-name descname"><span class="pre">module_selection</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.nimo_modules.preparation_input.module_selection" title="Link to this definition"></a></dt>
-<dd><p>module selection of preparation input</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True for success, False otherwise.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>res (str)</p>
-</dd>
-</dl>
-</dd></dl>
-
+<dt class="sig sig-object py" id="nimo.nimo_modules.insert_objectives">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.nimo_modules.</span></span><span class="sig-name descname"><span class="pre">insert_objectives</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ndigits</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">objective_indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overwrite</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.nimo_modules.insert_objectives" title="Link to this definition"></a></dt>
+<dd><p>Register measurements by matching numeric descriptors (default 5 decimals).</p>
+<p>input_file is a CSV path or list with a header, all descriptors followed
+by measurements in objective_indices order. Omit indices to supply all
+num_objectives properties. Missing values preserve existing cells.
+Set overwrite=False to fill gaps only.</p>
+<p>output_file is the existing candidate CSV path or list with a header.
+A candidate list is updated in place and returned. CSV calls return an
+insert_objectives instance. Each input row must match one unique candidate.</p>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="nimo.nimo_modules.proposed_conditions">
 <span class="sig-prename descclassname"><span class="pre">nimo.nimo_modules.</span></span><span class="sig-name descname"><span class="pre">proposed_conditions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.nimo_modules.proposed_conditions" title="Link to this definition"></a></dt>
-<dd><p>Containing proposed conditions</p>
-<p>This function do not depend on robot.</p>
+<dd><p>Read numeric descriptors from a proposal CSV, excluding the header and action IDs.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>input_file</strong> (<em>str</em>) – the file for proposals</p>
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>input_file</strong> (<em>str</em><em> or </em><em>Path</em>) -- Proposal CSV from selection.</p>
 </dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>list for proposed conditions</p>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p>One list of floating-point descriptors per proposal in file order.</p>
 </dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>conditions</p>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="nimo.nimo_modules.history">
+<span class="sig-prename descclassname"><span class="pre">nimo.nimo_modules.</span></span><span class="sig-name descname"><span class="pre">history</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">itt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">history_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.nimo_modules.history" title="Link to this definition"></a></dt>
+<dd><p>Track numeric candidate rows whose final property is observed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>input_file</strong> (<em>str</em><em> or </em><em>Path</em>) -- Candidate CSV.</p></li>
+<li><p><strong>num_objectives</strong> (<em>int</em>) -- Number of trailing property columns.</p></li>
+<li><p><strong>itt</strong> (<em>int</em>) -- Zero-based cycle number when extending a history.</p></li>
+<li><p><strong>history_file</strong> (<em>list</em>) -- Existing history to update. Omit to start at cycle zero.</p></li>
+</ul>
+</dd>
+<dt class="field-even">戻り値<span class="colon">:</span></dt>
+<dd class="field-even"><p><dl class="simple">
+<dt>Entries of the form <code class="docutils literal notranslate"><span class="pre">[cycle,</span> <span class="pre">descriptors,</span> <span class="pre">properties]</span></code>.</dt><dd><p>Later calls append only previously unseen descriptor combinations.</p>
+</dd>
+</dl>
+</p>
+</dd>
+<dt class="field-odd">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="nimo.nimo_modules.selection">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.nimo_modules.</span></span><span class="sig-name descname"><span class="pre">selection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">method</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_proposals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">re_seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ptr_ranges</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slesa_beta_max</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slesa_beta_num</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">physbo_score</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minimization</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pdc_estimation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pdc_sampling</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">process_X</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">combi_ranges</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spread_elements</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_iter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_res</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">training_res</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prompt_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">system_prompt_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">llm_model</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_runs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_tokens</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.nimo_modules.selection" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Class of selection</p>
-<p>This class can select the next candidates depending on the AI methods.</p>
+<dt class="sig sig-object py" id="nimo.nimo_modules.analysis">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nimo.nimo_modules.</span></span><span class="sig-name descname"><span class="pre">analysis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">method</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_objectives</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_discretize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_plot_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nimo.nimo_modules.analysis" title="Link to this definition"></a></dt>
+<dd><p>Analyze SLESA logs with <code class="docutils literal notranslate"><span class="pre">method=&quot;WAM&quot;</span></code> and the matching candidate CSV.</p>
 <dl class="py method">
-<dt class="sig sig-object py" id="nimo.nimo_modules.selection.module_selection">
-<span class="sig-name descname"><span class="pre">module_selection</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.nimo_modules.selection.module_selection" title="Link to this definition"></a></dt>
-<dd><p>module selection of preparation input</p>
-<p>This function do not depend on robot.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True for success, False otherwise.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>res (str)</p>
-</dd>
-</dl>
+<dt class="sig sig-object py" id="nimo.nimo_modules.analysis.module_selection">
+<span class="sig-name descname"><span class="pre">module_selection</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nimo.nimo_modules.analysis.module_selection" title="Link to this definition"></a></dt>
+<dd><p>Run the selected analysis.</p>
 </dd></dl>
 
 </dd></dl>
 
-</section>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="api.html" class="btn btn-neutral float-left" title="API Reference" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="nimo.ai_tools.html" class="btn btn-neutral float-right" title="nimo.ai_tools package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="api.html" class="btn btn-neutral float-left" title="API リファレンス" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="nimo.ai_tools.html" class="btn btn-neutral float-right" title="nimo.ai_tools" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024-, NIMO developers.</p>
+    <p>&#169; Copyright 2024–2026, NIMO developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
     provided by <a href="https://readthedocs.org">Read the Docs</a>.
-   
+
 
 </footer>
         </div>
@@ -281,20 +293,9 @@
   </div>
   <script>
       jQuery(function () {
-          SphinxRtdTheme.Navigation.enable(false);
+          SphinxRtdTheme.Navigation.enable(true);
       });
   </script>
-    <!-- Theme Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-XXXXXXX-1"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'UA-XXXXXXX-1', {
-          'anonymize_ip': false,
-      });
-    </script> 
 
 </body>
 </html>

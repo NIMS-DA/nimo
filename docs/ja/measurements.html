@@ -1,0 +1,377 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>実験結果の登録 &mdash; NIMO 3.0.0</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/nimo.css?v=139c2d1c" />
+
+
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=35ddf45b"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="探索に使う物性を選ぶ" href="objectives.html" />
+    <link rel="prev" title="基本的な使い方" href="basic_usage.html" />
+</head>
+
+<body class="wy-body-for-nav">
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+
+
+
+          <a href="index.html">
+
+              <img src="_static/NIMO.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+
+
+  <div class="nimo-edition">
+    <span>v3.0.0</span>
+    <a hreflang="en" lang="en" href="../en/measurements.html">English</a>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">はじめに</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">インストール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="basic_usage.html">基本的な使い方</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">実験計画とデータ管理</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">実験結果の登録</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">1. 単目的の場合</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">2. 多目的の場合</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">3. 再測定した値を上書きするか選ぶ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#match-by-conditions">4. 候補 ID が分からない場合</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">入出力の指定</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id6">照合と登録の注意点</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="objectives.html">探索に使う物性を選ぶ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ai_tools_manual.html">探索アルゴリズム一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="main_sample.html">実行例とサンプルコード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integration.html">装置連携・履歴・可視化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ivoryos.html">IvoryOSインターフェース</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">リファレンス</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API リファレンス</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">NIMO</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">実験結果の登録</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+
+  <section id="id1">
+<h1>実験結果の登録<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>提案された条件で実験したら、<code class="docutils literal notranslate"><span class="pre">nimo.output_update</span></code> で測定値を候補表に登録します。
+<strong>今回の測定値だけを、提案された順に渡します。</strong> 他の候補に登録済みの値はそのまま残ります。</p>
+<p>ここでは <a class="reference internal" href="basic_usage.html"><span class="doc">基本的な使い方</span></a> の候補表の先頭 3 件を使います。
+候補 ID 1 は測定済みで、今回は ID 0 と 2 がこの順に提案されたとします。
+提案表 <code class="docutils literal notranslate"><span class="pre">proposals</span></code> の先頭列 <code class="docutils literal notranslate"><span class="pre">actions</span></code> が候補 ID です。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">proposals</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span><span class="s2">&quot;actions&quot;</span><span class="p">,</span> <span class="s2">&quot;x1&quot;</span><span class="p">,</span> <span class="s2">&quot;x2&quot;</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+<span class="p">]</span>
+
+</pre></div>
+</div>
+<p>以下の例は上から順に実行できます。まとめて試す場合は <a class="reference download internal" download="" href="_downloads/546fc71d05da0856ea7d7d54e9f471d2/register.py"><code class="xref download docutils literal notranslate"><span class="pre">register.py</span></code></a> を使ってください。</p>
+<section id="id2">
+<h2>1. 単目的の場合<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code> には候補表の右端にある物性列の総数を指定します。ここでは <code class="docutils literal notranslate"><span class="pre">y1</span></code> だけなので <code class="docutils literal notranslate"><span class="pre">1</span></code> です。
+ID 0 の測定値が 10、ID 2 の測定値が 18 なら、<code class="docutils literal notranslate"><span class="pre">objective_values</span></code> に <code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">18]</span></code> を渡します。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">candidates</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span><span class="s2">&quot;x1&quot;</span><span class="p">,</span> <span class="s2">&quot;x2&quot;</span><span class="p">,</span> <span class="s2">&quot;y1&quot;</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span>   <span class="kc">None</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">12</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span>   <span class="kc">None</span><span class="p">],</span>
+<span class="p">]</span>
+
+<span class="n">nimo</span><span class="o">.</span><span class="n">output_update</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals</span><span class="p">,</span>
+                   <span class="n">output_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                   <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                   <span class="n">objective_values</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">18</span><span class="p">])</span>
+
+</pre></div>
+</div>
+<table class="docutils align-default" id="id7">
+<caption><span class="caption-text">登録前と登録後の候補表</span><a class="headerlink" href="#id7" title="Link to this table"></a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>候補 ID</p></th>
+<th class="head"><p>x1</p></th>
+<th class="head"><p>x2</p></th>
+<th class="head"><p>登録前の y1</p></th>
+<th class="head"><p>登録後の y1</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>1</p></td>
+<td><p>0</p></td>
+<td><p>未測定</p></td>
+<td><p>10</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>0.5</p></td>
+<td><p>12</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>未測定</p></td>
+<td><p>18</p></td>
+</tr>
+</tbody>
+</table>
+<p>ID 1 の測定値 12 は、今回の <code class="docutils literal notranslate"><span class="pre">objective_values</span></code> に含める必要がありません。</p>
+</section>
+<section id="id3">
+<h2>2. 多目的の場合<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>同じ 2 件の実験で、今度は <code class="docutils literal notranslate"><span class="pre">y1</span></code> と <code class="docutils literal notranslate"><span class="pre">y2</span></code> を測定します。
+次の実験を提案する直前に、得られた結果をまとめて登録できます。</p>
+<p>1 件の実験で得た値を候補表の列順 <code class="docutils literal notranslate"><span class="pre">[y1,</span> <span class="pre">y2]</span></code> にまとめます。
+ID 0 の結果が <code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">15]</span></code> 、ID 2 の結果が <code class="docutils literal notranslate"><span class="pre">[18,</span> <span class="pre">9]</span></code> なら、この二つのリストを提案順に並べます。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">candidates</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span><span class="s2">&quot;x1&quot;</span><span class="p">,</span> <span class="s2">&quot;x2&quot;</span><span class="p">,</span> <span class="s2">&quot;y1&quot;</span><span class="p">,</span> <span class="s2">&quot;y2&quot;</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span>   <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span>   <span class="mi">20</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span>   <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span>
+<span class="p">]</span>
+
+<span class="n">values</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">15</span><span class="p">],</span>
+          <span class="p">[</span><span class="mi">18</span><span class="p">,</span>  <span class="mi">9</span><span class="p">]]</span>
+
+<span class="n">nimo</span><span class="o">.</span><span class="n">output_update</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals</span><span class="p">,</span>
+                   <span class="n">output_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                   <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                   <span class="n">objective_values</span> <span class="o">=</span> <span class="n">values</span><span class="p">)</span>
+
+</pre></div>
+</div>
+<table class="docutils align-default" id="id8">
+<caption><span class="caption-text">登録後の候補表</span><a class="headerlink" href="#id8" title="Link to this table"></a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>候補 ID</p></th>
+<th class="head"><p>x1</p></th>
+<th class="head"><p>x2</p></th>
+<th class="head"><p>y1</p></th>
+<th class="head"><p>y2</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>1</p></td>
+<td><p>0</p></td>
+<td><p>10</p></td>
+<td><p>15</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>0.5</p></td>
+<td><p>12</p></td>
+<td><p>20</p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>18</p></td>
+<td><p>9</p></td>
+</tr>
+</tbody>
+</table>
+<p>ID 1 の測定値 12 と 20 はそのまま残ります。</p>
+<p><strong>片方の物性値しか得られなかった場合</strong> も、得られた値だけを登録できます。
+例えば、ID 0 で <code class="docutils literal notranslate"><span class="pre">y1</span></code> が得られず、<code class="docutils literal notranslate"><span class="pre">y2</span></code> が 10 だった場合は、<code class="docutils literal notranslate"><span class="pre">[&quot;&quot;,</span> <span class="pre">10]</span></code> とします。
+上の例で <code class="docutils literal notranslate"><span class="pre">values</span> <span class="pre">=</span> <span class="pre">[[&quot;&quot;,</span> <span class="pre">10],</span> <span class="pre">[18,</span> <span class="pre">9]]</span></code> とすると、ID 0 の <code class="docutils literal notranslate"><span class="pre">y1</span></code> は空欄のまま、<code class="docutils literal notranslate"><span class="pre">y2</span></code> に 10 が登録されます。
+<code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> の代わりに <code class="docutils literal notranslate"><span class="pre">None</span></code> も使えます。</p>
+<p>一部の物性列を選んで登録する方法は <a class="reference internal" href="objectives.html"><span class="doc">探索に使う物性を選ぶ</span></a> を参照してください。</p>
+</section>
+<section id="id4">
+<h2>3. 再測定した値を上書きするか選ぶ<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>ある試料で <code class="docutils literal notranslate"><span class="pre">y1</span> <span class="pre">=</span> <span class="pre">10</span></code> が登録済み、<code class="docutils literal notranslate"><span class="pre">y2</span></code> は未測定とします。
+今回の測定結果は <code class="docutils literal notranslate"><span class="pre">y1</span> <span class="pre">=</span> <span class="pre">11</span></code> 、<code class="docutils literal notranslate"><span class="pre">y2</span> <span class="pre">=</span> <span class="pre">15</span></code> でした。
+以前の値 10 を新しい値 11 に置き換えるかどうかを <code class="docutils literal notranslate"><span class="pre">overwrite</span></code> で選べます。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>設定</p></th>
+<th class="head"><p>登録後の y1</p></th>
+<th class="head"><p>登録後の y2</p></th>
+<th class="head"><p>動作</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">overwrite</span> <span class="pre">=</span> <span class="pre">True</span></code> （既定）</p></td>
+<td><p>11</p></td>
+<td><p>15</p></td>
+<td><p>再測定した値に更新する</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">overwrite</span> <span class="pre">=</span> <span class="pre">False</span></code></p></td>
+<td><p>10</p></td>
+<td><p>15</p></td>
+<td><p>空欄だけを埋める</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>再測定した値に更新する場合</strong> は <code class="docutils literal notranslate"><span class="pre">overwrite</span> <span class="pre">=</span> <span class="pre">True</span></code> を指定します。省略しても同じ動作です。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">proposals</span> <span class="o">=</span> <span class="p">[[</span><span class="s2">&quot;actions&quot;</span><span class="p">,</span> <span class="s2">&quot;x1&quot;</span><span class="p">,</span> <span class="s2">&quot;x2&quot;</span><span class="p">],</span>
+             <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]]</span>
+
+<span class="n">candidates</span> <span class="o">=</span> <span class="p">[[</span><span class="s2">&quot;x1&quot;</span><span class="p">,</span> <span class="s2">&quot;x2&quot;</span><span class="p">,</span> <span class="s2">&quot;y1&quot;</span><span class="p">,</span> <span class="s2">&quot;y2&quot;</span><span class="p">],</span>
+              <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="kc">None</span><span class="p">]]</span>
+
+<span class="n">nimo</span><span class="o">.</span><span class="n">output_update</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals</span><span class="p">,</span>
+                   <span class="n">output_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                   <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                   <span class="n">objective_values</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">11</span><span class="p">,</span> <span class="mi">15</span><span class="p">]],</span>
+                   <span class="n">overwrite</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">candidates</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>  <span class="c1"># [1, 0, 11, 15]</span>
+
+</pre></div>
+</div>
+<p><strong>以前の値を残す場合</strong> は <code class="docutils literal notranslate"><span class="pre">overwrite</span> <span class="pre">=</span> <span class="pre">False</span></code> を指定します。比較のため、同じ登録前の候補表から始めます。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">candidates</span> <span class="o">=</span> <span class="p">[[</span><span class="s2">&quot;x1&quot;</span><span class="p">,</span> <span class="s2">&quot;x2&quot;</span><span class="p">,</span> <span class="s2">&quot;y1&quot;</span><span class="p">,</span> <span class="s2">&quot;y2&quot;</span><span class="p">],</span>
+              <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="kc">None</span><span class="p">]]</span>
+
+<span class="n">nimo</span><span class="o">.</span><span class="n">output_update</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">proposals</span><span class="p">,</span>
+                   <span class="n">output_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                   <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                   <span class="n">objective_values</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">11</span><span class="p">,</span> <span class="mi">15</span><span class="p">]],</span>
+                   <span class="n">overwrite</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">candidates</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>  <span class="c1"># [1, 0, 10, 15]</span>
+
+</pre></div>
+</div>
+<p>どちらの設定でも、<code class="docutils literal notranslate"><span class="pre">None</span></code> 、<code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> 、<code class="docutils literal notranslate"><span class="pre">np.nan</span></code> を渡したセルは元の値を維持します。
+例えば <code class="docutils literal notranslate"><span class="pre">[[None,</span> <span class="pre">15]]</span></code> なら <code class="docutils literal notranslate"><span class="pre">y1</span></code> は変わりません。数値の 0 は測定値として登録されます。</p>
+</section>
+<section id="match-by-conditions">
+<span id="id"></span><h2>4. 候補 ID が分からない場合<a class="headerlink" href="#match-by-conditions" title="Link to this heading"></a></h2>
+<p>過去の実験結果など、実験条件と測定値だけが手元にある場合は、<code class="docutils literal notranslate"><span class="pre">nimo.insert_objectives</span></code> を使います。
+候補 ID の代わりに、実験条件が一致する行を探して測定値を登録します。</p>
+<p>第 2 節の表と同じ結果が、提案とは逆の順番で記録されていたとします。
+<code class="docutils literal notranslate"><span class="pre">results</span></code> には候補表と同じ順に記述子をすべて並べ、その後ろに測定値を置きます。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">candidates</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span><span class="s2">&quot;x1&quot;</span><span class="p">,</span> <span class="s2">&quot;x2&quot;</span><span class="p">,</span> <span class="s2">&quot;y1&quot;</span><span class="p">,</span> <span class="s2">&quot;y2&quot;</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span>   <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span>   <span class="mi">20</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span>   <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span>
+<span class="p">]</span>
+
+<span class="n">results</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span><span class="s2">&quot;x1&quot;</span><span class="p">,</span> <span class="s2">&quot;x2&quot;</span><span class="p">,</span> <span class="s2">&quot;y1&quot;</span><span class="p">,</span> <span class="s2">&quot;y2&quot;</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span>  <span class="mi">9</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">15</span><span class="p">],</span>
+<span class="p">]</span>
+
+<span class="n">nimo</span><span class="o">.</span><span class="n">insert_objectives</span><span class="p">(</span><span class="n">input_file</span> <span class="o">=</span> <span class="n">results</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">2</span><span class="p">)</span>
+
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">x1</span></code> と <code class="docutils literal notranslate"><span class="pre">x2</span></code> の組で照合するので、結果の行順が違っても第 2 節と同じ候補表になります。
+<code class="docutils literal notranslate"><span class="pre">insert_objectives</span></code> でも <code class="docutils literal notranslate"><span class="pre">overwrite</span></code> の使い方は同じです。</p>
+</section>
+<section id="id5">
+<h2>入出力の指定<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code> は提案表または結果表、<code class="docutils literal notranslate"><span class="pre">output_file</span></code> は <strong>更新する既存の候補表</strong> です。
+それぞれヘッダー付きのリストまたは CSV パスを指定できます。両者を混在させても構いません。</p></li>
+<li><p>更新先がリストの場合、そのリスト自体を更新して同じリストを返します。元の表が必要な場合は先に <code class="docutils literal notranslate"><span class="pre">copy.deepcopy</span></code> で複製します。
+CSV の場合はファイルを更新して呼び出したクラスのインスタンスを返します。<code class="docutils literal notranslate"><span class="pre">selection</span></code> と違い、更新先に <code class="docutils literal notranslate"><span class="pre">None</span></code> は使えません。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code> は候補表にある物性列の総数です。<code class="docutils literal notranslate"><span class="pre">objective_indices</span></code> の順に値を渡します。
+列名による自動並べ替えは行いません。全物性を候補表の順に渡す場合は省略します。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">objective_values</span></code> は原則として「実験数 × 登録物性数」の二次元リストです。
+1 物性の複数実験、または 1 実験の複数物性は一次元リストでも指定できます。</p></li>
+</ul>
+<section id="id6">
+<h3>照合と登録の注意点<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">output_update</span></code> は候補 ID を使うため、提案から登録まで候補表の行順を変えないでください。</p>
+<p><code class="docutils literal notranslate"><span class="pre">insert_objectives</span></code> は、数値誤差を考慮し、記述子を小数点以下5桁に丸めて照合します。</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="basic_usage.html" class="btn btn-neutral float-left" title="基本的な使い方" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="objectives.html" class="btn btn-neutral float-right" title="探索に使う物性を選ぶ" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024–2026, NIMO developers.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+</body>
+</html>

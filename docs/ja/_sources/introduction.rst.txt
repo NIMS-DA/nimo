@@ -1,66 +1,75 @@
-******************************
 はじめに
-******************************
+================
 
-NIMOとは
-===========
+NIMO の役割
+----------------
 
-NIMOは，自動材料探索を実現するために，人が介入することなくロボット実験とAIによる探索アルゴリズムのクローズドループを実現するためのPythonライブラリです．
-NIMS-OS(NIMS Orchestration System)として開発を始め(https://github.com/nimsos-dev/nimsos)，オープンソースソフトウェアとして広めるため，愛称としてNIMOを採用することにしました．
-NIMOでは，探索アルゴリズム，ロボット実験をそれぞれモジュールと捉えることで，様々な組み合わせで自動材料探索を実施することができます（下図）．
-材料科学用探索アルゴリズムとして，ベイズ最適化手法（PHYSBO），無目的探索手法（BLOX），相図作成効率化手法（PDC）等の探索アルゴリズムおよび，ランダム実験が使用できます．
-ロボット実験として，NIMS電気化学自動実験ロボット（NAREE）が標準では使用できます．
-結果の可視化ツールも同包することで，リアルタイムで最適化結果の確認が可能です．
-独自に開発した探索アルゴリズム，ロボット実験操作用モジュールを追加し利用することもできます．
-今後モジュールは増やしていく予定です．
+NIMO は、候補となる材料やプロセス条件と測定済みの物性値をもとに、次の実験を計画します。
+物性値を最大化する、性質の異なる材料を探す、相境界を絞り込むなど、目的に応じて探索手法を選べます。
+探索目的の異なるアルゴリズムを、``nimo.selection`` という一つのインターフェースで使える点が NIMO の特徴です。
 
-|
+もう一つの特徴は、**実験条件を離散的に列挙した候補表** を使って探索範囲を決められることです。
+NIMO は原則として、この表の中から次の実験条件を選びます。
+装置の動作範囲や原料の使用量などの制約を候補表の作成時に反映しておけば、
+実施できない条件をあらかじめ提案の対象から除外できます。
+具体例は :ref:`candidate-constraints` をご覧ください。
 
-.. image:: ../img/modules.png
+開発は `NIMS-OS <https://github.com/nimsos-dev/nimsos>`_ として始まりました。
+
+.. image:: ../figures/modules.png
+   :alt: 探索アルゴリズムと実験装置の組み合わせ例
    :align: center
+   :width: 640px
 
+実験計画と実験の実行
+-----------------------------
 
-|
+1. **提案**　``nimo.selection`` が候補表を読み、実験条件を提案します。
+2. **評価**　研究者、実験装置、またはシミュレーションがその条件で物性を評価します。
+3. **登録**　``nimo.output_update`` または ``nimo.insert_objectives`` が測定値を候補表に書き込みます。
 
+Python 内で完結する場合はリスト、装置や別のプログラムと連携する場合は CSV を使えます。
+下図はロボット実験と組み合わせた例です。装置への指示や結果の回収は :doc:`integration` や :doc:`ivoryos` を参照してください。
 
-NIMOでは，下図のように３種類のPythonスクリプトでクローズドループを形成します．
-
-* ``ai_tool.py`` : 候補となる実験条件がリストアップされた ``candidadates file`` の中から，AIによって好ましい実験条件を選定し， ``proposal file`` に出力します．
-* ``preparation_input.py`` : ``proposal file`` からロボット実験用のインプットファイルを作成し，ロボット実験装置のスタート指示をします．このPythonスクリプトの一部は使用するロボット実験装置に依存して書き換える必要があります．
-* ``analysis_output.py`` : ロボット実験装置から終了の信号を受け，実験結果から目的関数を抽出し， ``candidadates file`` をアップデートします．このPythonスクリプトの一部は使用するロボット実験装置に依存して書き換える必要があります．
-
-
-.. image:: ../img/cycle.png
+.. image:: ../figures/cycle.png
+   :alt: 実験計画、装置の操作、測定結果の反映を繰り返す例
    :align: center
+   :width: 640px
 
-
-|
-
+実験計画を担う NIMO に加え、Model Context Protocol（MCP）を用いて複数の実験機器の動作をオーケストレーションする `NIMO Controller <https://github.com/NIMS-DA/nimo-controller>`_ も開発しています。
 
 NIMOの引用
-==============
+----------
 
-NIMOを使用した際は，以下の文献を引用してください．
+NIMO を使用した際は、以下の文献を引用してください。
 
-Ryo Tamura, Koji Tsuda, and Shoichi Matsuda,
-NIMS-OS: An automation software to implement a closed loop between artificial intelligence and robotic experiments in materials science,
-Science and Technology of Advanced Materials: Methods 3, 1, 2232297 (2023).
+1. Ryo Tamura, Naruki Yoshikawa, Koji Tsuda, and Shoichi Matsuda,
+   NIMO: a software platform for closed-loop materials exploration with diverse AI algorithms,
+   *Digital Discovery* **5** (12), 5343–5355 (2026).
+   `DOI: 10.1039/D6DD00371K <https://pubs.rsc.org/DD/article-lookup/doi/10.1039/D6DD00371K>`_.
 
-Available from `https://www.tandfonline.com/doi/full/10.1080/27660400.2023.2232297 <https://www.tandfonline.com/doi/full/10.1080/27660400.2023.2232297>`_.
-
-
-
-
+2. Ryo Tamura, Koji Tsuda, and Shoichi Matsuda,
+   NIMS-OS: An automation software to implement a closed loop between artificial intelligence and robotic experiments in materials science,
+   *Science and Technology of Advanced Materials: Methods* **3** (1), 2232297 (2023).
+   `DOI: 10.1080/27660400.2023.2232297 <https://www.tandfonline.com/doi/full/10.1080/27660400.2023.2232297>`_.
 
 主な開発者
-===========
+----------
 
-* 田村 亮（物質・材料研究機構，東京大学）
-* 松田 翔一（物質・材料研究機構）
-* 津田 宏治（東京大学，物質・材料研究機構）
+- 田村 亮（物質・材料研究機構，東京大学）
 
+- 松田 翔一（物質・材料研究機構）
+
+- 津田 宏治（東京大学，物質・材料研究機構）
+
+- 吉川 成輝（東京科学大学）
+
+開発協力
+----------
+
+- 室賀 駿（産業技術総合研究所）
 
 ライセンス
-===========
+----------
 
 本ソフトウェアのプログラムパッケージおよびソースコード一式はMIT Licenseに準じて配布しています．

@@ -2,6 +2,7 @@ import csv
 import sys
 import time
 import pathlib
+import os
 
 
 class Standard():
@@ -23,7 +24,7 @@ class Standard():
         """
 
         self.input_file = input_file
-        self.inputFolder = input_folder
+        self.inputFolder = os.fspath(input_folder)
 
 
 

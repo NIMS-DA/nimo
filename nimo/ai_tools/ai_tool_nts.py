@@ -1,8 +1,8 @@
+from ._selection_io import require_candidates, candidate_header, numeric_candidates, report_proposals
 import numpy as np
 import physbo
 import itertools
 import csv
-import enum
 
 
 def dpp_mcmc(
@@ -55,11 +55,7 @@ def dpp_mcmc(
 #    conservative = 3
 
 class NTS():
-    """Class of NTS
-
-    This class can select the next candidates by random exploration.
-
-    """
+    """Sample candidates using threshold exceedances of Thompson draws."""
 
     def __init__(self, input_file, output_file, num_objectives, num_proposals, sample_mode, minimization, use_dpp, re_seed, output_res):
         """Constructor
@@ -118,7 +114,7 @@ class NTS():
 
         """
 
-        arr = np.genfromtxt(self.input_file, skip_header=1, delimiter=',')
+        arr = numeric_candidates(self.input_file, self.num_objectives)
         arr_train = arr[~np.isnan(arr[:, - 1]), :]
         arr_test = arr[np.isnan(arr[:, - 1]), :]
 
@@ -208,9 +204,7 @@ class NTS():
 
             res_tot = []
 
-            f = open(self.input_file, 'r')
-            reader = csv.reader(f)
-            header = next(reader)
+            header = candidate_header(self.input_file)
 
             header.append('variance')
             header.append('acquisition')
@@ -227,12 +221,8 @@ class NTS():
 
             for ii in range(len(X_test)):
 
-                res_each = []
-
-                for jj in range(len(X_test[0])):
-                    res_each.append(X_test_original[ii][jj])
-
-                res_each.append(mean[ii])
+                res_each = X_test_original[ii].tolist()
+                res_each.append(-mean[ii] if self.minimization else mean[ii])
                 res_each.append(var[ii])
                 res_each.append(score[ii])
 
@@ -253,7 +243,7 @@ class NTS():
         This function do not depend on robot.
 
         Returns:
-            True (str) for success.
+            Proposal rows for output_file=None, otherwise 'True'.
 
         """
 
@@ -261,42 +251,13 @@ class NTS():
 
         t_train, X_all, train_actions, test_actions = self.load_data()
 
+        require_candidates(test_actions, self.num_proposals)
+        if not len(train_actions):
+            raise ValueError("NTS requires measured data. Initialize with RE or DOE.")
         actions = self.calc_ai(t_train = t_train, X_all = X_all, 
         train_actions = train_actions, test_actions = test_actions)
 
         #print("Selected actions:", actions)
-        print('Proposals')
 
-        proposals_all = []
-
-        input_data = open(self.input_file, 'r')
-        indexes = input_data.readlines()[0].rstrip('\n').split(',')
-
-        indexes = ["actions"] + indexes[0 : - self.num_objectives]
-
-        proposals_all.append(indexes)
-
-        for i in range(len(actions)):
-
-            row = [str(X_all[actions[i]][j]) for j in range(len(X_all[actions[i]]))]
-
-            row = [str(actions[i])] + row
-
-            proposals_all.append(row)
-
-            print("###")
-            print("number =", i+1)
-            print("actions = ", actions[i])
-            print("proposal = ", X_all[actions[i]])
-            print("###")
-
-
-        with open(self.output_file, 'w', newline="") as f:
-            writer = csv.writer(f)
-            writer.writerows(proposals_all)
-
-        print("Finish selection of proposals!")
-
-        return "True"
-
-
+        return report_proposals(self.input_file, self.output_file,
+                                self.num_objectives, actions, X_all)

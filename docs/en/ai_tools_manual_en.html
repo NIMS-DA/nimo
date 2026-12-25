@@ -6,11 +6,12 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Tool Modules &mdash; NIMO 3.0.0 documentation</title>
+  <title>Selection methods &mdash; NIMO 3.0.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/nimo.css?v=139c2d1c" />
 
-  
+
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=acc74ff5"></script>
@@ -19,20 +20,21 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="API Reference" href="api.html" />
-    <link rel="prev" title="IvoryOS Interface" href="ivoryos.html" /> 
+    <link rel="next" title="Runnable examples" href="main_sample.html" />
+    <link rel="prev" title="Choosing which properties to optimize" href="objectives.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
-        <div class="wy-side-nav-search"  style="background: #2980B9" >
+        <div class="wy-side-nav-search" >
 
-          
-          
+
+
+
           <a href="index.html">
-            
+
               <img src="_static/NIMO.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
@@ -42,107 +44,58 @@
     <input type="hidden" name="area" value="default" />
   </form>
 </div>
+
+
+
+  <div class="nimo-edition">
+    <span>v3.0.0</span>
+    <a hreflang="ja" lang="ja" href="../ja/ai_tools_manual.html">日本語</a>
+  </div>
+
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="install.html">Install and Uninstall</a></li>
-<li class="toctree-l1"><a class="reference internal" href="basic_usage.html">Basic Usage</a></li>
-<li class="toctree-l1"><a class="reference internal" href="main_sample.html">Example of Main Script</a></li>
+<li class="toctree-l1"><a class="reference internal" href="basic_usage.html">Basic usage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Planning experiments</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="measurements.html">Recording measurements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objectives.html">Choosing which properties to optimize</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Selection methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#common-arguments">Common arguments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#re-random-exploration">RE — Random exploration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#doe-design-of-experiments">DOE — Design of experiments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#es-exhaustive-search">ES — Exhaustive search</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#physbo-bayesian-optimization">PHYSBO — Bayesian optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#bomp-bayesian-optimization-with-shared-process-conditions">BOMP — Bayesian optimization with shared process conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#combi-composition-spreads">COMBI — Composition spreads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#blox-boundless-objective-free-exploration">BLOX — Boundless objective-free exploration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ptr-probability-of-reaching-target-ranges">PTR — Probability of reaching target ranges</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#pdc-phase-diagram-construction">PDC — Phase diagram construction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#bald-information-gain-for-classification">BALD — Information gain for classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#lse-level-set-estimation">LSE — Level set estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#nts-threshold-based-sampling">NTS — Threshold-based sampling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#rsvm-ranking-support-vector-machine">RSVM — Ranking support vector machine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#slesa-sampling-with-an-inverse-temperature-schedule">SLESA — Sampling with an inverse-temperature schedule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#llmep-llm-based-experimental-planning">LLMEP — LLM-based experimental planning</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="main_sample.html">Runnable examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integration.html">Instruments, history and visualization</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ivoryos.html">IvoryOS Interface</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">AI Tool Modules</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#blox-boundless-objective-free-exploration">BLOX: Boundless Objective-Free Exploration</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#overview">Overview</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#arguments">Arguments</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#license-and-citation">License and Citation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#example">Example</a></li>
 </ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#bomp-bayesian-optimization-with-material-process">BOMP: Bayesian Optimization with Material Process</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id1">Overview</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id2">Arguments</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id3">Example</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#combi-composition-spread-exploration">COMBI: Composition-Spread Exploration</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id4">Overview</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id5">Arguments</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id6">License and Citation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id7">Example</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#doe-design-of-experiments">DOE: Design of Experiments</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id8">Overview</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id9">Arguments</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id10">Example</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#es-exhaustive-search">ES: Exhaustive Search</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id11">Overview</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id12">Arguments</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id13">Example</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#llmep-llm-based-experimental-planner">LLMEP: LLM-based Experimental Planner</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id14">Overview</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id15">Arguments</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#input-file-format">Input File Format</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#dependencies">Dependencies</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#prompt-files">Prompt Files</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#usage">Usage</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#nts-nested-thompson-sampling">NTS: Nested Thompson Sampling</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id16">Overview</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id17">Arguments</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id18">Example</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#pdc-phase-diagram-construction">PDC: Phase Diagram Construction</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id19">Overview</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id20">Arguments</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id21">License and Citation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id22">Example</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#physbo-bayesian-optimization">PHYSBO: Bayesian Optimization</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id23">Overview</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id24">Arguments</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id25">License and Citation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id26">Example</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#ptr-probability-of-target-range">PTR: Probability of Target Range</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id27">Overview</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id28">Arguments</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id29">License and Citation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id30">Example</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#re-random-exploration">RE: Random Exploration</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id31">Overview</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id32">Arguments</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id33">Example</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#rsvm-ranking-support-vector-machine">RSVM: Ranking Support Vector Machine</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#id34">Overview</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id35">Arguments</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id36">License and Citation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id37">Example</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="api.html">API Reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API reference</a></li>
 </ul>
 
         </div>
       </div>
     </nav>
 
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #2980B9" >
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
           <a href="index.html">NIMO</a>
       </nav>
@@ -152,7 +105,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">AI Tool Modules</li>
+      <li class="breadcrumb-item active">Selection methods</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -160,985 +113,1032 @@
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
-  <section id="ai-tool-modules">
-<h1>AI Tool Modules<a class="headerlink" href="#ai-tool-modules" title="Link to this heading"></a></h1>
-<p>This page lists the search algorithm modules available in NIMO.
-Each module can be specified via the <code class="docutils literal notranslate"><span class="pre">method</span></code> argument of the <code class="docutils literal notranslate"><span class="pre">nimo.selection</span></code> function, or imported and used directly.</p>
-<nav class="contents local" id="contents">
-<p class="topic-title">Contents</p>
-<ul class="simple">
-<li><p><a class="reference internal" href="#blox-boundless-objective-free-exploration" id="id38">BLOX: Boundless Objective-Free Exploration</a></p></li>
-<li><p><a class="reference internal" href="#bomp-bayesian-optimization-with-material-process" id="id39">BOMP: Bayesian Optimization with Material Process</a></p></li>
-<li><p><a class="reference internal" href="#combi-composition-spread-exploration" id="id40">COMBI: Composition-Spread Exploration</a></p></li>
-<li><p><a class="reference internal" href="#doe-design-of-experiments" id="id41">DOE: Design of Experiments</a></p></li>
-<li><p><a class="reference internal" href="#es-exhaustive-search" id="id42">ES: Exhaustive Search</a></p></li>
-<li><p><a class="reference internal" href="#llmep-llm-based-experimental-planner" id="id43">LLMEP: LLM-based Experimental Planner</a></p></li>
-<li><p><a class="reference internal" href="#nts-nested-thompson-sampling" id="id44">NTS: Nested Thompson Sampling</a></p></li>
-<li><p><a class="reference internal" href="#pdc-phase-diagram-construction" id="id45">PDC: Phase Diagram Construction</a></p></li>
-<li><p><a class="reference internal" href="#physbo-bayesian-optimization" id="id46">PHYSBO: Bayesian Optimization</a></p></li>
-<li><p><a class="reference internal" href="#ptr-probability-of-target-range" id="id47">PTR: Probability of Target Range</a></p></li>
-<li><p><a class="reference internal" href="#re-random-exploration" id="id48">RE: Random Exploration</a></p></li>
-<li><p><a class="reference internal" href="#rsvm-ranking-support-vector-machine" id="id49">RSVM: Ranking Support Vector Machine</a></p></li>
-</ul>
-</nav>
-<hr class="docutils" />
-<section id="blox-boundless-objective-free-exploration">
-<span id="blox-en"></span><h2><a class="toc-backref" href="#id38" role="doc-backlink">BLOX: Boundless Objective-Free Exploration</a><a class="headerlink" href="#blox-boundless-objective-free-exploration" title="Link to this heading"></a></h2>
-<section id="overview">
-<h3>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">ai_tool_blox.py</span></code> implements the BLOX algorithm.
-Rather than maximizing an objective function, it efficiently explores uncharted regions using Stein Novelty as a measure of diversity in the objective function space.
-It is suited for “objective-free exploration,” where no objective function is defined in advance.</p>
-</section>
-<section id="arguments">
-<h3>Arguments<a class="headerlink" href="#arguments" title="Link to this heading"></a></h3>
+
+  <section id="selection-methods">
+<h1>Selection methods<a class="headerlink" href="#selection-methods" title="Link to this heading"></a></h1>
+<p>Select a method to see its arguments and example. The property count refers to <strong>the properties selected for the search</strong>.
+The last column indicates whether you need measured values or class labels before the first proposal.</p>
 <table class="docutils align-default">
 <colgroup>
-<col style="width: 25.0%" />
 <col style="width: 15.0%" />
-<col style="width: 60.0%" />
+<col style="width: 41.0%" />
+<col style="width: 15.0%" />
+<col style="width: 29.0%" />
 </colgroup>
 <thead>
-<tr class="row-odd"><th class="head"><p>Argument</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Description</p></th>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Purpose</p></th>
+<th class="head"><p>Properties</p></th>
+<th class="head"><p>Training data required?</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Path to the candidates file</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#method-re"><span class="std std-ref">RE</span></a></p></td>
+<td><p>Random exploration</p></td>
+<td><p>1 or more</p></td>
+<td><p>No</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Path to the proposals file</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#method-doe"><span class="std std-ref">DOE</span></a></p></td>
+<td><p>Design of experiments</p></td>
+<td><p>1 or more</p></td>
+<td><p>No</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code></p></td>
-<td><p>int</p></td>
-<td><p>Number of objectives</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#method-es"><span class="std std-ref">ES</span></a></p></td>
+<td><p>Exhaustive search</p></td>
+<td><p>1 or more</p></td>
+<td><p>No</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num_proposals</span></code></p></td>
-<td><p>int</p></td>
-<td><p>Number of proposals per cycle</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#method-physbo"><span class="std std-ref">PHYSBO</span></a></p></td>
+<td><p>Bayesian optimization</p></td>
+<td><p>1 or more</p></td>
+<td><p>Yes</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">output_res</span></code></p></td>
-<td><p>bool</p></td>
-<td><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code> , outputs predicted values and acquisition function values to <code class="docutils literal notranslate"><span class="pre">output_res.csv</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#method-bomp"><span class="std std-ref">BOMP</span></a></p></td>
+<td><p>Bayesian optimization with shared process conditions</p></td>
+<td><p>1 or more</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#method-combi"><span class="std std-ref">COMBI</span></a></p></td>
+<td><p>Composition spreads</p></td>
+<td><p>1</p></td>
+<td><p>Yes, except with <code class="docutils literal notranslate"><span class="pre">physbo_score</span> <span class="pre">=</span> <span class="pre">&quot;RE&quot;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#method-blox"><span class="std std-ref">BLOX</span></a></p></td>
+<td><p>Boundless objective-free exploration</p></td>
+<td><p>1 or more</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#method-ptr"><span class="std std-ref">PTR</span></a></p></td>
+<td><p>Probability of reaching target ranges</p></td>
+<td><p>1 or more</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#method-pdc"><span class="std std-ref">PDC</span></a></p></td>
+<td><p>Phase diagram construction</p></td>
+<td><p>1</p></td>
+<td><p>Yes, at least two classes</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#method-bald"><span class="std std-ref">BALD</span></a></p></td>
+<td><p>Information gain for classification</p></td>
+<td><p>1</p></td>
+<td><p>No. Random selection until two classes are observed.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#method-lse"><span class="std std-ref">LSE</span></a></p></td>
+<td><p>Level set estimation</p></td>
+<td><p>1</p></td>
+<td><p>Yes, at least two measurements</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#method-nts"><span class="std std-ref">NTS</span></a></p></td>
+<td><p>Threshold-based sampling</p></td>
+<td><p>1</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#method-rsvm"><span class="std std-ref">RSVM</span></a></p></td>
+<td><p>Ranking support vector machine</p></td>
+<td><p>1</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#method-slesa"><span class="std std-ref">SLESA</span></a></p></td>
+<td><p>Sampling with an inverse-temperature schedule</p></td>
+<td><p>1</p></td>
+<td><p>No for the first random batch</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#method-llmep"><span class="std std-ref">LLMEP</span></a></p></td>
+<td><p>LLM-based experimental planning</p></td>
+<td><p>1 or more</p></td>
+<td><p>No</p></td>
 </tr>
 </tbody>
 </table>
-</section>
-<section id="license-and-citation">
-<h3>License and Citation<a class="headerlink" href="#license-and-citation" title="Link to this heading"></a></h3>
-<p>License: MIT</p>
-<p>If you use BLOX, please cite the following paper.</p>
-<p>Kei Terayama, Masato Sumita, Ryo Tamura, Daniel T. Payne, Mandeep K. Chahal, Shinsuke Ishihara, and Koji Tsuda,
-Pushing property limits in materials discovery via boundless objective-free exploration,
-Chemical Science 11, 5959-5968 (2020).
-Available from <a class="reference external" href="https://pubs.rsc.org/en/content/articlelanding/2020/SC/d0sc00982b">https://pubs.rsc.org/en/content/articlelanding/2020/SC/d0sc00982b</a>.</p>
-</section>
-<section id="example">
-<h3>Example<a class="headerlink" href="#example" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">ai_tool_blox</span>
-<span class="n">ai_tool_blox</span><span class="o">.</span><span class="n">BLOX</span><span class="p">(</span>
-    <span class="n">input_file</span> <span class="o">=</span> <span class="s2">&quot;candidates.csv&quot;</span><span class="p">,</span>
-    <span class="n">output_file</span> <span class="o">=</span> <span class="s2">&quot;proposals.csv&quot;</span><span class="p">,</span>
-    <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
-    <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
-    <span class="n">output_res</span> <span class="o">=</span> <span class="kc">False</span>
-<span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">()</span>
-</pre></div>
-</div>
-<hr class="docutils" />
-</section>
-</section>
-<section id="bomp-bayesian-optimization-with-material-process">
-<span id="bomp-en"></span><h2><a class="toc-backref" href="#id39" role="doc-backlink">BOMP: Bayesian Optimization with Material Process</a><a class="headerlink" href="#bomp-bayesian-optimization-with-material-process" title="Link to this heading"></a></h2>
-<section id="id1">
-<h3>Overview<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">ai_tool_bomp.py</span></code> implements BOMP (Bayesian Optimization with Material Process).
-In addition to standard Bayesian optimization using PHYSBO, it performs process-constrained Bayesian optimization by fixing the process parameters specified by <code class="docutils literal notranslate"><span class="pre">process_X</span></code> and optimizing the remaining parameter space.</p>
-</section>
-<section id="id2">
-<h3>Arguments<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
+<section id="common-arguments">
+<span id="selection-arguments"></span><h2>Common arguments<a class="headerlink" href="#common-arguments" title="Link to this heading"></a></h2>
+<p>Pass the first five arguments, from <code class="docutils literal notranslate"><span class="pre">method</span></code> through <code class="docutils literal notranslate"><span class="pre">num_proposals</span></code>, to every <code class="docutils literal notranslate"><span class="pre">nimo.selection</span></code> call.
+For <code class="docutils literal notranslate"><span class="pre">candidates</span></code> in each example, prepare a table in the format shown in <a class="reference internal" href="basic_usage.html"><span class="doc">Basic usage</span></a>.</p>
+<table class="nimo-arguments docutils align-default">
 <colgroup>
-<col style="width: 25.0%" />
-<col style="width: 15.0%" />
-<col style="width: 60.0%" />
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
 </colgroup>
 <thead>
 <tr class="row-odd"><th class="head"><p>Argument</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Description</p></th>
+<th class="head"><p>Required or default</p></th>
+<th class="head"><p>Usage</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Path to the candidates file</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">method</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>Use a method name from the list, such as <code class="docutils literal notranslate"><span class="pre">&quot;PHYSBO&quot;</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Path to the proposals file</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>Supply a list of rows with a header or a path to a candidate CSV.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code></p></td>
-<td><p>int</p></td>
-<td><p>Number of objectives</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>Pass <code class="docutils literal notranslate"><span class="pre">None</span></code> to return the proposal table as a list. A path such as <code class="docutils literal notranslate"><span class="pre">&quot;proposals.csv&quot;</span></code> writes the table and returns a <code class="docutils literal notranslate"><span class="pre">selection</span></code> instance.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num_proposals</span></code></p></td>
-<td><p>int</p></td>
-<td><p>Number of proposals per cycle</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>Total property columns at the right of the table. Use <code class="docutils literal notranslate"><span class="pre">5</span></code> even if you select only two of five properties.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">physbo_score</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Acquisition function. Choose from <code class="docutils literal notranslate"><span class="pre">'TS'</span></code> , <code class="docutils literal notranslate"><span class="pre">'EI'</span></code> , <code class="docutils literal notranslate"><span class="pre">'PI'</span></code> . If <code class="docutils literal notranslate"><span class="pre">None</span></code> , <code class="docutils literal notranslate"><span class="pre">'EI'</span></code> is used for single-objective and <code class="docutils literal notranslate"><span class="pre">'TS'</span></code> for multi-objective</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num_proposals</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>Number of experiments to propose in one call. Use a positive integer.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">minimization</span></code></p></td>
-<td><p>bool</p></td>
-<td><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code> , treats as a minimization problem. If <code class="docutils literal notranslate"><span class="pre">None</span></code> , defaults to <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">process_X</span></code></p></td>
-<td><p>list</p></td>
-<td><p>Index list of process parameters to fix</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_res</span></code></p></td>
-<td><p>bool</p></td>
-<td><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code> , outputs prediction results to <code class="docutils literal notranslate"><span class="pre">output_res.csv</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">training_res</span></code></p></td>
-<td><p>bool</p></td>
-<td><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code> , outputs prediction results for training data to <code class="docutils literal notranslate"><span class="pre">training_res.csv</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">objective_indices</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Zero-based property indices. <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">3]</span></code> selects the first and fourth properties. Omit to use all properties.</p></td>
 </tr>
 </tbody>
 </table>
-</section>
-<section id="id3">
-<h3>Example<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">ai_tool_bomp</span>
-<span class="n">ai_tool_bomp</span><span class="o">.</span><span class="n">BOMP</span><span class="p">(</span>
-    <span class="n">input_file</span> <span class="o">=</span> <span class="s2">&quot;candidates.csv&quot;</span><span class="p">,</span>
-    <span class="n">output_file</span> <span class="o">=</span> <span class="s2">&quot;proposals.csv&quot;</span><span class="p">,</span>
-    <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
-    <span class="n">physbo_score</span> <span class="o">=</span> <span class="s2">&quot;EI&quot;</span><span class="p">,</span>
-    <span class="n">minimization</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="n">process_X</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
-    <span class="n">output_res</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="n">training_res</span> <span class="o">=</span> <span class="kc">False</span>
-<span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">()</span>
-</pre></div>
-</div>
-<hr class="docutils" />
-</section>
-</section>
-<section id="combi-composition-spread-exploration">
-<span id="combi-en"></span><h2><a class="toc-backref" href="#id40" role="doc-backlink">COMBI: Composition-Spread Exploration</a><a class="headerlink" href="#combi-composition-spread-exploration" title="Link to this heading"></a></h2>
-<section id="id4">
-<h3>Overview<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">ai_tool_combi.py</span></code> implements the COMBI (Combinatorial) method.
-It first determines the best composition point using Bayesian optimization, then proposes a set of candidates (composition spread) by continuously varying the composition between specified element pairs starting from that point, and also proposes the element pair with the highest potential among them.
-This method is suited for combinatorial experiments.</p>
-</section>
-<section id="id5">
-<h3>Arguments<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
+<p><strong>When some measurements are missing</strong></p>
+<p>For multiple targets, you can choose which measurements train the model and which candidates remain eligible. Each method lists the settings it supports. See <a class="reference internal" href="objectives.html"><span class="doc">Choosing which properties to optimize</span></a> for examples.</p>
+<table class="nimo-arguments docutils align-default">
 <colgroup>
-<col style="width: 25.0%" />
-<col style="width: 15.0%" />
-<col style="width: 60.0%" />
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
 </colgroup>
 <thead>
 <tr class="row-odd"><th class="head"><p>Argument</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Description</p></th>
+<th class="head"><p>Required or default</p></th>
+<th class="head"><p>Usage</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Path to the candidates file</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">partial_observations</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>Set <code class="docutils literal notranslate"><span class="pre">True</span></code> to train each model on its available measurements, even if other targets are missing.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Path to the proposals file</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code></p></td>
-<td><p>int</p></td>
-<td><p>Number of objectives</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num_proposals</span></code></p></td>
-<td><p>int</p></td>
-<td><p>Number of proposals per cycle (number of divisions in the composition spread)</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">physbo_score</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Acquisition function. Choose from <code class="docutils literal notranslate"><span class="pre">'TS'</span></code> , <code class="docutils literal notranslate"><span class="pre">'EI'</span></code> , <code class="docutils literal notranslate"><span class="pre">'PI'</span></code> , <code class="docutils literal notranslate"><span class="pre">'RE'</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">minimization</span></code></p></td>
-<td><p>bool</p></td>
-<td><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code> , treats as a minimization problem. If <code class="docutils literal notranslate"><span class="pre">None</span></code> , defaults to <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">combi_ranges</span></code></p></td>
-<td><p>list</p></td>
-<td><p>Composition range for each element <code class="docutils literal notranslate"><span class="pre">[[min,</span> <span class="pre">max],</span> <span class="pre">...]</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">spread_elements</span></code></p></td>
-<td><p>list</p></td>
-<td><p>Index list of element pairs for composition spread <code class="docutils literal notranslate"><span class="pre">[[i,</span> <span class="pre">j],</span> <span class="pre">...]</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">repropose_partial</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>Allow candidates with some target values measured. Set <code class="docutils literal notranslate"><span class="pre">False</span></code> to require all selected properties to be unmeasured.</p></td>
 </tr>
 </tbody>
 </table>
-</section>
-<section id="id6">
-<h3>License and Citation<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
-<p>If you use COMBI, please cite the following paper.</p>
-<p>Ryo Toyama, Ryo Tamura, Shoichi Matsuda, Yuma Iwasaki, and Yuya Sakuraba,
-Autonomous closed-loop exploration of composition-spread films for the anomalous Hall effect,
-npj Computational Materials 11, 329 (2025).
-Available from <a class="reference external" href="https://www.nature.com/articles/s41524-025-01828-7">https://www.nature.com/articles/s41524-025-01828-7</a>.</p>
-</section>
-<section id="id7">
-<h3>Example<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">ai_tool_combi</span>
-<span class="n">ai_tool_combi</span><span class="o">.</span><span class="n">COMBI</span><span class="p">(</span>
-    <span class="n">input_file</span> <span class="o">=</span> <span class="s2">&quot;candidates.csv&quot;</span><span class="p">,</span>
-    <span class="n">output_file</span> <span class="o">=</span> <span class="s2">&quot;proposals.csv&quot;</span><span class="p">,</span>
-    <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span>
-    <span class="n">physbo_score</span> <span class="o">=</span> <span class="s2">&quot;EI&quot;</span><span class="p">,</span>
-    <span class="n">minimization</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="n">combi_ranges</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">]],</span>
-    <span class="n">spread_elements</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">]]</span>
-<span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">()</span>
-</pre></div>
-</div>
-<hr class="docutils" />
-</section>
-</section>
-<section id="doe-design-of-experiments">
-<span id="doe-en"></span><h2><a class="toc-backref" href="#id41" role="doc-backlink">DOE: Design of Experiments</a><a class="headerlink" href="#doe-design-of-experiments" title="Link to this heading"></a></h2>
-<section id="id8">
-<h3>Overview<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">ai_tool_doe.py</span></code> is a module based on Design of Experiments (DOE).
-It selects experimental conditions that uniformly cover the search space, using criteria such as distance from existing observations or matrix determinants.
-Four modes are available: <code class="docutils literal notranslate"><span class="pre">greedy</span></code> , <code class="docutils literal notranslate"><span class="pre">distance</span></code> , <code class="docutils literal notranslate"><span class="pre">d_optimal</span></code> , and <code class="docutils literal notranslate"><span class="pre">lhs</span></code>.</p>
-</section>
-<section id="id9">
-<h3>Arguments<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 15.0%" />
-<col style="width: 60.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Argument</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Path to the candidates file</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Path to the proposals file</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code></p></td>
-<td><p>int</p></td>
-<td><p>Number of objectives</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num_proposals</span></code></p></td>
-<td><p>int</p></td>
-<td><p>Number of proposals per cycle</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Sampling mode. Choose from <code class="docutils literal notranslate"><span class="pre">'greedy'</span></code> , <code class="docutils literal notranslate"><span class="pre">'distance'</span></code> , <code class="docutils literal notranslate"><span class="pre">'d_optimal'</span></code> , <code class="docutils literal notranslate"><span class="pre">'lhs'</span></code> . If <code class="docutils literal notranslate"><span class="pre">None</span></code> , defaults to <code class="docutils literal notranslate"><span class="pre">'distance'</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_iter</span></code></p></td>
-<td><p>int</p></td>
-<td><p>Number of iterations for the Exchange Algorithm. If <code class="docutils literal notranslate"><span class="pre">None</span></code> , defaults to <code class="docutils literal notranslate"><span class="pre">1000</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="id10">
-<h3>Example<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">ai_tool_doe</span>
-<span class="n">ai_tool_doe</span><span class="o">.</span><span class="n">DOE</span><span class="p">(</span>
-    <span class="n">input_file</span> <span class="o">=</span> <span class="s2">&quot;candidates.csv&quot;</span><span class="p">,</span>
-    <span class="n">output_file</span> <span class="o">=</span> <span class="s2">&quot;proposals.csv&quot;</span><span class="p">,</span>
-    <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
-    <span class="n">mode</span> <span class="o">=</span> <span class="s2">&quot;distance&quot;</span><span class="p">,</span>
-    <span class="n">max_iter</span> <span class="o">=</span> <span class="mi">1000</span>
-<span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">()</span>
-</pre></div>
-</div>
-<hr class="docutils" />
-</section>
-</section>
-<section id="es-exhaustive-search">
-<span id="es-en"></span><h2><a class="toc-backref" href="#id42" role="doc-backlink">ES: Exhaustive Search</a><a class="headerlink" href="#es-exhaustive-search" title="Link to this heading"></a></h2>
-<section id="id11">
-<h3>Overview<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">ai_tool_es.py</span></code> implements Exhaustive Search.
-It proposes <code class="docutils literal notranslate"><span class="pre">num_proposals</span></code> candidates in order from the top of the candidates file.
-Useful when you want to experiment on all candidates in sequence, or when the number of candidates is small.</p>
-</section>
-<section id="id12">
-<h3>Arguments<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 15.0%" />
-<col style="width: 60.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Argument</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Path to the candidates file</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Path to the proposals file</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code></p></td>
-<td><p>int</p></td>
-<td><p>Number of objectives</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num_proposals</span></code></p></td>
-<td><p>int</p></td>
-<td><p>Number of proposals per cycle</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="id13">
-<h3>Example<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">ai_tool_es</span>
-<span class="n">ai_tool_es</span><span class="o">.</span><span class="n">ES</span><span class="p">(</span>
-    <span class="n">input_file</span> <span class="o">=</span> <span class="s2">&quot;candidates.csv&quot;</span><span class="p">,</span>
-    <span class="n">output_file</span> <span class="o">=</span> <span class="s2">&quot;proposals.csv&quot;</span><span class="p">,</span>
-    <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span>
-<span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">()</span>
-</pre></div>
-</div>
-<hr class="docutils" />
-<hr class="docutils" />
-</section>
-</section>
-<section id="llmep-llm-based-experimental-planner">
-<span id="llmep"></span><h2><a class="toc-backref" href="#id43" role="doc-backlink">LLMEP: LLM-based Experimental Planner</a><a class="headerlink" href="#llmep-llm-based-experimental-planner" title="Link to this heading"></a></h2>
-<section id="id14">
-<h3>Overview<a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">ai_tool_llmep.py</span></code> is a module for experimental proposal using a Large Language Model (LLM-based Experimental Planner).</p>
-<p>The user provides a candidate list and experimental context via Markdown prompt files.
-The LLM performs multiple independent selection runs with diverse exploration strategies and determines the final proposals through majority voting.
-Objective values are not limited to numerical data — phase names, crystal structures, and other categorical or text-based values are also supported.
-This makes the module applicable to a wide range of problems including phase diagram construction, property optimization, and process exploration.</p>
-</section>
-<section id="id15">
-<h3>Arguments<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 15.0%" />
-<col style="width: 60.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Argument</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Path to the candidate file (CSV format; the rightmost <code class="docutils literal notranslate"><span class="pre">num_objectives</span></code> columns are treated as objective values)</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Path to the proposals output file</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code></p></td>
-<td><p>int</p></td>
-<td><p>Number of objective columns</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num_proposals</span></code></p></td>
-<td><p>int</p></td>
-<td><p>Number of proposals per cycle</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">prompt_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Path to the Markdown file describing the experimental background and objectives</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">system_prompt_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Path to the Markdown file defining the LLM’s expert role</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Anthropic model ID to use</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num_runs</span></code></p></td>
-<td><p>int</p></td>
-<td><p>Number of independent selection runs for majority voting (default: <code class="docutils literal notranslate"><span class="pre">10</span></code>)</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">log_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Path to the Markdown log file for saving the selection process (optional)</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">api_key</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Anthropic API key</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_tokens</span></code></p></td>
-<td><p>int</p></td>
-<td><p>Maximum number of tokens in the LLM response (default: <code class="docutils literal notranslate"><span class="pre">8192</span></code>)</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="input-file-format">
-<h3>Input File Format<a class="headerlink" href="#input-file-format" title="Link to this heading"></a></h3>
-<p>The rightmost <code class="docutils literal notranslate"><span class="pre">num_objectives</span></code> columns of the CSV file are treated as objective values; all other columns are treated as descriptors.
-Both descriptors and objective values accept numeric, categorical, and free-text data.
-Rows that have not yet been measured should have empty objective columns.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Co,Al,Ge,phase
-0.5,0.25,0.25,B2 CoAl(Ge)
-0.5,0.0,0.5,
-0.8,0.0,0.2,
-</pre></div>
-</div>
-</section>
-<section id="dependencies">
-<h3>Dependencies<a class="headerlink" href="#dependencies" title="Link to this heading"></a></h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>anthropic<span class="w"> </span>numpy
-</pre></div>
-</div>
-</section>
-<section id="prompt-files">
-<h3>Prompt Files<a class="headerlink" href="#prompt-files" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">prompt_file</span></code> is a free-form Markdown file describing the experimental background, objectives, and constraints.
-The candidate table is automatically injected by the module and does not need to be included in the prompt.</p>
-<p><strong>Example for phase diagram construction</strong> (<code class="docutils literal notranslate"><span class="pre">prompt.md</span></code>)</p>
-<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span>We want to construct a ternary phase diagram of the Co-Al-Ge system at 900 degC.
-Select 8 compositions for the next round of experiments.
-</pre></div>
-</div>
-<p><strong>Example for property optimization</strong> (<code class="docutils literal notranslate"><span class="pre">prompt.md</span></code>)</p>
-<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span>We are searching for superconducting materials with high critical temperature (Tc).
-The <span class="sb">`Tc`</span> column shows the measured critical temperature in Kelvin. Higher Tc is better.
-Select 8 candidates likely to have high Tc, balancing exploitation and exploration.
-</pre></div>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">system_prompt_file</span></code> defines the expert role of the LLM.</p>
-<p><strong>Example for phase diagram construction</strong> (<code class="docutils literal notranslate"><span class="pre">system.md</span></code>)</p>
-<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span>You are an expert materials scientist specializing in alloy phase diagram construction.
-Your task is to select the most informative experimental compositions from a candidate list
-to efficiently map an unknown phase diagram.
-</pre></div>
-</div>
-</section>
-<section id="usage">
-<h3>Usage<a class="headerlink" href="#usage" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">ai_tool_llmep</span>
-<span class="n">ai_tool_llmep</span><span class="o">.</span><span class="n">LLMEP</span><span class="p">(</span>
-    <span class="n">input_file</span>         <span class="o">=</span> <span class="s2">&quot;candidates.csv&quot;</span><span class="p">,</span>
-    <span class="n">output_file</span>        <span class="o">=</span> <span class="s2">&quot;proposals.csv&quot;</span><span class="p">,</span>
-    <span class="n">num_objectives</span>     <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">num_proposals</span>      <span class="o">=</span> <span class="mi">8</span><span class="p">,</span>
-    <span class="n">prompt_file</span>        <span class="o">=</span> <span class="s2">&quot;prompt.md&quot;</span><span class="p">,</span>
-    <span class="n">system_prompt_file</span> <span class="o">=</span> <span class="s2">&quot;system.md&quot;</span><span class="p">,</span>
-    <span class="n">model</span>              <span class="o">=</span> <span class="s2">&quot;claude-opus-4-6&quot;</span><span class="p">,</span>
-    <span class="n">num_runs</span>           <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
-    <span class="n">log_file</span>           <span class="o">=</span> <span class="s2">&quot;log.md&quot;</span><span class="p">,</span>
-    <span class="n">api_key</span>            <span class="o">=</span> <span class="s2">&quot;your-api-key-here&quot;</span><span class="p">,</span>
-<span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">()</span>
-</pre></div>
-</div>
-<hr class="docutils" />
-</section>
-</section>
-<section id="nts-nested-thompson-sampling">
-<span id="nts-en"></span><h2><a class="toc-backref" href="#id44" role="doc-backlink">NTS: Nested Thompson Sampling</a><a class="headerlink" href="#nts-nested-thompson-sampling" title="Link to this heading"></a></h2>
-<section id="id16">
-<h3>Overview<a class="headerlink" href="#id16" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">ai_tool_nts.py</span></code> implements NTS (Nested Thompson Sampling).
-It sets a threshold based on the maximum value of observed objectives and preferentially selects candidates with a high probability of exceeding that threshold.
-The strictness of the threshold can be adjusted via <code class="docutils literal notranslate"><span class="pre">sample_mode</span></code>.</p>
-</section>
-<section id="id17">
-<h3>Arguments<a class="headerlink" href="#id17" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 15.0%" />
-<col style="width: 60.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Argument</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Path to the candidates file</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Path to the proposals file</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code></p></td>
-<td><p>int</p></td>
-<td><p>Number of objectives (currently only <code class="docutils literal notranslate"><span class="pre">1</span></code> is supported)</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num_proposals</span></code></p></td>
-<td><p>int</p></td>
-<td><p>Number of proposals per cycle</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sample_mode</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Threshold scale mode. Choose from <code class="docutils literal notranslate"><span class="pre">'aggressive'</span></code> (0.99), <code class="docutils literal notranslate"><span class="pre">'moderate'</span></code> (0.95), <code class="docutils literal notranslate"><span class="pre">'conservative'</span></code> (0.9)</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">minimization</span></code></p></td>
-<td><p>bool</p></td>
-<td><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code> , treats as a minimization problem. If <code class="docutils literal notranslate"><span class="pre">None</span></code> , defaults to <code class="docutils literal notranslate"><span class="pre">False</span></code> (maximization)</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">use_dpp</span></code></p></td>
-<td><p>bool</p></td>
-<td><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code> , uses DPP to account for diversity within a batch</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">re_seed</span></code></p></td>
-<td><p>int</p></td>
-<td><p>Random seed</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">output_res</span></code></p></td>
-<td><p>bool</p></td>
-<td><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code> , outputs predicted values, variance, and acquisition function values to <code class="docutils literal notranslate"><span class="pre">output_res.csv</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="id18">
-<h3>Example<a class="headerlink" href="#id18" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">ai_tool_nts</span>
-<span class="n">ai_tool_nts</span><span class="o">.</span><span class="n">NTS</span><span class="p">(</span>
-    <span class="n">input_file</span> <span class="o">=</span> <span class="s2">&quot;candidates.csv&quot;</span><span class="p">,</span>
-    <span class="n">output_file</span> <span class="o">=</span> <span class="s2">&quot;proposals.csv&quot;</span><span class="p">,</span>
-    <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
-    <span class="n">sample_mode</span> <span class="o">=</span> <span class="s2">&quot;moderate&quot;</span><span class="p">,</span>
-    <span class="n">minimization</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="n">use_dpp</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="n">re_seed</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
-    <span class="n">output_res</span> <span class="o">=</span> <span class="kc">False</span>
-<span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">()</span>
-</pre></div>
-</div>
-<hr class="docutils" />
-</section>
-</section>
-<section id="pdc-phase-diagram-construction">
-<span id="pdc-en"></span><h2><a class="toc-backref" href="#id45" role="doc-backlink">PDC: Phase Diagram Construction</a><a class="headerlink" href="#pdc-phase-diagram-construction" title="Link to this heading"></a></h2>
-<section id="id19">
-<h3>Overview<a class="headerlink" href="#id19" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">ai_tool_pdc.py</span></code> is a module for efficient Phase Diagram Construction.
-It predicts the phase of each experimental condition using label propagation (Label Propagation / Label Spreading) and prioritizes exploration of high-uncertainty regions to construct phase diagrams efficiently.</p>
-</section>
-<section id="id20">
-<h3>Arguments<a class="headerlink" href="#id20" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 15.0%" />
-<col style="width: 60.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Argument</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Path to the candidates file</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Path to the proposals file</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code></p></td>
-<td><p>int</p></td>
-<td><p>Number of objectives (number of phase label columns). Only <code class="docutils literal notranslate"><span class="pre">1</span></code> is supported for PDC</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num_proposals</span></code></p></td>
-<td><p>int</p></td>
-<td><p>Number of proposals per cycle</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pdc_estimation</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Phase estimation algorithm. <code class="docutils literal notranslate"><span class="pre">'LP'</span></code> (Label Propagation) or <code class="docutils literal notranslate"><span class="pre">'LS'</span></code> (Label Spreading). If <code class="docutils literal notranslate"><span class="pre">None</span></code> , defaults to <code class="docutils literal notranslate"><span class="pre">'LP'</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pdc_sampling</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Sampling strategy. Choose from <code class="docutils literal notranslate"><span class="pre">'LC'</span></code> (Least Confidence), <code class="docutils literal notranslate"><span class="pre">'MS'</span></code> (Margin Sampling), <code class="docutils literal notranslate"><span class="pre">'EA'</span></code> (Entropy). If <code class="docutils literal notranslate"><span class="pre">None</span></code> , defaults to <code class="docutils literal notranslate"><span class="pre">'LC'</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">output_res</span></code></p></td>
-<td><p>bool</p></td>
-<td><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code> , outputs predicted probabilities for each phase to <code class="docutils literal notranslate"><span class="pre">output_res.csv</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="id21">
-<h3>License and Citation<a class="headerlink" href="#id21" title="Link to this heading"></a></h3>
-<p>License: MIT</p>
-<p>If you use PDC, please cite the following papers.</p>
-<p>Kei Terayama, Ryo Tamura, Yoshitaro Nose, Hidenori Hiramatsu, Hideo Hosono, Yasushi Okuno, and Koji Tsuda,
-Efficient construction method for phase diagrams using uncertainty sampling,
-Physical Review Materials 3, 033802 (2019).
-Available from <a class="reference external" href="https://journals.aps.org/prmaterials/abstract/10.1103/PhysRevMaterials.3.033802">https://journals.aps.org/prmaterials/abstract/10.1103/PhysRevMaterials.3.033802</a>.</p>
-<p>Ryo Tamura, Guillaume Deffrennes, Kwangsik Han, Taichi Abe, Haruhiko Morito, Yasuyuki Nakamura, Masanobu Naito, Ryoji Katsube, Yoshitaro Nose, and Kei Terayama,
-Machine-learning-based phase diagram construction for high-throughput batch experiments,
-Science and Technology of Advanced Materials: Methods 2, 153-161 (2022).
-Available from <a class="reference external" href="https://www.tandfonline.com/doi/full/10.1080/27660400.2022.2076548">https://www.tandfonline.com/doi/full/10.1080/27660400.2022.2076548</a>.</p>
-</section>
-<section id="id22">
-<h3>Example<a class="headerlink" href="#id22" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">ai_tool_pdc</span>
-<span class="n">ai_tool_pdc</span><span class="o">.</span><span class="n">PDC</span><span class="p">(</span>
-    <span class="n">input_file</span> <span class="o">=</span> <span class="s2">&quot;candidates.csv&quot;</span><span class="p">,</span>
-    <span class="n">output_file</span> <span class="o">=</span> <span class="s2">&quot;proposals.csv&quot;</span><span class="p">,</span>
-    <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
-    <span class="n">pdc_estimation</span> <span class="o">=</span> <span class="s2">&quot;LP&quot;</span><span class="p">,</span>
-    <span class="n">pdc_sampling</span> <span class="o">=</span> <span class="s2">&quot;LC&quot;</span><span class="p">,</span>
-    <span class="n">output_res</span> <span class="o">=</span> <span class="kc">False</span>
-<span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">()</span>
-</pre></div>
-</div>
-<hr class="docutils" />
-</section>
-</section>
-<section id="physbo-bayesian-optimization">
-<span id="physbo-en"></span><h2><a class="toc-backref" href="#id46" role="doc-backlink">PHYSBO: Bayesian Optimization</a><a class="headerlink" href="#physbo-bayesian-optimization" title="Link to this heading"></a></h2>
-<section id="id23">
-<h3>Overview<a class="headerlink" href="#id23" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">ai_tool_physbo.py</span></code> is a Bayesian optimization module using the PHYSBO package.
-It supports both single-objective and multi-objective optimization.
-Acquisition functions TS (Thompson Sampling), EI (Expected Improvement), and PI (Probability of Improvement) are available.</p>
-</section>
-<section id="id24">
-<h3>Arguments<a class="headerlink" href="#id24" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 15.0%" />
-<col style="width: 60.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Argument</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Path to the candidates file</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Path to the proposals file</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code></p></td>
-<td><p>int</p></td>
-<td><p>Number of objectives</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num_proposals</span></code></p></td>
-<td><p>int</p></td>
-<td><p>Number of proposals per cycle</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">physbo_score</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Acquisition function. For single-objective, choose from <code class="docutils literal notranslate"><span class="pre">'TS'</span></code> , <code class="docutils literal notranslate"><span class="pre">'EI'</span></code> , <code class="docutils literal notranslate"><span class="pre">'PI'</span></code> . For multi-objective, choose from <code class="docutils literal notranslate"><span class="pre">'TS'</span></code> , <code class="docutils literal notranslate"><span class="pre">'HVPI'</span></code> , <code class="docutils literal notranslate"><span class="pre">'EHVI'</span></code> . If <code class="docutils literal notranslate"><span class="pre">None</span></code> , <code class="docutils literal notranslate"><span class="pre">'EI'</span></code> is used for single-objective and <code class="docutils literal notranslate"><span class="pre">'TS'</span></code> for multi-objective</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">minimization</span></code></p></td>
-<td><p>bool</p></td>
-<td><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code> , treats as a minimization problem. If <code class="docutils literal notranslate"><span class="pre">None</span></code> , defaults to <code class="docutils literal notranslate"><span class="pre">False</span></code> (maximization)</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">output_res</span></code></p></td>
-<td><p>bool</p></td>
-<td><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code> , outputs predicted values, variance, and acquisition function values to <code class="docutils literal notranslate"><span class="pre">output_res.csv</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">training_res</span></code></p></td>
-<td><p>bool</p></td>
-<td><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code> , outputs prediction results for training data to <code class="docutils literal notranslate"><span class="pre">training_res.csv</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="id25">
-<h3>License and Citation<a class="headerlink" href="#id25" title="Link to this heading"></a></h3>
-<p>License: Mozilla Public License version 2.0 (MPL v2)</p>
-<p>If you use PHYSBO, please cite the following paper.</p>
-<p>Yuichi Motoyama, Ryo Tamura, Kazuyoshi Yoshimi, Kei Terayama, Tsuyoshi Ueno, and Koji Tsuda,
-Bayesian optimization package: PHYSBO,
-Computer Physics Communications 278, 108405 (2022).
-Available from <a class="reference external" href="https://www.sciencedirect.com/science/article/pii/S0010465522001242?via%3Dihub">https://www.sciencedirect.com/science/article/pii/S0010465522001242?via%3Dihub</a>.</p>
-</section>
-<section id="id26">
-<h3>Example<a class="headerlink" href="#id26" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">ai_tool_physbo</span>
-<span class="n">ai_tool_physbo</span><span class="o">.</span><span class="n">PHYSBO</span><span class="p">(</span>
-    <span class="n">input_file</span> <span class="o">=</span> <span class="s2">&quot;candidates.csv&quot;</span><span class="p">,</span>
-    <span class="n">output_file</span> <span class="o">=</span> <span class="s2">&quot;proposals.csv&quot;</span><span class="p">,</span>
-    <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
-    <span class="n">physbo_score</span> <span class="o">=</span> <span class="s2">&quot;EI&quot;</span><span class="p">,</span>
-    <span class="n">minimization</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="n">output_res</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="n">training_res</span> <span class="o">=</span> <span class="kc">False</span>
-<span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">()</span>
-</pre></div>
-</div>
-<hr class="docutils" />
-</section>
-</section>
-<section id="ptr-probability-of-target-range">
-<span id="ptr-en"></span><h2><a class="toc-backref" href="#id47" role="doc-backlink">PTR: Probability of Target Range</a><a class="headerlink" href="#ptr-probability-of-target-range" title="Link to this heading"></a></h2>
-<section id="id27">
-<h3>Overview<a class="headerlink" href="#id27" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">ai_tool_ptr.py</span></code> implements PTR (Probability of Target Range).
-It predicts each objective function using Gaussian process regression and proposes the experimental condition that maximizes the probability of falling within a user-specified target range.
-Different target ranges can be set for each objective function in multi-objective optimization.</p>
-</section>
-<section id="id28">
-<h3>Arguments<a class="headerlink" href="#id28" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 15.0%" />
-<col style="width: 60.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Argument</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Path to the candidates file</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Path to the proposals file</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code></p></td>
-<td><p>int</p></td>
-<td><p>Number of objectives</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num_proposals</span></code></p></td>
-<td><p>int</p></td>
-<td><p>Number of proposals per cycle</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ptr_ranges</span></code></p></td>
-<td><p>list</p></td>
-<td><p>Target range for each objective in the format <code class="docutils literal notranslate"><span class="pre">[[lower1,</span> <span class="pre">upper1],</span> <span class="pre">[lower2,</span> <span class="pre">upper2],</span> <span class="pre">...]</span></code>. Specifying <code class="docutils literal notranslate"><span class="pre">'max'</span></code> or <code class="docutils literal notranslate"><span class="pre">'min'</span></code> uses the observed maximum or minimum value</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_res</span></code></p></td>
-<td><p>bool</p></td>
-<td><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code> , outputs predicted values and acquisition function values to <code class="docutils literal notranslate"><span class="pre">output_res.csv</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="id29">
-<h3>License and Citation<a class="headerlink" href="#id29" title="Link to this heading"></a></h3>
-<p>If you use PTR, please cite the following paper.</p>
-<p>Akira Takahashi, Kei Terayama, Yu Kumagai, Ryo Tamura, and Fumiyasu Oba,
-Fully autonomous materials screening methodology combining first-principles calculations, machine learning and high-performance computing system,
-Science and Technology of Advanced Materials: Methods 3, 1, 2261834 (2023).
-Available from <a class="reference external" href="https://www.tandfonline.com/doi/full/10.1080/27660400.2023.2261834">https://www.tandfonline.com/doi/full/10.1080/27660400.2023.2261834</a>.</p>
-</section>
-<section id="id30">
-<h3>Example<a class="headerlink" href="#id30" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">ai_tool_ptr</span>
-<span class="n">ai_tool_ptr</span><span class="o">.</span><span class="n">PTR</span><span class="p">(</span>
-    <span class="n">input_file</span> <span class="o">=</span> <span class="s2">&quot;candidates.csv&quot;</span><span class="p">,</span>
-    <span class="n">output_file</span> <span class="o">=</span> <span class="s2">&quot;proposals.csv&quot;</span><span class="p">,</span>
-    <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
-    <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
-    <span class="n">ptr_ranges</span> <span class="o">=</span> <span class="p">[[</span><span class="mf">10.0</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]],</span>
-    <span class="n">output_res</span> <span class="o">=</span> <span class="kc">False</span>
-<span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">()</span>
-</pre></div>
-</div>
-<hr class="docutils" />
-</section>
+<p>Only BLOX and PTR train on partial observations. Keep <code class="docutils literal notranslate"><span class="pre">partial_observations</span> <span class="pre">=</span> <span class="pre">False</span></code> for multi-objective PHYSBO and BOMP.</p>
+<p>The tables show effective defaults when an argument is omitted. Omit <code class="docutils literal notranslate"><span class="pre">output_res</span></code> and <code class="docutils literal notranslate"><span class="pre">training_res</span></code> to skip those files. Methods may still write diagnostics or logs when <code class="docutils literal notranslate"><span class="pre">output_file</span> <span class="pre">=</span> <span class="pre">None</span></code>.</p>
 </section>
 <section id="re-random-exploration">
-<span id="re-en"></span><h2><a class="toc-backref" href="#id48" role="doc-backlink">RE: Random Exploration</a><a class="headerlink" href="#re-random-exploration" title="Link to this heading"></a></h2>
-<section id="id31">
-<h3>Overview<a class="headerlink" href="#id31" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">ai_tool_re.py</span></code> implements Random Exploration.
-It randomly selects experimental conditions from untested candidates.
-Useful as an initial search or as a baseline for comparison with other methods.</p>
-</section>
-<section id="id32">
-<h3>Arguments<a class="headerlink" href="#id32" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
+<span id="method-re"></span><span id="id1"></span><h2>RE — Random exploration<a class="headerlink" href="#re-random-exploration" title="Link to this heading"></a></h2>
+<p>Draw candidates at random without replacement, including before the first measurement. If you use <code class="docutils literal notranslate"><span class="pre">process_X</span></code>, at least one group must be large enough for the batch.</p>
+<table class="nimo-arguments docutils align-default">
 <colgroup>
-<col style="width: 25.0%" />
-<col style="width: 15.0%" />
-<col style="width: 60.0%" />
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
 </colgroup>
 <thead>
 <tr class="row-odd"><th class="head"><p>Argument</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Description</p></th>
+<th class="head"><p>Required or default</p></th>
+<th class="head"><p>Usage</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Path to the candidates file</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">re_seed</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Integer seed for random selection, such as <code class="docutils literal notranslate"><span class="pre">7</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Path to the proposals file</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">process_X</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0]</span></code> shares the first descriptor across the batch. <code class="docutils literal notranslate"><span class="pre">{0:</span> <span class="pre">100}</span></code> fixes it at 100. See <a class="reference internal" href="#method-bomp"><span class="std std-ref">BOMP</span></a> for examples.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code></p></td>
-<td><p>int</p></td>
-<td><p>Number of objectives</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num_proposals</span></code></p></td>
-<td><p>int</p></td>
-<td><p>Number of proposals per cycle</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">process_X</span></code></p></td>
-<td><p>list</p></td>
-<td><p>Index list of process parameters. If <code class="docutils literal notranslate"><span class="pre">None</span></code> , not used</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">re_seed</span></code></p></td>
-<td><p>int</p></td>
-<td><p>Random seed. If <code class="docutils literal notranslate"><span class="pre">None</span></code> , seed is not fixed</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">repropose_partial</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>Allow candidates with some target values measured. Set <code class="docutils literal notranslate"><span class="pre">False</span></code> to require all selected properties to be unmeasured.</p></td>
 </tr>
 </tbody>
 </table>
-</section>
-<section id="id33">
-<h3>Example<a class="headerlink" href="#id33" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">ai_tool_re</span>
-<span class="n">ai_tool_re</span><span class="o">.</span><span class="n">RE</span><span class="p">(</span>
-    <span class="n">input_file</span> <span class="o">=</span> <span class="s2">&quot;candidates.csv&quot;</span><span class="p">,</span>
-    <span class="n">output_file</span> <span class="o">=</span> <span class="s2">&quot;proposals.csv&quot;</span><span class="p">,</span>
-    <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
-    <span class="n">process_X</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">re_seed</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">()</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;RE&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">re_seed</span> <span class="o">=</span> <span class="mi">7</span><span class="p">)</span>
 </pre></div>
 </div>
-<hr class="docutils" />
 </section>
-</section>
-<section id="rsvm-ranking-support-vector-machine">
-<span id="rsvm-en"></span><h2><a class="toc-backref" href="#id49" role="doc-backlink">RSVM: Ranking Support Vector Machine</a><a class="headerlink" href="#rsvm-ranking-support-vector-machine" title="Link to this heading"></a></h2>
-<section id="id34">
-<h3>Overview<a class="headerlink" href="#id34" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">ai_tool_rsvm.py</span></code> implements RSVM (Ranking Support Vector Machine).
-Rather than the absolute values of objective functions, it learns the ordinal relationships (ranking information) of observed data and predicts scores for unobserved data to select experimental conditions.
-By adding external datasets via <code class="docutils literal notranslate"><span class="pre">other_datasets</span></code> , ranking information from other material systems can be leveraged in a transfer learning fashion.</p>
-</section>
-<section id="id35">
-<h3>Arguments<a class="headerlink" href="#id35" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
+<section id="doe-design-of-experiments">
+<span id="method-doe"></span><span id="id2"></span><h2>DOE — Design of experiments<a class="headerlink" href="#doe-design-of-experiments" title="Link to this heading"></a></h2>
+<p>Distribute experiments across descriptor space, even before measuring any properties. The example uses <code class="docutils literal notranslate"><span class="pre">&quot;distance&quot;</span></code> to refine the design by exchanging points.</p>
+<table class="nimo-arguments docutils align-default">
 <colgroup>
-<col style="width: 25.0%" />
-<col style="width: 15.0%" />
-<col style="width: 60.0%" />
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
 </colgroup>
 <thead>
 <tr class="row-odd"><th class="head"><p>Argument</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Description</p></th>
+<th class="head"><p>Required or default</p></th>
+<th class="head"><p>Usage</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">input_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Path to the candidates file</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mode</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;distance&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;distance&quot;</span></code> improves the minimum spacing. <code class="docutils literal notranslate"><span class="pre">&quot;greedy&quot;</span></code> adds the farthest candidate at each step. <code class="docutils literal notranslate"><span class="pre">&quot;d_optimal&quot;</span></code> uses a quadratic design matrix and <code class="docutils literal notranslate"><span class="pre">&quot;lhs&quot;</span></code> uses Latin hypercube sampling.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Path to the proposals file</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_iter</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1000</span></code></p></td>
+<td><p>Number of exchange attempts in <code class="docutils literal notranslate"><span class="pre">&quot;distance&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;d_optimal&quot;</span></code> modes.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num_objectives</span></code></p></td>
-<td><p>int</p></td>
-<td><p>Number of objectives</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">repropose_partial</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>Allow candidates with some target values measured. Set <code class="docutils literal notranslate"><span class="pre">False</span></code> to require all selected properties to be unmeasured. Excluded partial rows count as existing design points.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num_proposals</span></code></p></td>
-<td><p>int</p></td>
-<td><p>Number of proposals per cycle</p></td>
+</tbody>
+</table>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;DOE&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">mode</span> <span class="o">=</span> <span class="s2">&quot;distance&quot;</span><span class="p">,</span>
+                       <span class="n">max_iter</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="es-exhaustive-search">
+<span id="method-es"></span><span id="id3"></span><h2>ES — Exhaustive search<a class="headerlink" href="#es-exhaustive-search" title="Link to this heading"></a></h2>
+<p>Select eligible rows in table order. If fewer rows remain than requested, ES returns the remaining rows. Change the setting below if the same partial row keeps appearing.</p>
+<table class="nimo-arguments docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Required or default</p></th>
+<th class="head"><p>Usage</p></th>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">other_datasets</span></code></p></td>
-<td><p>list</p></td>
-<td><p>List of paths to external datasets for transfer learning. Use an empty list <code class="docutils literal notranslate"><span class="pre">[]</span></code> if not used</p></td>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">repropose_partial</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>Allow candidates with some target values measured. Set <code class="docutils literal notranslate"><span class="pre">False</span></code> to require all selected properties to be unmeasured.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;ES&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="physbo-bayesian-optimization">
+<span id="method-physbo"></span><span id="id4"></span><h2>PHYSBO — Bayesian optimization<a class="headerlink" href="#physbo-bayesian-optimization" title="Link to this heading"></a></h2>
+<p>Choose the next experiments using rows with all targets measured. Start with <a class="reference internal" href="#method-re"><span class="std std-ref">RE</span></a> or <a class="reference internal" href="#method-doe"><span class="std std-ref">DOE</span></a> if you have no measurements. See <a class="reference internal" href="objectives.html"><span class="doc">Choosing which properties to optimize</span></a> for a multi-objective example.</p>
+<table class="nimo-arguments docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Required or default</p></th>
+<th class="head"><p>Usage</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">physbo_score</span></code></p></td>
+<td><p>One <code class="docutils literal notranslate"><span class="pre">&quot;EI&quot;</span></code>, multiple <code class="docutils literal notranslate"><span class="pre">&quot;TS&quot;</span></code></p></td>
+<td><p>For one target choose <code class="docutils literal notranslate"><span class="pre">&quot;EI&quot;</span></code> (expected improvement), <code class="docutils literal notranslate"><span class="pre">&quot;PI&quot;</span></code> (probability of improvement) or <code class="docutils literal notranslate"><span class="pre">&quot;TS&quot;</span></code> (Thompson sampling). For multiple targets use <code class="docutils literal notranslate"><span class="pre">&quot;TS&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;EHVI&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;HVPI&quot;</span></code>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">minimization</span></code></p></td>
-<td><p>bool</p></td>
-<td><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code> , treats as a minimization problem. If <code class="docutils literal notranslate"><span class="pre">None</span></code> , defaults to <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>By default, NIMO maximizes the selected properties.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">output_res</span></code></p></td>
-<td><p>bool</p></td>
-<td><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code> , outputs predicted scores to <code class="docutils literal notranslate"><span class="pre">output_res.csv</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">repropose_partial</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>Allow candidates with some target values measured. Set <code class="docutils literal notranslate"><span class="pre">False</span></code> to require all selected properties to be unmeasured.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_res</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Set <code class="docutils literal notranslate"><span class="pre">True</span></code> to write predictions or scores to <code class="docutils literal notranslate"><span class="pre">output_res.csv</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">training_res</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Set <code class="docutils literal notranslate"><span class="pre">True</span></code> to save predictions for training rows in <code class="docutils literal notranslate"><span class="pre">training_res.csv</span></code>.</p></td>
 </tr>
 </tbody>
 </table>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;PHYSBO&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">physbo_score</span> <span class="o">=</span> <span class="s2">&quot;EI&quot;</span><span class="p">,</span>
+                       <span class="n">minimization</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>If you use PHYSBO, please cite the following papers.</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://www.sciencedirect.com/science/article/pii/S0010465522001242?via%3Dihub">Bayesian optimization package: PHYSBO</a>.
+Yuichi Motoyama, Ryo Tamura, Kazuyoshi Yoshimi, Kei Terayama, Tsuyoshi Ueno, and Koji Tsuda.
+Computer Physics Communications 278, 108405 (2022).</p></li>
+<li><p><a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S0010465526003504">Update of PHYSBO: Improving usability and portability of Bayesian optimization for physics and materials research</a>.
+Yuichi Motoyama, Kazuyoshi Yoshimi, Tatsumi Aoyama, Kei Terayama, Koji Tsuda, and Ryo Tamura.
+Computer Physics Communications 329, 110368 (2026).</p></li>
+</ul>
 </section>
-<section id="id36">
-<h3>License and Citation<a class="headerlink" href="#id36" title="Link to this heading"></a></h3>
-<p>If you use RSVM, please cite the following paper.</p>
-<p>Weilin Yuan, Yusuke Hibi, Ryo Tamura, Masato Sumita, Yasuyuki Nakamura, Masanobu Naito, and Koji Tsuda,
-Revealing factors influencing polymer degradation with rank-based machine learning,
-Patterns 4, 100846 (2023).
-Available from <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S2666389923002258">https://linkinghub.elsevier.com/retrieve/pii/S2666389923002258</a>.</p>
+<section id="bomp-bayesian-optimization-with-shared-process-conditions">
+<span id="bomp-bayesian-optimization-with-material-process"></span><span id="method-bomp"></span><h2>BOMP — Bayesian optimization with shared process conditions<a class="headerlink" href="#bomp-bayesian-optimization-with-shared-process-conditions" title="Link to this heading"></a></h2>
+<p>Use BOMP when samples share a process condition such as temperature or time. The example selects two candidates with the same second descriptor. Training uses rows with all targets measured.</p>
+<table class="nimo-arguments docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Required or default</p></th>
+<th class="head"><p>Usage</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">process_X</span></code></p></td>
+<td><p>Required for batches of 2 or more</p></td>
+<td><p>List zero-based descriptor indices to share across the batch, or use a dictionary. A number fixes the value. <code class="docutils literal notranslate"><span class="pre">None</span></code> lets the method choose a shared value.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">physbo_score</span></code></p></td>
+<td><p>One <code class="docutils literal notranslate"><span class="pre">&quot;EI&quot;</span></code>, multiple <code class="docutils literal notranslate"><span class="pre">&quot;TS&quot;</span></code></p></td>
+<td><p>For one target choose <code class="docutils literal notranslate"><span class="pre">&quot;EI&quot;</span></code> (expected improvement), <code class="docutils literal notranslate"><span class="pre">&quot;PI&quot;</span></code> (probability of improvement) or <code class="docutils literal notranslate"><span class="pre">&quot;TS&quot;</span></code> (Thompson sampling). For multiple targets use <code class="docutils literal notranslate"><span class="pre">&quot;TS&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;EHVI&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;HVPI&quot;</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">minimization</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>By default, NIMO maximizes the selected properties.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">repropose_partial</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>Allow candidates with some target values measured. Set <code class="docutils literal notranslate"><span class="pre">False</span></code> to require all selected properties to be unmeasured.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">output_res</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Set <code class="docutils literal notranslate"><span class="pre">True</span></code> to write predictions or scores to <code class="docutils literal notranslate"><span class="pre">output_res.csv</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">training_res</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Set <code class="docutils literal notranslate"><span class="pre">True</span></code> to save predictions for training rows in <code class="docutils literal notranslate"><span class="pre">training_res.csv</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;BOMP&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">process_X</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+</pre></div>
+</div>
+<p><strong>Process conditions for BOMP and RE</strong></p>
+<p>Suppose the descriptors are composition, temperature and time, in that order.
+Temperature has index 1 and time has index 2.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">process_X</span></code></p></th>
+<th class="head"><p>Conditions for the proposed batch</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">2]</span></code> or <code class="docutils literal notranslate"><span class="pre">{1:</span> <span class="pre">None,</span> <span class="pre">2:</span> <span class="pre">None}</span></code></p></td>
+<td><p>The method chooses one temperature and one time for all samples.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">{1:</span> <span class="pre">100,</span> <span class="pre">2:</span> <span class="pre">50}</span></code></p></td>
+<td><p>The method chooses compositions at a temperature of 100 and a time of 50.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">{1:</span> <span class="pre">100,</span> <span class="pre">2:</span> <span class="pre">None}</span></code></p></td>
+<td><p>At a temperature of 100, the method chooses a common time and a composition for each sample.</p></td>
+</tr>
+</tbody>
+</table>
+<p>With <code class="docutils literal notranslate"><span class="pre">process_X</span> <span class="pre">=</span> <span class="pre">{1:</span> <span class="pre">100,</span> <span class="pre">2:</span> <span class="pre">None}</span></code>, BOMP selects a batch in three steps.</p>
+<ol class="arabic simple">
+<li><p>Group eligible candidates at temperature 100 by time. Keep groups large enough to fill the batch.</p></li>
+<li><p>Use the PHYSBO acquisition function to select one candidate across these groups. Its time applies to the whole batch.</p></li>
+<li><p>Run PHYSBO at that temperature and time to select <code class="docutils literal notranslate"><span class="pre">num_proposals</span></code> samples.</p></li>
+</ol>
+<p>RE uses the time of the first randomly selected candidate for the whole batch.</p>
+<p><strong>Fixed conditions restrict only the proposals.</strong> When you fix the temperature at 100,
+BOMP still trains on all rows with complete target measurements, including those at 80 and 120.</p>
+<p>A fixed value matches a candidate if the absolute difference is at most <code class="docutils literal notranslate"><span class="pre">1e-10</span></code>.
+For example, <code class="docutils literal notranslate"><span class="pre">0.1</span> <span class="pre">+</span> <span class="pre">0.2</span></code> matches <code class="docutils literal notranslate"><span class="pre">0.3</span></code>. Proposals retain the original candidate values.</p>
+<p>A missing value or combination raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>, as does having fewer than
+<code class="docutils literal notranslate"><span class="pre">num_proposals</span></code> eligible candidates under the same conditions.</p>
 </section>
-<section id="id37">
-<h3>Example<a class="headerlink" href="#id37" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">ai_tool_rsvm</span>
-<span class="n">ai_tool_rsvm</span><span class="o">.</span><span class="n">RSVM</span><span class="p">(</span>
-    <span class="n">input_file</span> <span class="o">=</span> <span class="s2">&quot;candidates.csv&quot;</span><span class="p">,</span>
-    <span class="n">output_file</span> <span class="o">=</span> <span class="s2">&quot;proposals.csv&quot;</span><span class="p">,</span>
-    <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
-    <span class="n">other_datasets</span> <span class="o">=</span> <span class="p">[],</span>
-    <span class="n">minimization</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="n">output_res</span> <span class="o">=</span> <span class="kc">False</span>
-<span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">()</span>
+<section id="combi-composition-spreads">
+<span id="combi-composition-spread-exploration"></span><span id="method-combi"></span><h2>COMBI — Composition spreads<a class="headerlink" href="#combi-composition-spreads" title="Link to this heading"></a></h2>
+<p>Generate a series of compositions by varying two elements while keeping the total at 100. The example uses three elements. Generated compositions have ID <code class="docutils literal notranslate"><span class="pre">-1</span></code> and cannot be registered with <code class="docutils literal notranslate"><span class="pre">output_update</span></code>.</p>
+<table class="nimo-arguments docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Required or default</p></th>
+<th class="head"><p>Usage</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num_proposals</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>Number of points in the spread. Specify an integer of at least 2.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">combi_ranges</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>Integer lower and upper composition limits for each element. <code class="docutils literal notranslate"><span class="pre">[[10,</span> <span class="pre">90]]</span> <span class="pre">*</span> <span class="pre">3</span></code> sets each of three elements to 10–90.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">spread_elements</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>Pairs of zero-based element indices to vary. <code class="docutils literal notranslate"><span class="pre">[[0,</span> <span class="pre">1]]</span></code> varies only the first two elements.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">physbo_score</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;EI&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;EI&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;PI&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;TS&quot;</span></code> follow <a class="reference internal" href="#method-physbo"><span class="std std-ref">PHYSBO</span></a>. Use <code class="docutils literal notranslate"><span class="pre">&quot;RE&quot;</span></code> for random selection.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">minimization</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>By default, NIMO maximizes the selected properties.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;COMBI&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">combi_ranges</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">90</span><span class="p">]]</span> <span class="o">*</span> <span class="mi">3</span><span class="p">,</span>
+                       <span class="n">spread_elements</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]])</span>
+</pre></div>
+</div>
+<p>If you use COMBI, please cite the following paper.</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://www.nature.com/articles/s41524-025-01828-7">Autonomous closed-loop exploration of composition-spread films for the anomalous Hall effect</a>.
+Ryo Toyama, Ryo Tamura, Shoichi Matsuda, Yuma Iwasaki, and Yuya Sakuraba.
+npj Computational Materials 11, 329 (2025).</p></li>
+</ul>
+</section>
+<section id="blox-boundless-objective-free-exploration">
+<span id="method-blox"></span><span id="id5"></span><h2>BLOX — Boundless objective-free exploration<a class="headerlink" href="#blox-boundless-objective-free-exploration" title="Link to this heading"></a></h2>
+<p>Use Stein novelty to find samples with properties different from those already observed. At least one row must have all target properties measured for comparison.</p>
+<table class="nimo-arguments docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Required or default</p></th>
+<th class="head"><p>Usage</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">blox_batch_mode</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;fixed&quot;</span></code></p></td>
+<td><p>This setting applies when <strong>selecting multiple experiments in one call</strong> (<code class="docutils literal notranslate"><span class="pre">num_proposals</span> <span class="pre">&gt;=</span> <span class="pre">2</span></code>). <code class="docutils literal notranslate"><span class="pre">&quot;fixed&quot;</span></code> fits the models once. <code class="docutils literal notranslate"><span class="pre">&quot;refit&quot;</span></code> retrains them before each selection after the first. Both update novelty using the predicted values of selected candidates.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">partial_observations</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>Set <code class="docutils literal notranslate"><span class="pre">True</span></code> to train each model on its available measurements, even if other targets are missing.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">repropose_partial</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>Allow candidates with some target values measured. Set <code class="docutils literal notranslate"><span class="pre">False</span></code> to require all selected properties to be unmeasured.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_res</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Set <code class="docutils literal notranslate"><span class="pre">True</span></code> to write predictions or scores to <code class="docutils literal notranslate"><span class="pre">output_res.csv</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;BLOX&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">blox_batch_mode</span> <span class="o">=</span> <span class="s2">&quot;fixed&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>If you use BLOX, please cite the following paper.</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://pubs.rsc.org/en/content/articlelanding/2020/SC/d0sc00982b">Pushing property limits in materials discovery via boundless objective-free exploration</a>.
+Kei Terayama, Masato Sumita, Ryo Tamura, Daniel T. Payne, Mandeep K. Chahal, Shinsuke Ishihara, and Koji Tsuda.
+Chemical Science 11, 5959-5968 (2020).</p></li>
+</ul>
+</section>
+<section id="ptr-probability-of-reaching-target-ranges">
+<span id="ptr-probability-of-target-range"></span><span id="method-ptr"></span><h2>PTR — Probability of reaching target ranges<a class="headerlink" href="#ptr-probability-of-reaching-target-ranges" title="Link to this heading"></a></h2>
+<p>Score the probability of meeting every target range. The example targets 0.3–0.8 for the first property and the observed minimum through 1.0 for the second. Each property needs training data. See <a class="reference internal" href="objectives.html"><span class="doc">Choosing which properties to optimize</span></a> for partial measurements.</p>
+<table class="nimo-arguments docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Required or default</p></th>
+<th class="head"><p>Usage</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ptr_ranges</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>One <code class="docutils literal notranslate"><span class="pre">[lower,</span> <span class="pre">upper]</span></code> interval per property in selection order. <code class="docutils literal notranslate"><span class="pre">&quot;min&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;max&quot;</span></code> use that property’s training minimum and maximum.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">partial_observations</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>Set <code class="docutils literal notranslate"><span class="pre">True</span></code> to train each model on its available measurements, even if other targets are missing.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">repropose_partial</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>Allow candidates with some target values measured. Set <code class="docutils literal notranslate"><span class="pre">False</span></code> to require all selected properties to be unmeasured.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_res</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Set <code class="docutils literal notranslate"><span class="pre">True</span></code> to write predictions or scores to <code class="docutils literal notranslate"><span class="pre">output_res.csv</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;PTR&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">ptr_ranges</span> <span class="o">=</span> <span class="p">[[</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">],</span> <span class="p">[</span><span class="s2">&quot;min&quot;</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]])</span>
+</pre></div>
+</div>
+<p>If you use PTR, please cite the following paper.</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://www.tandfonline.com/doi/full/10.1080/27660400.2023.2261834">Fully autonomous materials screening methodology combining first-principles calculations, machine learning and high-performance computing system</a>.
+Akira Takahashi, Kei Terayama, Yu Kumagai, Ryo Tamura, and Fumiyasu Oba.
+Science and Technology of Advanced Materials: Methods 3, 1, 2261834 (2023).</p></li>
+</ul>
+</section>
+<section id="pdc-phase-diagram-construction">
+<span id="method-pdc"></span><span id="id6"></span><h2>PDC — Phase diagram construction<a class="headerlink" href="#pdc-phase-diagram-construction" title="Link to this heading"></a></h2>
+<p>Locate phase boundaries using numeric descriptors and at least two observed classes. Phase labels can be strings.</p>
+<table class="nimo-arguments docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Required or default</p></th>
+<th class="head"><p>Usage</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pdc_estimation</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;LP&quot;</span></code></p></td>
+<td><p>Use <code class="docutils literal notranslate"><span class="pre">&quot;LP&quot;</span></code> for Label Propagation or <code class="docutils literal notranslate"><span class="pre">&quot;LS&quot;</span></code> for Label Spreading.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pdc_sampling</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;LC&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;LC&quot;</span></code> favors low maximum class probability, <code class="docutils literal notranslate"><span class="pre">&quot;MS&quot;</span></code> a small gap between the top two classes and <code class="docutils literal notranslate"><span class="pre">&quot;EA&quot;</span></code> high entropy.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">output_res</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Set <code class="docutils literal notranslate"><span class="pre">True</span></code> to save predictions to <code class="docutils literal notranslate"><span class="pre">output_res.csv</span></code> and the probability column labels to <code class="docutils literal notranslate"><span class="pre">output_res_classes.csv</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;PDC&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">pdc_estimation</span> <span class="o">=</span> <span class="s2">&quot;LP&quot;</span><span class="p">,</span>
+                       <span class="n">pdc_sampling</span> <span class="o">=</span> <span class="s2">&quot;LC&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>If you use PDC, please cite the following papers.</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://journals.aps.org/prmaterials/abstract/10.1103/PhysRevMaterials.3.033802">Efficient construction method for phase diagrams using uncertainty sampling</a>.
+Kei Terayama, Ryo Tamura, Yoshitaro Nose, Hidenori Hiramatsu, Hideo Hosono, Yasushi Okuno, and Koji Tsuda.
+Physical Review Materials 3, 033802 (2019).</p></li>
+<li><p><a class="reference external" href="https://www.tandfonline.com/doi/full/10.1080/27660400.2022.2076548">Machine-learning-based phase diagram construction for high-throughput batch experiments</a>.
+Ryo Tamura, Guillaume Deffrennes, Kwangsik Han, Taichi Abe, Haruhiko Morito, Yasuyuki Nakamura, Masanobu Naito, Ryoji Katsube, Yoshitaro Nose, and Kei Terayama.
+Science and Technology of Advanced Materials: Methods 2, 153-161 (2022).</p></li>
+</ul>
+</section>
+<section id="bald-information-gain-for-classification">
+<span id="bald"></span><span id="method-bald"></span><h2>BALD — Information gain for classification<a class="headerlink" href="#bald-information-gain-for-classification" title="Link to this heading"></a></h2>
+<p>Rank candidates by mutual information using numeric descriptors and one class label column. With fewer than two observed classes, BALD falls back to random selection.</p>
+<table class="nimo-arguments docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Required or default</p></th>
+<th class="head"><p>Usage</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bald_samples</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4096</span></code></p></td>
+<td><p>Number of posterior draws. Use an integer of at least 2.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bald_lengthscale</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.25</span></code></p></td>
+<td><p>Positive radial basis function (RBF) length scale in the transformed descriptor space.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bald_prior_sd</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2.0</span></code></p></td>
+<td><p>Positive standard deviation of the Gaussian prior on model weights.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bald_num_centers</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">21</span></code></p></td>
+<td><p>Maximum number of RBF centers selected from candidates. Use a positive integer.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bald_scaling</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;minmax&quot;</span></code></p></td>
+<td><p>Scale each descriptor to the range 0–1. Use <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code> to keep the original units.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bald_seed</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Nonnegative seed for posterior draws and random selection. Pass <code class="docutils literal notranslate"><span class="pre">None</span></code> for an unfixed seed.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bald_log_file</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Path for diagnostic JSON. By default, append <code class="docutils literal notranslate"><span class="pre">.bald.json</span></code> to the proposal CSV path or skip logging for list output.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;BALD&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">bald_samples</span> <span class="o">=</span> <span class="mi">4096</span><span class="p">,</span>
+                       <span class="n">bald_seed</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
+<section id="lse-level-set-estimation">
+<span id="lse"></span><span id="method-lse"></span><h2>LSE — Level set estimation<a class="headerlink" href="#lse-level-set-estimation" title="Link to this heading"></a></h2>
+<p>Estimate where a property exceeds a threshold using at least two measured rows. The example allows a margin of 0.05 on either side of 0.7.</p>
+<table class="nimo-arguments docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Required or default</p></th>
+<th class="head"><p>Usage</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lse_threshold</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>Threshold in the original units of the property.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lse_epsilon</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Positive full width of the tolerance interval around the threshold. Omit to estimate it automatically.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">output_res</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Set <code class="docutils literal notranslate"><span class="pre">True</span></code> to write predictions or scores to <code class="docutils literal notranslate"><span class="pre">output_res.csv</span></code>. You can also supply a destination path.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;LSE&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">lse_threshold</span> <span class="o">=</span> <span class="mf">0.7</span><span class="p">,</span>
+                       <span class="n">lse_epsilon</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>If you use LSE, please cite the following paper.</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://arxiv.org/abs/2503.20272">An (ε,δ)-accurate level set estimation with a stopping criterion</a>.
+Hideaki Ishibashi, Kota Matsui, Kentaro Kutsukake, and Hideitsu Hino.
+arXiv:2503.20272 (2025).</p></li>
+</ul>
+</section>
+<section id="nts-threshold-based-sampling">
+<span id="nts-nested-thompson-sampling"></span><span id="method-nts"></span><h2>NTS — Threshold-based sampling<a class="headerlink" href="#nts-threshold-based-sampling" title="Link to this heading"></a></h2>
+<p>Select experiments according to how often Thompson samples exceed a threshold.</p>
+<table class="nimo-arguments docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Required or default</p></th>
+<th class="head"><p>Usage</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sample_mode</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>Set the initial threshold to the 99th, 95th or 90th percentile of the training values with <code class="docutils literal notranslate"><span class="pre">&quot;aggressive&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;moderate&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;conservative&quot;</span></code> respectively.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">minimization</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>By default, NIMO maximizes the selected properties.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">output_res</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Set <code class="docutils literal notranslate"><span class="pre">True</span></code> to write predictions or scores to <code class="docutils literal notranslate"><span class="pre">output_res.csv</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;NTS&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">sample_mode</span> <span class="o">=</span> <span class="s2">&quot;moderate&quot;</span><span class="p">,</span>
+                       <span class="n">minimization</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>If you use NTS, please cite the following paper.</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://www.nature.com/articles/s41524-026-02067-0">Collecting diverse near-optimal samples via nested Thompson sampling</a>.
+Ryosuke Shibukawa, Shoichi Matsuda, Kazuha Nakamura, Ryo Tamura, and Koji Tsuda.
+npj Computational Materials 12, 197 (2026).</p></li>
+</ul>
+</section>
+<section id="rsvm-ranking-support-vector-machine">
+<span id="method-rsvm"></span><span id="id7"></span><h2>RSVM — Ranking support vector machine<a class="headerlink" href="#rsvm-ranking-support-vector-machine" title="Link to this heading"></a></h2>
+<p>Rank candidates by learning pairwise comparisons of measured values. Omit <code class="docutils literal notranslate"><span class="pre">other_datasets</span></code> to train only on the candidate table.
+Training needs at least two pairs with unequal measured values. Three samples with distinct values are sufficient.</p>
+<table class="nimo-arguments docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Required or default</p></th>
+<th class="head"><p>Usage</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">other_datasets</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>List of extra training CSV paths, such as <code class="docutils literal notranslate"><span class="pre">[&quot;past.csv&quot;]</span></code>. Use the same descriptors in the same order, followed by one target column.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">minimization</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>By default, NIMO maximizes the selected properties.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">output_res</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Set <code class="docutils literal notranslate"><span class="pre">True</span></code> to write predictions or scores to <code class="docutils literal notranslate"><span class="pre">output_res.csv</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;RSVM&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">minimization</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>If you use RSVM, please cite the following paper.</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S2666389923002258">Revealing factors influencing polymer degradation with rank-based machine learning</a>.
+Weilin Yuan, Yusuke Hibi, Ryo Tamura, Masato Sumita, Yasuyuki Nakamura, Masanobu Naito, and Koji Tsuda.
+Patterns 4, 100846 (2023).</p></li>
+</ul>
+</section>
+<section id="slesa-sampling-with-an-inverse-temperature-schedule">
+<span id="slesa"></span><span id="method-slesa"></span><h2>SLESA — Sampling with an inverse-temperature schedule<a class="headerlink" href="#slesa-sampling-with-an-inverse-temperature-schedule" title="Link to this heading"></a></h2>
+<p>Start with a random batch and change the inverse temperature over successive rounds.
+Normalization uses the minimum and maximum of the first batch, so it needs at least two distinct measurements.
+Keep <code class="docutils literal notranslate"><span class="pre">num_proposals</span></code> fixed throughout the search. Record the measurements before each new proposal. Keep candidate order and the working directory fixed. Use separate directories for independent searches because <code class="docutils literal notranslate"><span class="pre">slesa_log_index.csv</span></code> and <code class="docutils literal notranslate"><span class="pre">slesa_log_e.csv</span></code> store the history.</p>
+<table class="nimo-arguments docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Required or default</p></th>
+<th class="head"><p>Usage</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">slesa_beta_max</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>Maximum inverse temperature. The example ends at <code class="docutils literal notranslate"><span class="pre">1.0</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">slesa_beta_num</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>Number of stages from zero to the maximum inverse temperature. The example uses five.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">re_seed</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Integer seed for the initial random batch.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">output_res</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Set <code class="docutils literal notranslate"><span class="pre">True</span></code> to save model predictions to <code class="docutils literal notranslate"><span class="pre">output_res.csv</span></code> after the initial random round.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;SLESA&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">slesa_beta_max</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+                       <span class="n">slesa_beta_num</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span>
+                       <span class="n">re_seed</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="llmep-llm-based-experimental-planning">
+<span id="llmep-llm-based-experimental-planner"></span><span id="method-llmep"></span><h2>LLMEP — LLM-based experimental planning<a class="headerlink" href="#llmep-llm-based-experimental-planning" title="Link to this heading"></a></h2>
+<p>Text descriptors and properties are supported. Candidate data and prompts go to the Anthropic API. Check that the data may be shared. Logs can contain inputs and responses. Use fresh log and proposal paths on each run.</p>
+<p><strong>Prompts and model</strong></p>
+<table class="nimo-arguments docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Required or default</p></th>
+<th class="head"><p>Usage</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">prompt_file</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>Path to the text file describing the goal and constraints. NIMO appends the candidate table.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">system_prompt_file</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>Path to the file defining the model’s role and instructions.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">llm_model</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>Anthropic model ID. The example reads it from the <code class="docutils literal notranslate"><span class="pre">NIMO_MODEL</span></code> environment variable.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">api_key</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Defaults to the <code class="docutils literal notranslate"><span class="pre">ANTHROPIC_API_KEY</span></code> environment variable.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Plans, voting and logging</strong></p>
+<table class="nimo-arguments docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Required or default</p></th>
+<th class="head"><p>Usage</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num_runs</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10</span></code></p></td>
+<td><p>Number of alternative plans in one response. Each plan contains <code class="docutils literal notranslate"><span class="pre">num_proposals</span></code> candidates. NIMO combines multiple plans by voting.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">llmep_tie_seed</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Nonnegative integer seed for breaking ties in the vote.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_tokens</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8192</span></code></p></td>
+<td><p>Maximum output tokens per response.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">log_file</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;log&quot;</span></code></p></td>
+<td><p>Log path. Additional files use suffixes such as <code class="docutils literal notranslate"><span class="pre">.json</span></code> and <code class="docutils literal notranslate"><span class="pre">.attempt_1.json</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">repropose_partial</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>Allow candidates with some target values measured. Set <code class="docutils literal notranslate"><span class="pre">False</span></code> to require all selected properties to be unmeasured.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Web search</strong></p>
+<table class="nimo-arguments docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 18.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Required or default</p></th>
+<th class="head"><p>Usage</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">use_web_search</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>Set <code class="docutils literal notranslate"><span class="pre">True</span></code> to allow the model to search the web.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">web_search_tool_version</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;web_search_20250305&quot;</span></code></p></td>
+<td><p>Search tool identifier sent to the API when web search is enabled.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_web_searches</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5</span></code></p></td>
+<td><p>Maximum searches per request when web search is enabled.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Set <code class="docutils literal notranslate"><span class="pre">ANTHROPIC_API_KEY</span></code> and <code class="docutils literal notranslate"><span class="pre">NIMO_MODEL</span></code> and prepare the two files below. The example requests three plans of two experiments each and selects the final two experiments by voting.</p>
+<div class="literal-block-wrapper docutils container" id="id8">
+<div class="code-block-caption"><span class="caption-text">prompt.md</span><a class="headerlink" href="#id8" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Select two samples to clarify the phase boundary at 900 degrees Celsius.
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id9">
+<div class="code-block-caption"><span class="caption-text">system.md</span><a class="headerlink" href="#id9" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>You are a materials scientist planning alloy phase diagram experiments.
+</pre></div>
+</div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">os</span>
+<span class="kn">import</span> <span class="nn">nimo</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="n">nimo</span><span class="o">.</span><span class="n">selection</span><span class="p">(</span><span class="n">method</span> <span class="o">=</span> <span class="s2">&quot;LLMEP&quot;</span><span class="p">,</span>
+                       <span class="n">input_file</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">,</span>
+                       <span class="n">output_file</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                       <span class="n">num_objectives</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                       <span class="n">num_proposals</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                       <span class="n">prompt_file</span> <span class="o">=</span> <span class="s2">&quot;prompt.md&quot;</span><span class="p">,</span>
+                       <span class="n">system_prompt_file</span> <span class="o">=</span> <span class="s2">&quot;system.md&quot;</span><span class="p">,</span>
+                       <span class="n">llm_model</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;NIMO_MODEL&quot;</span><span class="p">],</span>
+                       <span class="n">num_runs</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
+                       <span class="n">log_file</span> <span class="o">=</span> <span class="s2">&quot;plan.md&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>If you use LLMEP, please cite the following paper.</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://arxiv.org/abs/2604.20304">LLM-guided phase diagram construction through high-throughput experimentation</a>.
+Ryo Tamura, Haruhiko Morito, Yuna Oikawa, Guillaume Deffrennes, Shoichi Matsuda, Naruki Yoshikawa, Tomoaki Takayama, Taichi Abe, Koji Tsuda, and Kei Terayama.
+arXiv:2604.20304 (2026).</p></li>
+</ul>
 </section>
 </section>
 
@@ -1146,20 +1146,20 @@ Available from <a class="reference external" href="https://linkinghub.elsevier.c
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="ivoryos.html" class="btn btn-neutral float-left" title="IvoryOS Interface" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="api.html" class="btn btn-neutral float-right" title="API Reference" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="objectives.html" class="btn btn-neutral float-left" title="Choosing which properties to optimize" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="main_sample.html" class="btn btn-neutral float-right" title="Runnable examples" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024-, NIMO developers.</p>
+    <p>&#169; Copyright 2024–2026, NIMO developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
     provided by <a href="https://readthedocs.org">Read the Docs</a>.
-   
+
 
 </footer>
         </div>
@@ -1168,20 +1168,9 @@ Available from <a class="reference external" href="https://linkinghub.elsevier.c
   </div>
   <script>
       jQuery(function () {
-          SphinxRtdTheme.Navigation.enable(false);
+          SphinxRtdTheme.Navigation.enable(true);
       });
   </script>
-    <!-- Theme Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-XXXXXXX-1"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'UA-XXXXXXX-1', {
-          'anonymize_ip': false,
-      });
-    </script> 
 
 </body>
 </html>

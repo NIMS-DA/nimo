@@ -7,11 +7,7 @@ import sys
 import os
 
 class SLESA_WAM():
-    """Class of SLESA WAM
-
-    This class can select the next candidates by random exploration.
-
-    """
+    """Analyze SLESA histories using the recorded energy and candidate index files."""
 
     def __init__(self, input_file, num_discretize = None, 
                  y_plot_range = None):
