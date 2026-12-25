@@ -47,6 +47,11 @@ class PDC():
         if self.US_strategy == None:
             self.US_strategy = 'LC'
 
+        if self.LP_algorithm not in ('LP', 'LS'):
+            raise ValueError(f"pdc_estimation must be 'LP' or 'LS', got {self.LP_algorithm!r}")
+        if self.US_strategy not in ('LC', 'MS', 'EA'):
+            raise ValueError(f"pdc_sampling must be 'LC', 'MS' or 'EA', got {self.US_strategy!r}")
+
 
     def load_data(self):
         """Loading candidates
