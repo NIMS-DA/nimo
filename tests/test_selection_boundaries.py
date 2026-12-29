@@ -38,6 +38,16 @@ class SelectionBoundaries(unittest.TestCase):
                 method, self.data if rows is None else rows, out, count, n, **kwargs
             )
 
+    def test_pdc_rejects_unknown_options(self):
+        rows = [["x", "label"], [0, 0], [1, 1], [2, None]]
+        cases = [
+            ("pdc_estimation", "EI"),
+            ("pdc_sampling", "RS"),
+        ]
+        for name, value in cases:
+            with self.subTest(name), self.assertRaisesRegex(ValueError, f"{name} must be"):
+                self.select("PDC", rows=rows, **{name: value})
+
     def test_paths_and_aliases(self):
         before = self.source.read_bytes()
         Path("alias").symlink_to(self.source)
