@@ -30,7 +30,11 @@ def validate_candidates(rows, num_objectives):
     else:
         with candidate_reader(rows) as reader:
             header = next(reader, [])
-            if next(reader, None) is None:
+            line = 1
+            for line, row in enumerate(reader, 2):
+                if len(row) != len(header):
+                    raise ValueError(f"Candidate row {line} must have {len(header)} columns.")
+            if line == 1:
                 raise ValueError("input_file needs a header and at least one candidate row.")
     if not 0 < num_objectives < len(header):
         raise ValueError("Expected at least one descriptor and one objective column.")
