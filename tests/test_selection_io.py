@@ -217,3 +217,16 @@ class SelectionIOTest(unittest.TestCase):
         self.assertEqual(rows[0], ['x1', 'x2', 'y'])
         self.assertEqual({p.name for p in Path.cwd().iterdir()},
                          {'output_res.csv', 'training_res.csv', 'diagnostics.json'})
+
+
+class CandidateWidthTest(unittest.TestCase):
+    def test_csv_width_matches_header_even_when_all_rows_agree(self):
+        from nimo.ai_tools._selection_io import validate_candidates
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "candidates.csv"
+            for row in ("1,A", "1,2,3,A"):
+                with self.subTest(row=row):
+                    path.write_text(f"x,y,label\n{row}\n{row}\n", encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, "Candidate row 2 must have 3 columns"):
+                        validate_candidates(path, 1)
